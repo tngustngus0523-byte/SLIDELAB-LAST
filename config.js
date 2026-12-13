@@ -6,7 +6,7 @@
    - SUPABASE_ANON_KEY : Publishable key(sb_publishable_…) 또는 anon public 키 (공개돼도 되는 키예요. secret·service_role 키는 절대 넣지 마세요)
 */
 window.SR_CONFIG = {
-  SUPABASE_URL: '',           // ← 여기에 Project URL (https://xxxx.supabase.co) 을 넣으세요
+  SUPABASE_URL: 'https://kouxzomnsumomepvjtzq.supabase.co',
   SUPABASE_ANON_KEY: 'sb_publishable_AgXpiOoxhyirH70pjGB1Hg_gpzzPFva',  // Publishable key (공개돼도 되는 키)
   SOCIAL: ['google'],         // 켜 둔 소셜 로그인. 카카오도 켜면 ['google', 'kakao']
   ALLOW_GUEST: true,          // '로그인 없이 둘러보기' 허용
