@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="VlWdiJDtImS_fFybkwZDtZGnH0slqsR3aXXKGwEx3ls" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PPT를 올리면 점수와 피드백, 대본 초안, 예상 질문, 리허설까지. 혼자서도 발표 준비를 끝내는 SlideRead">
+<title>SlideRead</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="SlideRead — PPT 올리면 바로 분석">
+<meta property="og:description" content="PPT를 올리면 점수와 피드백, 대본 초안, 예상 질문, 리허설까지. 혼자서도 발표 준비를 끝내요.">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/web/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/web/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+/* Layout: 좁은 본문 열(1080px) · 섹션마다 왼쪽 정렬 제목 · 도장(스탬프)을 브랜드 표식으로 */
+:root{--bg:#f7f7f5;--sf:#fff;--sf2:#f1f1ee;--bd:#e4e4e0;--tx:#121212;--tx2:#55554f;--tx3:#94948c;--ink:#121212;--onink:#fff;--gold:#c8961a;--golds:#fbf3df;--goldtx:#7a5a08;--ok:#16a34a;--wn:#d97706;--bad:#dc2626;--stamp:#1f7a5c;--err:#c0262d;--sh:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f10;--sf:#18181a;--sf2:#202023;--bd:#2c2c30;--tx:#f2f2f0;--tx2:#b5b5ae;--tx3:#77776f;--ink:#f2f2f0;--onink:#121212;--gold:#e0b440;--golds:#2e2610;--goldtx:#f0cd6e;--stamp:#4fb48d;--err:#f0777c;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f10;--sf:#18181a;--sf2:#202023;--bd:#2c2c30;--tx:#f2f2f0;--tx2:#b5b5ae;--tx3:#77776f;--ink:#f2f2f0;--onink:#121212;--gold:#e0b440;--golds:#2e2610;--goldtx:#f0cd6e;--stamp:#4fb48d;--err:#f0777c;--sh:none;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Segoe UI',sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input{font-family:inherit;font-size:15px;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px 13px;width:100%}
+input:focus{outline:2px solid var(--ink);outline-offset:0;border-color:transparent}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hide{display:none!important}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:700;padding:12px 20px;border-radius:11px;border:1px solid transparent;background:var(--ink);color:var(--onink);text-decoration:none;white-space:nowrap;transition:opacity .12s,transform .12s}
+.btn:hover{opacity:.88}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--tx);border-color:var(--bd)}
+.btn.ghost:hover{background:var(--sf2);opacity:1}
+.btn.sm{font-size:13px;padding:8px 14px;border-radius:9px}
+.btn.lg{font-size:16px;padding:15px 24px;border-radius:13px}
+.btn.full{width:100%}
+.btn.gold{background:var(--gold);color:#1c1606}
+/* header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s;padding-top:env(safe-area-inset-top)}
+header.scrolled{border-bottom-color:var(--bd)}
+.hd{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.01em}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--onink);display:flex;align-items:center;justify-content:center}
+.nav{display:flex;align-items:center;gap:2px}
+.nav a{font-size:14px;color:var(--tx2);text-decoration:none;padding:8px 12px;border-radius:8px}
+.nav a:hover{background:var(--sf2);color:var(--tx)}
+.hd-r{display:flex;align-items:center;gap:8px}
+.ibtn{width:38px;height:38px;border-radius:9px;border:none;background:none;display:flex;align-items:center;justify-content:center;color:var(--tx2)}
+.ibtn:hover{background:var(--sf2)}
+.me{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--onink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:72px 64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--tx2);margin-bottom:18px}
+.eyebrow b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--stamp)}
+h1{font-size:clamp(34px,5.6vw,56px);line-height:1.15;letter-spacing:-.035em;font-weight:850;text-wrap:balance}
+h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--golds) 62%);padding:0 2px}
+.lead{font-size:clamp(16px,2vw,18px);color:var(--tx2);margin:20px 0 30px;max-width:30em;line-height:1.7}
+.cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cta small{width:100%;font-size:13px;color:var(--tx3);margin-top:4px}
+/* preview card */
+.pv{position:relative;max-width:440px;justify-self:center;width:100%}
+.pv-card{background:var(--sf);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);padding:22px;position:relative}
+.pv-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--tx3);margin-bottom:16px}
+.pv-top b{font-size:14px;color:var(--tx)}
+.pv-body{display:flex;gap:20px;align-items:center}
+.ring{position:relative;width:104px;height:104px;flex-shrink:0}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:850;letter-spacing:-.03em}
+.bars{flex:1;display:flex;flex-direction:column;gap:9px;min-width:0}
+.bar{display:grid;grid-template-columns:52px 1fr 24px;gap:8px;align-items:center;font-size:11px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.bar span{height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
+.bar span i{display:block;height:100%;border-radius:3px}
+.pv-tip{margin-top:16px;padding:11px 13px;border-radius:10px;background:var(--sf2);font-size:13px;line-height:1.6}
+.pv-tip b{display:block;font-size:11px;color:var(--tx3);margin-bottom:2px}
+.pv-script{position:absolute;left:-28px;bottom:-34px;width:250px;background:var(--ink);color:var(--onink);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.7;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.pv-script small{display:block;opacity:.6;font-size:11px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.pv-script u{text-decoration-thickness:2px;text-underline-offset:3px}
+.stampmark{position:absolute;right:-18px;top:-26px;width:116px;height:116px;border-radius:50%;border:5px solid var(--stamp);color:var(--stamp);background:color-mix(in srgb,var(--stamp) 9%,var(--sf));display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font-weight:900;text-align:center;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.stampmark::before{content:'';position:absolute;inset:6px;border-radius:50%;border:2px dashed var(--stamp);opacity:.7}
+.stampmark small{font-size:10px;letter-spacing:.14em;font-weight:800}
+.stampmark b{font-size:16px;border-top:2px solid var(--stamp);border-bottom:2px solid var(--stamp);padding:2px 6px;margin:3px 0}
+.stampmark.anim{animation:stampIn .55s .5s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes stampIn{0%{transform:scale(2.4) rotate(-30deg);opacity:0}60%{transform:scale(.92) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-12deg)}}
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin-top:28px}
+.facts div{background:var(--sf);padding:18px 20px}
+.facts b{display:block;font-size:15px;margin-bottom:3px}
+.facts span{font-size:13px;color:var(--tx2)}
+/* sections */
+section{padding-block:76px}
+.sec-label{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--tx3);margin-bottom:10px}
+h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.03em;line-height:1.25;font-weight:850;text-wrap:balance;margin-bottom:12px}
+.sec-sub{color:var(--tx2);max-width:36em;margin-bottom:36px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:st}
+.step{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:22px}
+.step-n{font-size:12px;font-weight:800;color:var(--tx3);font-variant-numeric:tabular-nums;margin-bottom:14px}
+.step h3{font-size:18px;letter-spacing:-.02em;margin-bottom:6px}
+.step p{font-size:14px;color:var(--tx2)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat i{width:40px;height:40px;border-radius:11px;background:var(--sf2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.feat h3{font-size:16px;margin-bottom:4px;letter-spacing:-.01em}
+.feat p{font-size:14px;color:var(--tx2);line-height:1.65}
+.feat .pro{font-size:10px;font-weight:800;background:var(--golds);color:var(--goldtx);padding:2px 6px;border-radius:20px;margin-left:6px;vertical-align:2px}
+.dark-band{background:var(--ink);color:var(--onink);border-radius:24px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.dark-band h2{margin:0}
+.dark-band p{opacity:.75;margin-top:8px}
+.dark-band .btn{background:var(--onink);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.plan{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:20px;display:flex;flex-direction:column;position:relative;min-width:0}
+.plan.hl{border:1.5px solid var(--gold);background:color-mix(in srgb,var(--golds) 70%,var(--sf))}
+.plan-tag{position:absolute;top:-10px;right:14px;font-size:11px;font-weight:800;background:var(--gold);color:#1c1606;padding:2px 9px;border-radius:20px}
+.plan h3{font-size:15px}
+.plan-p{font-size:26px;font-weight:850;letter-spacing:-.03em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.plan-p small{font-size:12px;font-weight:500;color:var(--tx3)}
+.plan-d{font-size:13px;color:var(--tx3)}
+.plan ul{list-style:none;margin:16px 0 18px;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--tx2);flex:1}
+.plan li{display:flex;gap:7px}
+.plan li svg{margin-top:3px;flex-shrink:0}
+.note{font-size:12px;color:var(--tx3);margin-top:14px}
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--bd)}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-weight:400;font-size:22px;line-height:1;color:var(--tx3);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:20px;color:var(--tx2);font-size:14px;line-height:1.8}
+footer{border-top:1px solid var(--bd);padding-block:36px calc(36px + env(safe-area-inset-bottom));font-size:13px;color:var(--tx3)}
+.ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ft a{text-decoration:none;margin-right:14px}
+.ft a:hover{color:var(--tx)}
+/* 장면 전환 */
+.view{display:none}
+.view.on{display:block;animation:viewIn .55s cubic-bezier(.16,1,.3,1) both}
+.view.on>*{animation:viewUp .6s cubic-bezier(.16,1,.3,1) both}
+.view.on>*:nth-child(2){animation-delay:.06s}.view.on>*:nth-child(3){animation-delay:.12s}.view.on>*:nth-child(4){animation-delay:.18s}.view.on>*:nth-child(5){animation-delay:.24s}
+@keyframes viewIn{from{opacity:0}}
+@keyframes viewUp{from{opacity:0;transform:translateY(18px)}}
+.crumb{padding-top:28px}
+.back{font-size:13px;color:var(--tx3);text-decoration:none;padding:6px 0;display:inline-block}
+.back:hover{color:var(--tx)}
+.view:not([data-view=home]) section{padding-block:28px 40px}
+.view:not([data-view=home]) h2{font-size:clamp(30px,4.6vw,46px)}
+.scene-foot{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:72px;border-top:1px solid var(--bd);padding-top:28px;margin-top:8px}
+.nav a.on{background:var(--sf2);color:var(--tx);font-weight:700}
+.explore{padding-block:64px 24px}
+.explore h2{margin-bottom:24px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 20px 20px;border-radius:16px;background:var(--sf);border:1px solid var(--bd);text-decoration:none;min-height:150px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--tx3);box-shadow:var(--sh)}
+.tile-n{font-size:12px;font-weight:800;color:var(--tx3);font-variant-numeric:tabular-nums}
+.tile b{font-size:18px;letter-spacing:-.02em;margin-top:auto}
+.tile span:not(.tile-n){font-size:13px;color:var(--tx2)}
+.tile i{position:absolute;top:18px;right:18px;font-style:normal;color:var(--tx3);transition:transform .2s}
+.tile:hover i{transform:translateX(3px);color:var(--tx)}
+.mnav{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 20px 10px}
+.mnav::-webkit-scrollbar{display:none}
+.mnav a{flex-shrink:0;font-size:13px;color:var(--tx2);text-decoration:none;padding:7px 13px;border-radius:20px;border:1px solid var(--bd)}
+.mnav a.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+@media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}.mnav{display:flex}}
+@media (max-width:620px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+@media (prefers-reduced-motion:reduce){.view.on,.view.on>*{animation:none}}
+/* auth modal */
+.ov{position:fixed;inset:0;z-index:200;background:rgba(10,10,12,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.auth{background:var(--sf);width:100%;max-width:420px;border-radius:20px;padding:28px;max-height:92vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.3);position:relative}
+.auth-x{position:absolute;top:14px;right:14px}
+.auth h2{font-size:24px;margin-bottom:6px}
+.auth .sub{font-size:14px;color:var(--tx2);margin-bottom:22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sf2);border-radius:11px;padding:4px;margin-bottom:22px}
+.tabs button{border:none;background:none;padding:9px;border-radius:8px;font-weight:700;font-size:14px;color:var(--tx2)}
+.tabs button.on{background:var(--sf);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.fld .msg{font-size:12px;color:var(--err);margin-top:5px;min-height:0}
+.fld.bad input{border-color:var(--err)}
+.pw{position:relative}
+.pw input{padding-right:52px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:none;background:none;font-size:12px;color:var(--tx3);padding:6px 8px}
+.strength{display:flex;gap:4px;margin-top:7px}
+.strength i{flex:1;height:4px;border-radius:2px;background:var(--sf2)}
+.strength.s1 i:nth-child(-n+1){background:var(--bad)}
+.strength.s2 i:nth-child(-n+2){background:var(--wn)}
+.strength.s3 i:nth-child(-n+3){background:var(--ok)}
+.row-b{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:-2px 0 18px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tx2);cursor:pointer}
+.chk input{width:17px;height:17px;padding:0;accent-color:var(--ink);flex-shrink:0}
+.linkbtn{border:none;background:none;font-size:13px;color:var(--tx2);text-decoration:underline;text-underline-offset:3px;padding:0}
+.consent{border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:16px;display:flex;flex-direction:column;gap:9px}
+.consent .all{font-weight:700;color:var(--tx);padding-bottom:9px;border-bottom:1px solid var(--bd)}
+.consent a{font-size:12px;color:var(--tx3);margin-left:auto}
+.req{color:var(--err);font-weight:700}
+.or{display:flex;align-items:center;gap:10px;color:var(--tx3);font-size:12px;margin:18px 0}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--bd)}
+.social{display:flex;flex-direction:column;gap:8px}
+.btn.kakao{background:#FEE500;color:#191600}
+.btn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0;gap:10px}
+.btn.google:hover{background:#f8f9fa}
+.gmark{flex:none}
+.cta .btn.google{min-width:220px}
+.alert{font-size:13px;border-radius:10px;padding:11px 13px;margin-bottom:14px;line-height:1.6}
+.alert.err{background:color-mix(in srgb,var(--err) 10%,var(--sf));color:var(--err)}
+.alert.ok{background:color-mix(in srgb,var(--ok) 10%,var(--sf));color:var(--ok)}
+.local-note{font-size:11px;color:var(--tx3);text-align:center;margin-top:16px;line-height:1.6}
+.guest{text-align:center;margin-top:14px}
+.sent{text-align:center;padding:10px 0}
+.sent .stampmark{position:static;margin:4px auto 20px;transform:rotate(-8deg)}
+.spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-block:40px 70px;gap:56px}
+  .pv{max-width:400px}
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+}
+@media (max-width:620px){
+  .steps,.feats,.facts{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .dark-band{grid-template-columns:1fr;padding:32px 24px}
+  .pv-script{left:-6px;width:220px}
+  .stampmark{right:-4px}
+  section{padding-block:56px}
+  .hd-r .btn.ghost{display:none}
+  .auth{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){.stampmark.anim{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script src="splash.js"></script>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="logo" href="#"><i><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M7 8h10M7 12h6M12 17v4"/></svg></i>SlideRead</a>
+    <nav class="nav" aria-label="홈페이지 메뉴">
+      <a href="#how" data-nav="how">사용법</a><a href="#features" data-nav="features">기능</a><a href="#pricing" data-nav="pricing">요금제</a><a href="#faq" data-nav="faq">자주 묻는 질문</a>
+    </nav>
+    <div class="hd-r" id="hdRight">
+      <button class="ibtn" id="themeBtn" aria-label="화면 테마 전환"></button>
+      <button class="btn ghost sm" data-auth="login">로그인</button>
+      <button class="btn sm" data-auth="signup">무료로 시작</button>
+    </div>
+  </div>
+  <nav class="mnav" aria-label="홈페이지 메뉴"><a href="#" data-nav="home">홈</a><a href="#how" data-nav="how">사용법</a><a href="#features" data-nav="features">기능</a><a href="#pricing" data-nav="pricing">요금제</a><a href="#faq" data-nav="faq">자주 묻는 질문</a></nav>
+</header>
+
+<main id="top">
+  <div class="view on" data-view="home">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><b></b>PPT 발표 코치 · 기본 기능 무료</div>
+      <h1>발표 전날 밤,<br>혼자서도 <u>리허설까지</u> 끝내요</h1>
+      <p class="lead">PPT를 올리면 점수와 고칠 점, 대본 초안, 예상 질문이 바로 나와요. 프롬프터 리허설로 시간과 "음, 어"까지 세어 드려요.</p>
+      <div class="cta" id="heroCta">
+        <button class="btn lg google hide" id="heroGoogle"><svg class="gmark" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Google로 시작하기</button>
+        <button class="btn lg" data-auth="signup">무료로 시작하기</button>
+        <button class="btn lg ghost" id="guestBtn">로그인 없이 둘러보기</button>
+        <small id="heroNote">가입은 이메일로 30초 · 카드 등록 필요 없음</small>
+      </div>
+    </div>
+    <div class="pv" aria-hidden="true">
+      <div class="pv-card">
+        <div class="pv-top"><b>창업 지원사업 발표.pptx</b><span>7장 · 약 3분</span></div>
+        <div class="pv-body">
+          <div class="ring"><svg width="104" height="104" viewBox="0 0 110 110"><circle cx="55" cy="55" r="46" fill="none" stroke="var(--sf2)" stroke-width="9"/><circle cx="55" cy="55" r="46" fill="none" stroke="var(--ok)" stroke-width="9" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="49" transform="rotate(-90 55 55)"/></svg><b>83</b></div>
+          <div class="bars">
+            <div class="bar">구성<span><i style="width:95%;background:var(--ok)"></i></span>95</div>
+            <div class="bar">명확성<span><i style="width:75%;background:var(--wn)"></i></span>75</div>
+            <div class="bar">설득력<span><i style="width:85%;background:var(--ok)"></i></span>85</div>
+            <div class="bar">간결성<span><i style="width:93%;background:var(--ok)"></i></span>93</div>
+          </div>
+        </div>
+        <div class="pv-tip"><b>가장 먼저 고칠 것</b>"문제 정의" 대신 "주민 68%가 다회용 컵을 원해요"처럼 결론을 제목으로 써 보세요.</div>
+      </div>
+      <div class="pv-script"><small>리허설 · 2 / 7 · 0:41 / 0:45</small>하루 <u>300개</u>, 1년이면 10만 개가 넘는 컵이 이 동네에서 버려집니다.</div>
+      <div class="stampmark anim"><small>BADGE</small><b>첫 리허설</b><small>2026.10</small></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div><b>파일은 내 기기 안에서만</b><span>PPT 원본을 서버로 보내지 않고 브라우저에서 읽어요</span></div>
+      <div><b>올리면 바로 점수</b><span>슬라이드 글 양·제목·숫자 근거를 장마다 점검해요</span></div>
+      <div><b>매일 조금씩</b><span>오늘의 목표, 연속 연습, 배지 도장으로 꾸준히</span></div>
+    </div>
+  </div>
+
+  <section class="explore"><div class="wrap">
+    <div class="sec-label">EXPLORE</div>
+    <h2>더 알아보기</h2>
+    <div class="tiles">
+      <a class="tile" href="#how"><span class="tile-n">01</span><b>사용법</b><span>세 단계로 끝나는 발표 준비</span><i>→</i></a>
+      <a class="tile" href="#features"><span class="tile-n">02</span><b>기능</b><span>점수부터 리허설·배지까지</span><i>→</i></a>
+      <a class="tile" href="#pricing"><span class="tile-n">03</span><b>요금제</b><span>무료로 시작, 필요할 때 업그레이드</span><i>→</i></a>
+      <a class="tile" href="#faq"><span class="tile-n">04</span><b>자주 묻는 질문</b><span>파일 보안, 지원 형식, 이용권</span><i>→</i></a>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="dark-band">
+      <div><h2>배지를 모을수록 발표가 늘어요</h2><p>첫 분석, 80점 돌파, 시간 장인, 군말 제로… 받을 때마다 도장이 쾅 찍혀요.</p></div>
+      <button class="btn lg" data-auth="signup">지금 첫 배지 받기</button>
+    </div>
+  </div></section>
+  <section><div class="wrap" style="text-align:center">
+    <h2>다음 발표, 오늘 미리 연습해 보세요</h2>
+    <p class="sec-sub" style="margin-inline:auto">가입하면 샘플 발표로 바로 체험할 수 있어요.</p>
+    <button class="btn lg" data-auth="signup">무료로 시작하기</button>
+  </div></section>
+  </div>
+  <div class="view" data-view="how">
+    <div class="wrap crumb"><a href="#" class="back">← 홈</a></div>
+  <section data-sec="how"><div class="wrap">
+    <div class="sec-label">HOW IT WORKS</div>
+    <h2>세 단계면 발표 준비가 끝나요</h2>
+    <p class="sec-sub">복잡한 설정 없이 파일 하나로 시작해요.</p>
+    <div class="steps">
+      <div class="step"><div class="step-n">STEP 1</div><h3>PPT 올리기</h3><p>.pptx 파일을 끌어다 놓으면 슬라이드 글과 발표자 노트를 읽어요. 순서가 바뀐 슬라이드도 정확히 따라가요.</p></div>
+      <div class="step"><div class="step-n">STEP 2</div><h3>점검하고 고치기</h3><p>5개 항목 점수와 장별 피드백을 보고 고친 뒤, 수정본을 다시 올리면 점수 변화가 쌓여요.</p></div>
+      <div class="step"><div class="step-n">STEP 3</div><h3>리허설로 마무리</h3><p>대본 초안을 내 말로 다듬고 프롬프터로 연습해요. 목표 시간에 맞췄는지 바로 알려 드려요.</p></div>
+    </div>
+  </div></section>
+    <div class="wrap scene-foot"><button class="btn lg" data-auth="signup">무료로 시작하기</button><a class="btn lg ghost" href="#features">다음: 기능 →</a></div>
+  </div>
+  <div class="view" data-view="features">
+    <div class="wrap crumb"><a href="#" class="back">← 홈</a></div>
+  <section data-sec="features"><div class="wrap">
+    <div class="sec-label">FEATURES</div>
+    <h2>발표 준비에 필요한 건 다 있어요</h2>
+    <p class="sec-sub">기본 기능은 모두 무료예요. AI 기능은 PRO로 곧 만나요.</p>
+    <div class="feats" id="feats"></div>
+  </div></section>
+    <div class="wrap scene-foot"><button class="btn lg" data-auth="signup">무료로 시작하기</button><a class="btn lg ghost" href="#pricing">다음: 요금제 →</a></div>
+  </div>
+  <div class="view" data-view="pricing">
+    <div class="wrap crumb"><a href="#" class="back">← 홈</a></div>
+  <section data-sec="pricing"><div class="wrap">
+    <div class="sec-label">PRICING</div>
+    <h2>필요한 만큼만 고르세요</h2>
+    <p class="sec-sub">무료로 시작하고, 더 필요할 때 올리면 돼요. 언제든 해지할 수 있어요.</p>
+    <div class="plans" id="plans"></div>
+    <p class="note">유료 플랜은 이용권 코드로 켜져요. AI 기능은 출시 준비 중이에요.</p>
+  </div></section>
+    <div class="wrap scene-foot"><button class="btn lg" data-auth="signup">무료로 시작하기</button><a class="btn lg ghost" href="#faq">다음: 자주 묻는 질문 →</a></div>
+  </div>
+  <div class="view" data-view="faq">
+    <div class="wrap crumb"><a href="#" class="back">← 홈</a></div>
+  <section data-sec="faq"><div class="wrap faq">
+    <div class="sec-label">FAQ</div>
+    <h2>자주 묻는 질문</h2>
+    <details><summary>정말 무료인가요?</summary><p>발표 점검 점수와 피드백, 대본 초안, 예상 질문, 퀴즈, 리허설, 배지까지 기본 기능은 모두 무료예요. 무료 플랜은 발표를 3개까지 저장할 수 있어요.</p></details>
+    <details><summary>제 PPT 파일이 서버에 저장되나요?</summary><p>아니요. 파일은 브라우저 안에서만 읽고 서버로 보내지 않아요. 점검 결과와 연습 기록도 지금 쓰는 기기에 저장돼요.</p></details>
+    <details><summary>.ppt 파일이나 구글 슬라이드도 되나요?</summary><p>.pptx 파일만 읽을 수 있어요. 예전 .ppt 파일은 PowerPoint에서 .pptx로 다시 저장하고, 구글 슬라이드는 [파일 → 다운로드 → Microsoft PowerPoint]로 받아 올려 주세요.</p></details>
+    <details><summary>이미지나 도표도 평가하나요?</summary><p>슬라이드 속 글자와 발표자 노트만 읽어요. 이미지로만 된 슬라이드는 발표자 노트에 할 말을 적어 두면 리허설에서 쓸 수 있어요.</p></details>
+    <details><summary>휴대폰에서도 되나요?</summary><p>네. 휴대폰 브라우저에서도 점검과 리허설을 할 수 있어요. 마이크로 말하기 속도를 재는 기능은 Chrome에서 가장 잘 동작해요.</p></details>
+    <details><summary>유료 플랜은 어떻게 쓰나요?</summary><p>결제 후 받은 이용권 코드를 앱의 요금제 창에 입력하면 바로 켜져요. 같은 플랜 코드를 또 넣으면 기간이 이어져요.</p></details>
+  </div></section>
+    <div class="wrap scene-foot"><button class="btn lg" data-auth="signup">무료로 시작하기</button><a class="btn lg ghost" href="#how">처음으로: 사용법 →</a></div>
+  </div>
+</main>
+
+<footer><div class="wrap ft">
+  <div><b style="color:var(--tx)">SlideRead</b> · 문의 <span id="contact"></span></div>
+  <div><a href="app.html#/terms">이용약관</a><a href="app.html#/privacy"><b>개인정보 처리방침</b></a></div>
+</div></footer>
+
+<div id="modal"></div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const C = window.SR_CONFIG || {};
+const P = {
+  check: '<path d="M20 6 9 17l-5-5"/>', chart: '<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>', pen: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>', mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>',
+  medal: '<circle cx="12" cy="15" r="6"/><path d="M8.5 9.6 6 2h4l2 5 2-5h4l-2.5 7.6"/>', chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>', users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5M16 4.5a3.5 3.5 0 0 1 0 7M22 20c-.5-2.5-2-4.2-4-5"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+};
+const I = (k, s = 18) => `<svg width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">${P[k] || ''}</svg>`;
+const qs = new URLSearchParams(location.search);
+const next = () => { const n = qs.get('next'); return SRAuth.appURL() + (n && n.startsWith('#/') ? n : ''); };
+
+/* 테마 (앱과 같은 설정 공유) */
+function getTheme() { try { return JSON.parse(localStorage.getItem('slideread.v2') || '{}')?.settings?.theme || 'auto'; } catch { return 'auto'; } }
+let theme = getTheme();
+function applyTheme() {
+  if (theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', theme);
+  const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  $('#themeBtn').innerHTML = I(dark ? 'sun' : 'moon', 18);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#0f0f10' : '#ffffff';
+}
+$('#themeBtn').onclick = () => {
+  const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  theme = dark ? 'light' : 'dark'; applyTheme();
+  try { const d = JSON.parse(localStorage.getItem('slideread.v2') || '{}'); d.settings = { ...(d.settings || {}), theme }; localStorage.setItem('slideread.v2', JSON.stringify(d)); } catch {}
+};
+applyTheme();
+
+/* 콘텐츠 */
+$('#contact').textContent = C.CONTACT_EMAIL || '';
+$('#feats').innerHTML = [
+  ['chart', '발표 점수', '구성·명확성·설득력·간결성·발표 준비, 5개 항목으로 점수를 매겨요.'],
+  ['list', '슬라이드별 피드백', '글이 많은 장, 제목이 없는 장, 숫자 근거가 없는 장을 찾아 바로 고칠 팁을 드려요.'],
+  ['pen', '대본 초안', '슬라이드 글과 노트로 말하듯 읽히는 초안을 만들고, 내 말로 고쳐 써요.'],
+  ['shield', '예상 질문', '발표 뒤 자주 나오는 질문 8개와 답변 순서 가이드로 질의응답을 대비해요.'],
+  ['target', '내용 퀴즈', '수치와 순서를 빈칸 문제로 확인해요. 외운 줄 알았던 숫자가 헷갈리지 않게요.'],
+  ['mic', '리허설 모드', '전체 화면 프롬프터, 슬라이드별 타이머, 마이크로 말하기 속도와 군말까지.'],
+  ['medal', '레벨·배지·오늘 목표', '연습할 때마다 경험치가 쌓이고 배지 도장이 찍혀요. 연속 기록도 이어가 보세요.'],
+  ['users', '팀 코멘트', '공유 파일로 발표를 주고받고 슬라이드마다 의견을 남겨요.', '팀'],
+  ['chat', 'AI 코치', '"도입부를 더 세게", "3분 버전으로" 같은 요청을 대화로 해결해요.', 'PRO'],
+].map(([i, t, d, tag]) => `<div class="feat"><i>${I(i, 19)}</i><div><h3>${t}${tag ? `<span class="pro">${tag}</span>` : ''}</h3><p>${d}</p></div></div>`).join('');
+$('#plans').innerHTML = (C.PLANS || []).map(p => `<div class="plan ${p.id === 'pro' ? 'hl' : ''}">${p.tag ? `<span class="plan-tag">${esc(p.tag)}</span>` : ''}
+  <h3>${esc(p.name)}</h3><div class="plan-p">${esc(p.price)} <small>${esc(p.per || '')}</small></div><div class="plan-d">${esc(p.desc)}</div>
+  <ul>${p.features.map(f => `<li>${I('check', 13)}<span>${esc(f)}</span></li>`).join('')}</ul>
+  <button class="btn ${p.id === 'free' ? '' : p.id === 'pro' ? 'gold' : 'ghost'} full" data-auth="signup">${p.id === 'free' ? '무료로 시작' : `${esc(p.name)} 알아보기`}</button></div>`).join('');
+
+
+/* ═══════ 장면 전환 (메뉴를 누르면 해당 화면만 보여 줘요) ═══════ */
+const VIEWS = ['home', 'how', 'features', 'pricing', 'faq'];
+const TITLES = { home: 'SlideRead', how: '사용법 · SlideRead', features: '기능 · SlideRead', pricing: '요금제 · SlideRead', faq: '자주 묻는 질문 · SlideRead' };
+function showView() {
+  const h = location.hash.replace('#', '');
+  if (h === 'reset' || /type=recovery|access_token/.test(h)) return;
+  const v = VIEWS.includes(h) ? h : 'home';
+  document.querySelectorAll('.view').forEach(el => { const on = el.dataset.view === v; if (on && !el.classList.contains('on')) { el.classList.add('on'); } else if (!on) el.classList.remove('on'); });
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === v));
+  document.title = TITLES[v];
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (v !== 'home') $('.mnav [data-nav="' + v + '"]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+addEventListener('hashchange', showView);
+showView();
+
+/* 헤더 그림자 */
+addEventListener('scroll', () => $('#hd').classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+/* ═══════ 로그인·회원가입 ═══════ */
+let view = 'login', busy = false;
+function openAuth(v = 'login', alert) { view = v; renderAuth(alert); }
+function closeAuth() { $('#modal').innerHTML = ''; document.body.style.overflow = ''; }
+function field(id, label, type = 'text', extra = '') {
+  const pw = type === 'password';
+  return `<div class="fld" id="f-${id}"><label for="${id}">${label}</label>${pw ? '<div class="pw">' : ''}<input id="${id}" type="${type}" ${extra}>${pw ? `<button type="button" data-peek="${id}" aria-label="비밀번호 보기">보기</button></div>` : ''}<div class="msg" id="m-${id}"></div></div>`;
+}
+const GMARK = '<svg class="gmark" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+function socialHTML() {
+  if (!SRAuth.social.length) return '';
+  return `<div class="or">또는</div><div class="social">${SRAuth.social.includes('google') ? '<button class="btn google full" data-oauth="google">'+GMARK+'Google로 계속하기</button>' : ''}${SRAuth.social.includes('kakao') ? '<button class="btn kakao full" data-oauth="kakao">카카오로 계속하기</button>' : ''}</div>`;
+}
+function renderAuth(alert) {
+  document.body.style.overflow = 'hidden';
+  const al = alert ? `<div class="alert ${alert.ok ? 'ok' : 'err'}">${esc(alert.text)}</div>` : '';
+  const tabs = `<div class="tabs" role="tablist"><button class="${view === 'login' ? 'on' : ''}" data-view="login" role="tab">로그인</button><button class="${view === 'signup' ? 'on' : ''}" data-view="signup" role="tab">회원가입</button></div>`;
+  const localNote = SRAuth.mode === 'local' ? '<div class="local-note">지금은 체험 계정이에요. 이 기기·브라우저에서만 로그인돼요.</div>' : '';
+  const guest = SRAuth.allowGuest && (view === 'login' || view === 'signup') ? '<div class="guest"><button class="linkbtn" data-guest>로그인 없이 둘러보기</button></div>' : '';
+  let body = '';
+  if (view === 'login') body = `${tabs}<h2>다시 오셨네요</h2><p class="sub">이메일로 로그인하고 이어서 연습하세요.</p>${al}
+    <form id="fm" novalidate>${field('email', '이메일', 'email', 'autocomplete="email" inputmode="email" placeholder="you@example.com"')}${field('pw', '비밀번호', 'password', 'autocomplete="current-password" placeholder="비밀번호"')}
+    <div class="row-b"><label class="chk"><input type="checkbox" id="remember" checked>로그인 상태 유지</label><button type="button" class="linkbtn" data-view="reset">비밀번호 찾기</button></div>
+    <button class="btn full lg" id="go">로그인</button></form>${socialHTML()}${guest}${localNote}`;
+  else if (view === 'signup') body = `${tabs}<h2>무료로 시작하기</h2><p class="sub">30초면 끝나요. 카드 등록은 필요 없어요.</p>${al}
+    <form id="fm" novalidate>${field('name', '이름(닉네임)', 'text', 'autocomplete="nickname" maxlength="20" placeholder="발표할 때 불릴 이름"')}${field('email', '이메일', 'email', 'autocomplete="email" inputmode="email" placeholder="you@example.com"')}
+    ${field('pw', '비밀번호', 'password', 'autocomplete="new-password" placeholder="영문+숫자 8자 이상"')}<div class="strength" id="str" style="margin:-8px 0 14px"><i></i><i></i><i></i></div>
+    ${field('pw2', '비밀번호 확인', 'password', 'autocomplete="new-password" placeholder="한 번 더 입력"')}
+    <div class="consent">
+      <label class="chk all"><input type="checkbox" id="cAll">전체 동의</label>
+      <label class="chk"><input type="checkbox" class="c" data-req id="cAge"><span><span class="req">[필수]</span> 만 14세 이상이에요</span></label>
+      <label class="chk"><input type="checkbox" class="c" data-req id="cTerms"><span><span class="req">[필수]</span> 이용약관 동의</span><a href="app.html#/terms" target="_blank" rel="noopener">보기</a></label>
+      <label class="chk"><input type="checkbox" class="c" data-req id="cPriv"><span><span class="req">[필수]</span> 개인정보 수집·이용 동의</span><a href="app.html#/privacy" target="_blank" rel="noopener">보기</a></label>
+      <label class="chk"><input type="checkbox" class="c" id="cMkt"><span>[선택] 새 기능·이벤트 소식 받기</span></label>
+      <div class="msg" id="m-consent" style="font-size:12px;color:var(--err)"></div>
+    </div>
+    <button class="btn full lg" id="go">가입하고 시작하기</button></form>${socialHTML()}${guest}${localNote}`;
+  else if (view === 'reset') body = `<h2>비밀번호 찾기</h2><p class="sub">가입한 이메일로 재설정 링크를 보내 드려요.</p>${al}
+    <form id="fm" novalidate>${field('email', '이메일', 'email', 'autocomplete="email" inputmode="email" placeholder="you@example.com"')}<button class="btn full lg" id="go">재설정 메일 보내기</button></form>
+    <div class="guest"><button class="linkbtn" data-view="login">로그인으로 돌아가기</button></div>${localNote}`;
+  else if (view === 'newpw') body = `<h2>새 비밀번호 설정</h2><p class="sub">앞으로 쓸 비밀번호를 입력해 주세요.</p>${al}
+    <form id="fm" novalidate>${field('pw', '새 비밀번호', 'password', 'autocomplete="new-password" placeholder="영문+숫자 8자 이상"')}${field('pw2', '새 비밀번호 확인', 'password', 'autocomplete="new-password"')}<button class="btn full lg" id="go">비밀번호 바꾸기</button></form>`;
+  else if (view === 'sent') body = `<div class="sent"><div class="stampmark"><small>MAIL</small><b>발송 완료</b><small>SLIDEREAD</small></div><h2>메일함을 확인해 주세요</h2>
+    <p class="sub">${esc(alert?.text || '')}</p><button class="btn full" data-view="login">로그인 화면으로</button></div>`;
+  $('#modal').innerHTML = `<div class="ov" id="ov"><div class="auth" role="dialog" aria-modal="true" aria-label="계정"><button class="ibtn auth-x" id="ax" aria-label="닫기">${I('x', 18)}</button>${body}</div></div>`;
+  bindAuth();
+}
+function setErr(id, msg) { const f = $('#f-' + id), m = $('#m-' + id); if (f) f.classList.toggle('bad', !!msg); if (m) m.textContent = msg || ''; return !msg; }
+function setBusy(on, label) { busy = on; const b = $('#go'); if (!b) return; b.disabled = on; if (on) { b.dataset.l = b.textContent; b.innerHTML = `<span class="spin"></span>${label || '잠시만요'}`; } else if (b.dataset.l) b.textContent = b.dataset.l; }
+function bindAuth() {
+  $('#ax').onclick = closeAuth;
+  $('#ov').addEventListener('mousedown', e => { if (e.target.id === 'ov') closeAuth(); });
+  document.querySelectorAll('#modal [data-view]').forEach(b => b.onclick = () => openAuth(b.dataset.view));
+  document.querySelectorAll('#modal [data-peek]').forEach(b => b.onclick = () => { const i = $('#' + b.dataset.peek); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? '보기' : '숨기기'; });
+  document.querySelectorAll('#modal [data-oauth]').forEach(b => b.onclick = async () => { try { await SRAuth.oauth(b.dataset.oauth); } catch (e) { openAuth(view, { text: e.message }); } });
+  $('#modal [data-guest]')?.addEventListener('click', goGuest);
+  const pw = $('#pw'), str = $('#str');
+  if (pw && str) pw.addEventListener('input', () => { const v = pw.value; const s = !v ? 0 : v.length >= 12 && /[A-Za-z]/.test(v) && /\d/.test(v) && /[^A-Za-z0-9]/.test(v) ? 3 : !SRAuth.validate.password(v) ? 2 : 1; str.className = 'strength' + (s ? ' s' + s : ''); });
+  const all = $('#cAll');
+  if (all) {
+    const clr = () => { const m = $('#m-consent'); if (m && ![...document.querySelectorAll('#modal .c[data-req]')].some(c => !c.checked)) m.textContent = ''; };
+    all.onchange = () => { document.querySelectorAll('#modal .c').forEach(c => c.checked = all.checked); clr(); };
+    document.querySelectorAll('#modal .c').forEach(c => c.onchange = () => { all.checked = [...document.querySelectorAll('#modal .c')].every(x => x.checked); clr(); });
+  }
+  document.querySelectorAll('#modal input:not([type=checkbox])').forEach(i => i.addEventListener('input', () => setErr(i.id, '')));
+  $('#fm')?.addEventListener('submit', e => { e.preventDefault(); if (!busy) submit(); });
+  setTimeout(() => $('#modal input:not([type=checkbox])')?.focus(), 50);
+}
+async function submit() {
+  const v = id => ($('#' + id)?.value || '');
+  try {
+    if (view === 'login') {
+      let ok = setErr('email', SRAuth.validate.email(v('email').trim()));
+      ok = setErr('pw', v('pw') ? '' : '비밀번호를 입력해 주세요.') && ok; if (!ok) return;
+      setBusy(true, '로그인 중');
+      await SRAuth.signIn({ email: v('email'), password: v('pw'), remember: $('#remember').checked });
+      SRAuth.guest.set(false); window.SRSplashSkip?.(); location.href = next();
+    } else if (view === 'signup') {
+      let ok = setErr('name', SRAuth.validate.name(v('name')));
+      ok = setErr('email', SRAuth.validate.email(v('email').trim())) && ok;
+      ok = setErr('pw', SRAuth.validate.password(v('pw'))) && ok;
+      ok = setErr('pw2', v('pw2') !== v('pw') ? '비밀번호가 서로 달라요.' : '') && ok;
+      const miss = [...document.querySelectorAll('#modal .c[data-req]')].some(c => !c.checked);
+      $('#m-consent').textContent = miss ? '필수 항목에 모두 동의해 주세요.' : '';
+      if (!ok || miss) return;
+      setBusy(true, '가입 중');
+      const r = await SRAuth.signUp({ name: v('name'), email: v('email'), password: v('pw'), marketing: $('#cMkt').checked });
+      if (r.needsConfirm) { setBusy(false); openAuth('sent', { ok: true, text: `${v('email').trim()} 으로 인증 메일을 보냈어요. 메일 속 링크를 누르면 가입이 끝나요.` }); return; }
+      SRAuth.guest.set(false); window.SRSplashSkip?.(); location.href = SRAuth.appURL() + '?welcome=1';
+    } else if (view === 'reset') {
+      if (!setErr('email', SRAuth.validate.email(v('email').trim()))) return;
+      setBusy(true, '보내는 중');
+      await SRAuth.reset(v('email'));
+      setBusy(false); openAuth('sent', { ok: true, text: `${v('email').trim()} 으로 비밀번호 재설정 링크를 보냈어요.` });
+    } else if (view === 'newpw') {
+      let ok = setErr('pw', SRAuth.validate.password(v('pw')));
+      ok = setErr('pw2', v('pw2') !== v('pw') ? '비밀번호가 서로 달라요.' : '') && ok; if (!ok) return;
+      setBusy(true, '바꾸는 중');
+      await SRAuth.updatePassword(v('pw'));
+      window.SRSplashSkip?.(); location.href = SRAuth.appURL();
+    }
+  } catch (e) { setBusy(false); const a = document.createElement('div'); a.className = 'alert err'; a.textContent = e.message; $('#modal .alert')?.remove(); $('#fm').prepend(a); }
+}
+function goGuest() { SRAuth.guest.set(true); window.SRSplashSkip?.(); location.href = SRAuth.appURL() + '?guest=1'; }
+
+document.addEventListener('click', e => { const b = e.target.closest('[data-auth]'); if (b) { e.preventDefault(); openAuth(b.dataset.auth); } });
+$('#guestBtn').onclick = goGuest;
+if (!SRAuth.allowGuest) $('#guestBtn').classList.add('hide');
+if (SRAuth.social.includes('google')) {
+  const hg = $('#heroGoogle'); hg.classList.remove('hide');
+  $('#heroCta [data-auth=signup]').classList.add('ghost');
+  $('#heroNote').textContent = 'Google 계정으로 바로 · 이메일 가입도 30초 · 카드 등록 필요 없음';
+  hg.onclick = async () => { hg.disabled = true; window.SRSplashSkip?.(); try { await SRAuth.oauth('google'); } catch (e) { hg.disabled = false; openAuth('login', { text: e.message }); } };
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').innerHTML) closeAuth(); });
+
+/* 이미 로그인한 사람 → 헤더·버튼을 '앱 열기'로 */
+(async () => {
+  let u = null; try { u = await SRAuth.session(); } catch {}
+  if (u) {
+    $('#hdRight').innerHTML = `<button class="ibtn" id="themeBtn2" aria-label="화면 테마 전환">${$('#themeBtn').innerHTML}</button><span class="me"><span class="av">${esc((u.name || '?').slice(0, 1))}</span></span><a class="btn sm" href="${SRAuth.appURL()}">앱 열기</a>`;
+    $('#themeBtn2').onclick = () => { $('#themeBtn').click(); $('#themeBtn2').innerHTML = $('#themeBtn').innerHTML; };
+    $('#heroCta').innerHTML = `<a class="btn lg" href="${SRAuth.appURL()}">${esc(u.name)}님, 이어서 연습하기</a><small>${esc(u.email)} 으로 로그인되어 있어요</small>`;
+    document.querySelectorAll('[data-auth]').forEach(b => { b.removeAttribute('data-auth'); b.onclick = () => { window.SRSplashSkip?.(); location.href = SRAuth.appURL(); }; });
+  }
+  if (location.hash === '#reset' || /type=recovery/.test(location.hash)) openAuth('newpw');
+  SRAuth.onRecovery?.(() => openAuth('newpw'));
+  if (qs.has('oauth_err')) openAuth('login', { text: 'Google 로그인을 완료하지 못했어요. 다시 시도해 주세요. (' + qs.get('oauth_err') + ')' });
+  else if (qs.has('login')) openAuth('login', qs.get('reason') === 'expired' ? { text: '로그인이 필요해요. 다시 로그인해 주세요.' } : null);
+  else if (qs.has('signup')) openAuth('signup');
+})();
+</script>
+</body>
+</html>

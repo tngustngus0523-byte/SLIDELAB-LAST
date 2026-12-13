@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="VlWdiJDtImS_fFybkwZDtZGnH0slqsR3aXXKGwEx3ls" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="PPT를 올리면 AI가 점수·피드백·발표 대본·예상 질문·리허설까지 도와주는 발표 코치">
+<title>SlideRead</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/web/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/web/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f7f7f8;--sf:#fff;--sf2:#f4f4f5;--bd:#e7e7ea;--bd2:#f0f0f2;--tx:#111114;--tx2:#55555c;--tx3:#9a9aa2;--ac:#111114;--ac2:#3a3a40;--acs:#ececef;--gold:#c8961a;--golds:#fbf3df;--goldtx:#7a5a08;--ok:#16a34a;--oks:#ecfdf3;--wn:#d97706;--wns:#fffbeb;--bad:#dc2626;--bads:#fef2f2;--ink:#111114;--onink:#fff;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f12;--sf:#17171b;--sf2:#1f1f24;--bd:#2a2a31;--bd2:#222228;--tx:#f2f2f4;--tx2:#b4b4bc;--tx3:#75757e;--ac:#f2f2f4;--ac2:#d4d4d8;--acs:#2a2a31;--gold:#e0b440;--golds:#2e2610;--goldtx:#f0cd6e;--ok:#4ade80;--oks:#12251a;--wn:#fbbf24;--wns:#2a2210;--bad:#f87171;--bads:#2c1515;--ink:#f2f2f4;--onink:#111114;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f0f12;--sf:#17171b;--sf2:#1f1f24;--bd:#2a2a31;--bd2:#222228;--tx:#f2f2f4;--tx2:#b4b4bc;--tx3:#75757e;--ac:#f2f2f4;--ac2:#d4d4d8;--acs:#2a2a31;--gold:#e0b440;--golds:#2e2610;--goldtx:#f0cd6e;--ok:#4ade80;--oks:#12251a;--wn:#fbbf24;--wns:#2a2210;--bad:#f87171;--bads:#2c1515;--ink:#f2f2f4;--onink:#111114;--sh:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Segoe UI',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input,textarea,select{font-family:inherit;color:var(--tx);background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;font-size:14px;width:100%}
+textarea{resize:vertical;line-height:1.7}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+svg{flex-shrink:0}
+.hide{display:none!important}
+body:not(.ai-on) .ai-only{display:none!important}
+body.ai-on .free-only{display:none!important}
+/* topbar */
+.topbar{height:56px;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:0 12px;padding-top:env(safe-area-inset-top);position:fixed;top:0;left:0;right:0;z-index:200}
+.tl,.tr{display:flex;align-items:center;gap:4px}
+.ibtn{width:38px;height:38px;border-radius:9px;border:none;background:none;display:flex;align-items:center;justify-content:center;color:var(--tx2)}
+.ibtn:hover{background:var(--sf2);color:var(--tx)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:6px 8px;border-radius:8px;border:none;background:none}
+.logo-i{width:26px;height:26px;background:var(--ink);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--onink)}
+.tl{flex:1;min-width:0}
+.topnav{display:flex;align-items:center;gap:1px;margin-left:6px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.topnav::-webkit-scrollbar{display:none}
+.nsep{width:1px;height:16px;background:var(--bd);margin:0 5px;flex-shrink:0}
+.tr{flex-shrink:0;margin-left:8px}
+.tnav{width:38px;height:38px;color:var(--tx2);border-radius:9px;border:none;background:none;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.tip{position:fixed;z-index:600;background:var(--ink);color:var(--onink);font-size:12px;font-weight:600;padding:5px 9px;border-radius:7px;pointer-events:none;white-space:nowrap;transform:translateX(-50%);animation:fade .1s}
+.tnav:hover{background:var(--sf2);color:var(--tx)}
+.tnav.on{color:var(--ac);background:var(--acs)}
+.streak-chip{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--wn);background:var(--wns);padding:5px 10px;border-radius:20px;border:none}
+.newbtn span{margin-left:1px}
+.acct{width:34px;height:34px;border-radius:50%;border:none;background:var(--ink);color:var(--onink);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-left:2px;flex-shrink:0}
+.acct.guest{width:auto;border-radius:9px;padding:0 12px;font-size:12px;background:var(--sf2);color:var(--tx);border:1px solid var(--bd)}
+.acc-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.acc-h .acct{width:44px;height:44px;font-size:17px;margin:0}
+.acc-list{display:flex;flex-direction:column;gap:6px}
+.probtn{gap:5px}
+
+.statbar{position:fixed;top:calc(56px + env(safe-area-inset-top));left:0;right:0;height:46px;z-index:190;background:var(--sf);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:6px;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.statbar::-webkit-scrollbar{display:none}
+.sc{display:flex;align-items:center;gap:6px;flex-shrink:0;height:32px;padding:0 11px;border-radius:9px;border:1px solid var(--bd2);background:var(--sf2);font-size:12px;color:var(--tx2);white-space:nowrap}
+.sc:hover{border-color:var(--bd);color:var(--tx)}
+.sc-t{font-weight:600;color:var(--tx)}
+.sc-m{font-size:11px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.lvb{font-size:11px;font-weight:800;background:var(--ink);color:var(--onink);padding:2px 6px;border-radius:5px}
+.xpbar{width:54px;height:5px;border-radius:3px;background:var(--bd);overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.sc.hot{color:var(--wn);background:var(--wns);border-color:transparent}
+.sc.done{color:var(--ok);background:var(--oks);border-color:transparent}
+.sc.cur{color:var(--ac);background:var(--acs);border-color:transparent}
+.qdots{display:flex;gap:3px}.qdots i{width:6px;height:6px;border-radius:50%;background:var(--bd)}.qdots i.on{background:var(--ok)}
+.mini{display:flex;gap:2px}.mini i{width:18px;height:18px;border-radius:50%;background:var(--bc,var(--wn));color:#fff;display:flex;align-items:center;justify-content:center}
+.pop{position:fixed;z-index:260;background:var(--sf);border:1px solid var(--bd);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.16);padding:16px;max-height:70vh;overflow-y:auto;animation:fade .12s}
+.pop-h{font-size:14px;font-weight:700}
+.pop-r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--bd2)}
+.pop-r:last-of-type{border-bottom:none}
+.pop-r b{color:var(--ac);font-size:12px}
+.pop-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pb{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;text-align:center;color:var(--tx3)}
+.pb .bdg-i{width:38px;height:38px;margin:0}
+.pb.on{color:var(--tx);font-weight:650}
+.pb.on .bdg-i{opacity:1;background:var(--bc);border:none;color:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--bc) 22%,transparent)}
+/* mock banner */
+.mockbar{max-width:760px;margin:14px auto 0;padding:10px 14px;border-radius:10px;background:var(--wns);color:var(--wn);font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mockbar b{color:var(--tx)}
+@media (max-width:792px){.mockbar{margin:12px 16px 0}}
+/* sidebar */
+.sb-nav{padding:10px 14px 12px;border-bottom:1px solid var(--bd2)}
+.sb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:8px}
+.sb-grid button{font-size:12px;padding:8px 4px;border-radius:7px;border:1px solid var(--bd2);background:var(--sf2);color:var(--tx2)}
+.sb-grid button:hover{color:var(--tx);border-color:var(--bd)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:240}
+.overlay.show{display:block}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;max-width:85vw;background:var(--sf);border-right:1px solid var(--bd);z-index:250;display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .22s cubic-bezier(.4,0,.2,1);padding-top:env(safe-area-inset-top)}
+.sidebar.open{transform:none}
+.sb-head{padding:14px 14px 10px;border-bottom:1px solid var(--bd2);display:flex;flex-direction:column;gap:10px}
+.sb-top{display:flex;justify-content:space-between;align-items:center}
+.lbl{font-size:11px;font-weight:700;color:var(--tx3);letter-spacing:.06em}
+.sb-list{flex:1;overflow-y:auto;padding:6px 8px}
+.sb-foot{padding:8px;border-top:1px solid var(--bd2);display:flex;flex-wrap:wrap;gap:2px}
+.sb-foot button{font-size:12px;color:var(--tx3);border:none;background:none;padding:6px 8px;border-radius:6px}
+.sb-foot button:hover{background:var(--sf2);color:var(--tx)}
+.pitem{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;border:none;background:none;width:100%;text-align:left}
+.pitem:hover,.pitem.on{background:var(--sf2)}
+.pitem-i{width:30px;height:30px;border-radius:7px;background:var(--sf2);display:flex;align-items:center;justify-content:center;color:var(--tx3);font-size:11px;font-weight:700}
+.pitem-n{font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem-m{font-size:11px;color:var(--tx3)}
+.empty-s{padding:28px 12px;text-align:center;color:var(--tx3);font-size:12px;line-height:1.7}
+/* layout */
+main{padding-top:calc(102px + env(safe-area-inset-top));min-height:100vh;padding-bottom:40px}
+.page{display:none}.page.on{display:block}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh)}
+.pad{padding:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;padding:10px 16px;border-radius:9px;border:1px solid transparent;background:var(--ink);color:var(--onink);white-space:nowrap;transition:opacity .12s,background .12s}
+.btn:hover:not(:disabled){opacity:.88}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ac{background:var(--ink);color:var(--onink)}
+.btn.pro{background:var(--gold);color:#1c1606;border-color:transparent}
+.btn.pro:hover:not(:disabled){opacity:.9}
+.btn.pro-o{background:var(--golds);color:var(--goldtx);border-color:transparent}
+.tag.pro{background:var(--golds);color:var(--goldtx);letter-spacing:.04em}
+.modal.wide{max-width:900px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media (max-width:860px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;position:relative;min-width:0}
+.plan ul{flex:1}
+.plan .btn{margin-top:12px}
+.plan-tag{position:absolute;top:-9px;right:12px;font-size:10px;font-weight:800;background:var(--gold);color:#1c1606;padding:2px 8px;border-radius:20px}
+.plan.cur{background:var(--sf2)}
+.owner{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--sf2);display:flex;flex-direction:column;gap:8px}
+.lic{margin-top:14px;padding-top:14px;border-top:1px solid var(--bd2);display:flex;flex-direction:column;gap:8px}
+.lic input{padding:8px 10px;font-size:13px;letter-spacing:.04em}
+.cmts{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.cmt{font-size:13px;background:var(--sf2);border-radius:8px;padding:8px 10px;line-height:1.6}
+.cmt-in{display:flex;gap:6px}.cmt-in input{padding:7px 10px;font-size:13px}
+.sws{display:flex;gap:10px;flex-wrap:wrap}
+.sw{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;background:none;font-size:11px;color:var(--tx2)}
+.sw i{width:38px;height:38px;border-radius:50%;border:2px solid var(--bd);display:block}
+.sw.on i{outline:2px solid var(--tx);outline-offset:3px}
+.sw.lock i{opacity:.45}
+body.paid .bdg.on .bdg-i{box-shadow:0 0 0 3px var(--sf),0 0 0 5px var(--gold),0 4px 12px color-mix(in srgb,var(--bc) 40%,transparent)}
+body.paid .pb.on .bdg-i{box-shadow:0 0 0 2px var(--sf),0 0 0 4px var(--gold)}
+.adslot{border:1px dashed var(--bd);border-radius:12px;padding:14px;text-align:center;font-size:11px;color:var(--tx3);margin-top:16px}
+.plan.hl{border:1.5px solid var(--gold);background:var(--golds)}
+.plan-p{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.plan-p small{font-size:12px;font-weight:500;color:var(--tx3)}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:12px;color:var(--tx2)}
+.plan li{display:flex;gap:6px;align-items:flex-start}
+.plan li svg{margin-top:2px}
+.btn.ghost{background:var(--sf);color:var(--tx);border-color:var(--bd)}
+.btn.ghost:hover{background:var(--sf2)}
+.btn.sm{font-size:12px;padding:6px 11px;border-radius:7px}
+.btn.full{width:100%}
+.btn.danger{color:var(--bad)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.muted{color:var(--tx3)}
+.small{font-size:12px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px;background:var(--sf2);color:var(--tx2)}
+.tag.ac{background:var(--acs);color:var(--ac)}
+.tag.ok{background:var(--oks);color:var(--ok)}
+.tag.wn{background:var(--wns);color:var(--wn)}
+.tag.bad{background:var(--bads);color:var(--bad)}
+.ai-note{font-size:11px;color:var(--tx3);display:flex;align-items:center;gap:4px}
+/* home */
+.hero{text-align:center;padding:56px 16px 28px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ac);background:var(--acs);padding:5px 12px;border-radius:20px;margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,5.5vw,38px);font-weight:750;line-height:1.25;letter-spacing:-.025em;margin-bottom:12px}
+.hero p{font-size:15px;color:var(--tx2);line-height:1.7;max-width:440px;margin:0 auto}
+.drop{border:1.5px dashed var(--bd);border-radius:16px;padding:34px 20px;text-align:center;cursor:pointer;transition:all .15s;background:var(--sf)}
+.drop:hover,.drop.drag{border-color:var(--ac);background:var(--acs)}
+.drop-i{width:48px;height:48px;border-radius:12px;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.drop-t{font-size:15px;font-weight:600;margin-bottom:4px}
+.drop-s{font-size:12px;color:var(--tx3)}
+.or{display:flex;align-items:center;gap:10px;color:var(--tx3);font-size:12px;margin:14px 0}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--bd)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.feat{padding:16px}
+.feat-i{width:32px;height:32px;border-radius:8px;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:16px}
+.feat-t{font-size:13px;font-weight:650;margin-bottom:3px}
+.feat-d{font-size:12px;color:var(--tx2);line-height:1.6}
+.sec-h{font-size:16px;font-weight:700;margin:32px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.tipbox{display:flex;gap:12px;align-items:flex-start;padding:16px}
+/* project */
+.phead{padding:24px 0 14px}
+.ptitle{font-size:20px;font-weight:700;letter-spacing:-.01em;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.ptitle button{border:none;background:none;color:var(--tx3);padding:4px;border-radius:6px;display:flex}
+.ptitle button:hover{background:var(--sf2)}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--bd);margin-bottom:18px;scrollbar-width:none;position:sticky;top:calc(102px + env(safe-area-inset-top));background:var(--bg);z-index:50}
+.tabs::-webkit-scrollbar{display:none}
+.tab{font-size:13px;padding:11px 12px;border:none;background:none;color:var(--tx2);border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.tab:hover{color:var(--tx)}
+.tab.on{color:var(--tx);font-weight:650;border-bottom-color:var(--tx)}
+.tab .dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.score-wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring{position:relative;width:120px;height:120px}
+.ring-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-n b{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.ring-n span{font-size:11px;color:var(--tx3);margin-top:3px}
+.bars{flex:1;min-width:220px;display:flex;flex-direction:column;gap:9px}
+.bar-r{display:grid;grid-template-columns:64px 1fr 30px;gap:10px;align-items:center;font-size:12px}
+.bar{height:7px;border-radius:4px;background:var(--sf2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.oneline{font-size:15px;font-weight:600;line-height:1.6;margin-top:16px;padding-top:16px;border-top:1px solid var(--bd2)}
+.check{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd2);font-size:13px}
+.check:last-child{border-bottom:none}
+.ck{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.check .grow{flex:1}
+.prog{height:6px;background:var(--sf2);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac);border-radius:4px;transition:width .5s}
+.blk{margin-bottom:12px}
+.blk-h{font-size:12px;font-weight:700;color:var(--tx3);letter-spacing:.04em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.blist{list-style:none;display:flex;flex-direction:column;gap:8px}
+.blist li{font-size:14px;line-height:1.7;color:var(--tx);padding-left:14px;position:relative}
+.blist li::before{content:'';position:absolute;left:2px;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--tx3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;padding:6px 11px;border-radius:20px;border:1px solid var(--bd);background:var(--sf);color:var(--tx2)}
+button.chip:hover{border-color:var(--ac);color:var(--ac)}
+.chip.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.imp{padding:14px 16px;border:1px solid var(--bd2);border-radius:10px;margin-bottom:8px}
+.imp-t{font-weight:650;font-size:14px;margin-bottom:4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.imp-d{font-size:13px;color:var(--tx2);line-height:1.7}
+.slide{padding:16px 18px;border-bottom:1px solid var(--bd2)}
+.slide:last-child{border-bottom:none}
+.slide-h{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.sn{font-size:11px;font-weight:700;color:var(--tx3);background:var(--sf2);border-radius:6px;padding:3px 7px;flex-shrink:0;margin-top:1px}
+.st{font-weight:650;font-size:14px;flex:1}
+.sbody{font-size:13px;color:var(--tx2);line-height:1.7;white-space:pre-wrap}
+.snotes{font-size:12px;color:var(--tx3);margin-top:6px;padding:8px 10px;background:var(--sf2);border-radius:7px;white-space:pre-wrap}
+.scom{margin-top:10px;font-size:13px;line-height:1.7;padding:10px 12px;border-left:3px solid var(--ac);background:var(--acs);border-radius:0 8px 8px 0}
+.script-txt{font-size:15px;line-height:1.95;white-space:pre-wrap;padding:12px 14px;background:var(--sf2);border-radius:9px;outline:none;border:1px solid transparent}
+.script-txt:empty::before{content:attr(data-ph);color:var(--tx3)}
+.script-txt:focus{border-color:var(--ac);background:var(--sf)}
+.pause{color:var(--tx3);font-size:.85em}
+.emph{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.opt-grp{margin-bottom:14px}
+.opt-grp .lbl{margin-bottom:8px;display:block}
+.qa{border:1px solid var(--bd2);border-radius:12px;padding:16px;margin-bottom:10px}
+.qa-q{font-size:15px;font-weight:650;line-height:1.6;margin:6px 0 10px}
+.qa-a{font-size:14px;line-height:1.75;color:var(--tx2);padding:12px 14px;background:var(--sf2);border-radius:9px;margin-bottom:10px}
+.quiz-o{display:block;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);margin-bottom:7px;font-size:14px;line-height:1.5}
+.quiz-o:hover:not(:disabled){border-color:var(--ac)}
+.quiz-o.right{border-color:var(--ok);background:var(--oks)}
+.quiz-o.wrong{border-color:var(--bad);background:var(--bads)}
+.quiz-o:disabled{cursor:default}
+.chat{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.msg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.7;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--ink);color:var(--onink);border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--sf);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.chat-in{display:flex;gap:8px;position:sticky;bottom:12px;background:var(--bg);padding-top:8px}
+.chat-in textarea{min-height:44px;max-height:140px;resize:none}
+.loading{display:flex;flex-direction:column;align-items:center;gap:14px;padding:44px 20px;text-align:center}
+.spin{width:28px;height:28px;border:2.5px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-t{font-size:14px;font-weight:600}
+.load-tip{font-size:12px;color:var(--tx3);max-width:340px;line-height:1.7;min-height:40px}
+.empty{text-align:center;padding:40px 20px}
+.empty-i{width:48px;height:48px;border-radius:12px;background:var(--sf2);color:var(--tx2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.empty-t{font-size:15px;font-weight:650;margin-bottom:4px}
+.empty-d{font-size:13px;color:var(--tx2);margin-bottom:16px;line-height:1.7}
+.err{font-size:13px;color:var(--bad);background:var(--bads);border-radius:10px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+/* library */
+.stat{padding:16px}
+.stat b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--tx3)}
+.heat{display:grid;grid-template-columns:repeat(14,minmax(0,22px));gap:5px}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--sf2)}
+.heat i.on{background:var(--ac)}
+.heat i.today{outline:1.5px solid var(--tx3)}
+.bdg{padding:16px 10px 14px;text-align:center;border-radius:12px;border:1px dashed var(--bd);background:transparent;position:relative}
+.bdg-i{width:48px;height:48px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:transparent;border:1.5px dashed var(--bd);color:var(--tx3);opacity:.55}
+.bdg.on{border:1px solid color-mix(in srgb,var(--bc) 35%,transparent);background:color-mix(in srgb,var(--bc) 9%,var(--sf))}
+.bdg.on .bdg-i{opacity:1;background:var(--bc);border:none;color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--bc) 22%,transparent),0 4px 12px color-mix(in srgb,var(--bc) 40%,transparent)}
+.bdg.on .bdg-i svg{stroke-width:2.2}
+.bdg:not(.on) .bdg-t{color:var(--tx3)}
+.bdg-at{font-size:10px;font-weight:700;color:var(--bc);margin-top:6px}
+.bdg-lock{font-size:10px;color:var(--tx3);margin-top:6px}
+.bdg-t{font-size:12px;font-weight:650}
+.bdg-d{font-size:11px;color:var(--tx3);margin-top:2px;line-height:1.5}
+.lib-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--bd2)}
+.lib-item:last-child{border-bottom:none}
+.lib-main{flex:1;min-width:0;cursor:pointer}
+/* policy */
+.policy{font-size:13px;color:var(--tx2);line-height:1.9}
+.policy h2{font-size:18px;color:var(--tx);margin-bottom:14px}
+.policy h3{font-size:13px;font-weight:700;color:var(--tx);margin:18px 0 4px}
+.policy ul{padding-left:1.2em}
+/* modal & toast */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:400;display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .15s}
+.modal{background:var(--sf);border-radius:16px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal h3{font-size:17px;margin-bottom:8px}
+@keyframes fade{from{opacity:0}}
+.stamp-wrap{position:fixed;inset:0;z-index:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(10,10,12,.45);backdrop-filter:blur(2px);animation:fade .15s;cursor:pointer;padding:16px}
+.stamp-wrap.out{opacity:0;transition:opacity .25s}
+.stamp{position:relative;width:210px;height:210px;border-radius:50%;color:var(--bc);background:color-mix(in srgb,var(--bc) 10%,#fffdf8);border:7px solid var(--bc);display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);animation:stampIn .5s cubic-bezier(.2,.9,.3,1.25) both;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.stamp-ring{position:absolute;inset:8px;border-radius:50%;border:2.5px dashed var(--bc);opacity:.75}
+.stamp-in{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.stamp-in svg{stroke-width:2.4}
+.stamp-in b{font-size:22px;font-weight:900;letter-spacing:.02em;line-height:1.1;border-top:2.5px solid var(--bc);border-bottom:2.5px solid var(--bc);padding:4px 10px}
+.stamp-in span{font-size:12px;font-weight:800;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.stamp-ink{position:absolute;inset:0;width:100%;height:100%;fill:var(--bc);opacity:.55;animation:fade .2s .35s both}
+.stamp::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:4px solid var(--bc);opacity:0;animation:ripple .6s .3s ease-out}
+.stamp-cap{color:#fff;text-align:center;font-size:16px;animation:capIn .35s .45s both;display:flex;flex-direction:column;gap:4px;align-items:center}
+.stamp-cap span{font-size:13px;color:#ffd77a;font-weight:700}
+.stamp-cap small{font-size:12px;opacity:.8}
+.stamp-tap{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));color:rgba(255,255,255,.55);font-size:11px}
+@keyframes stampIn{0%{transform:scale(2.8) rotate(-32deg);opacity:0}55%{transform:scale(.9) rotate(-10deg);opacity:1}75%{transform:scale(1.05) rotate(-13deg)}100%{transform:scale(1) rotate(-12deg)}}
+@keyframes ripple{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes capIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes thud{0%,100%{transform:none}30%{transform:translateY(3px)}60%{transform:translateY(-1px)}}
+body.thud main{animation:thud .26s}
+@media (prefers-reduced-motion:reduce){.stamp,.stamp-cap,.stamp::after,.stamp-ink{animation:none!important}body.thud main{animation:none}}
+body.stamping .toasts{opacity:0}
+.toasts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:500;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:calc(100% - 32px);max-width:420px}
+.toast{background:var(--ink);color:var(--onink);font-size:13px;padding:11px 16px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.2);animation:up .25s cubic-bezier(.2,.8,.2,1);display:flex;gap:8px;align-items:center}
+@keyframes up{from{transform:translateY(12px);opacity:0}}
+.footer{max-width:760px;margin:40px auto 0;padding:20px 16px;border-top:1px solid var(--bd);font-size:11px;color:var(--tx3);line-height:1.8}
+/* practice */
+.pr{position:fixed;inset:0;background:#0b0b0e;color:#f2f2f4;z-index:300;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.pr-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px;border-bottom:1px solid #222}
+.pr .ibtn{color:#bbb}.pr .ibtn:hover{background:#1c1c21;color:#fff}
+.pr .ibtn.on{background:#2c2c33;color:#fff}
+.pr-time{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700}
+.pr-time small{color:#777;font-weight:500}
+.pr-body{flex:1;overflow-y:auto;padding:28px 22px 60px;max-width:900px;width:100%;margin:0 auto;scroll-behavior:smooth}
+.pr-st{font-size:13px;color:#8b8b95;margin-bottom:14px;font-weight:600}
+.pr-txt{line-height:1.75;white-space:pre-wrap;font-weight:500}
+.pr-txt .pause{color:#6b6b75}.pr-txt .emph{color:#fff;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.pr-bot{border-top:1px solid #222;padding:12px 14px}
+.pr-sbar{height:4px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:10px}
+.pr-sbar i{display:block;height:100%;background:#e5e5e8;transition:width .25s linear}
+.pr-sbar i.over{background:#f87171}
+.pr-nav{display:flex;align-items:center;gap:10px}
+.pr-nav .btn{background:#1f1f24;color:#fff}
+.pr-nav .btn.ac{background:#f2f2f4;color:#111114}
+.pr-next{flex:1;font-size:12px;color:#777;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.pr-live{font-size:12px;color:#9a9aa2;padding:8px 14px;border-top:1px solid #1c1c21;display:flex;gap:10px;align-items:center;min-height:36px}
+.pr-live .tx{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;direction:rtl;text-align:left}
+.res-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.res-big div{background:var(--sf2);border-radius:10px;padding:12px 8px;text-align:center}
+.res-big b{display:block;font-size:19px;font-weight:800}
+.res-big span{font-size:11px;color:var(--tx3)}
+.tbars{display:flex;align-items:flex-end;gap:3px;height:70px;margin:8px 0 4px}
+.tbars i{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:3px;position:relative}
+.tbars i.over{background:var(--bad)}
+@media (max-width:720px){
+  .topnav{margin-left:0}
+  .logo{font-size:0;gap:0;padding:6px}
+  .tnav{width:36px}
+  .newbtn span{display:none}
+  .phead>div:first-child{min-width:100%!important}
+  .newbtn{padding:7px 9px}
+  .sc{padding:0 9px}
+  .grid3{grid-template-columns:1fr 1fr}
+  .pad{padding:16px}
+  .hero{padding:36px 8px 22px}
+  .bar-r{grid-template-columns:56px 1fr 28px}
+  .ring{width:100px;height:100px}
+  .ring svg{width:100px;height:100px}
+  .ring-n b{font-size:26px}
+}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+@media print{.statbar,.pop,.topbar,.tabs,.sidebar,.overlay,.footer,.toasts{display:none!important}main{padding-top:0}}
+</style>
+</head>
+<body>
+<script src="splash.js"></script>
+
+<div class="overlay" id="overlay" data-act="closeSidebar"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="내 발표 목록">
+  <div class="sb-head">
+    <div class="sb-top"><span class="lbl">내 발표</span><button class="ibtn" data-act="closeSidebar" aria-label="닫기"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <button class="btn ghost full" data-act="newUpload"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>새 PPT 분석</button>
+  </div>
+  <div class="sb-list" id="sbList"></div>
+  <div class="sb-foot">
+    <button data-go="/library">기록·배지</button>
+    <button data-go="/privacy">개인정보 처리방침</button>
+    <button data-go="/terms">이용약관</button>
+  </div>
+</aside>
+
+<header class="topbar">
+  <div class="tl">
+    <button class="ibtn" data-act="toggleSidebar" aria-label="메뉴"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="logo" data-go="/"><span class="logo-i"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M7 8h10M7 12h6M12 17v4"/></svg></span>SlideRead</button>
+    <nav class="topnav" aria-label="주요 메뉴" id="topnav">
+      <button class="tnav" data-go="/" data-nav="home" data-tip="홈" aria-label="홈" data-ic="home"></button>
+      <button class="tnav" data-act="toggleSidebar" data-nav="list" data-tip="내 발표" aria-label="내 발표" data-ic="folder"></button>
+      <span class="nsep"></span>
+      <button class="tnav" data-act="navTab" data-v="overview" data-nav="tab-overview" data-tip="개요" aria-label="개요" data-ic="gauge"></button>
+      <button class="tnav" data-act="navTab" data-v="analysis" data-nav="tab-analysis" data-tip="분석" aria-label="분석" data-ic="chart"></button>
+      <button class="tnav" data-act="navTab" data-v="slides" data-nav="tab-slides" data-tip="슬라이드" aria-label="슬라이드" data-ic="layers"></button>
+      <button class="tnav" data-act="navTab" data-v="script" data-nav="tab-script" data-tip="대본" aria-label="대본" data-ic="pen"></button>
+      <button class="tnav" data-act="navTab" data-v="qa" data-nav="tab-qa" data-tip="예상 질문" aria-label="예상 질문" data-ic="help"></button>
+      <button class="tnav" data-act="navTab" data-v="quiz" data-nav="tab-quiz" data-tip="퀴즈" aria-label="퀴즈" data-ic="checksq"></button>
+      <button class="tnav" data-act="navTab" data-v="practice" data-nav="tab-practice" data-tip="리허설" aria-label="리허설" data-ic="mic"></button>
+      <button class="tnav" data-act="navTab" data-v="chat" data-nav="tab-chat" data-tip="AI 코치" aria-label="AI 코치" data-ic="chat"></button>
+      <span class="nsep"></span>
+      <button class="tnav" data-go="/badges" data-nav="badges" data-tip="배지" aria-label="배지" data-ic="medal"></button>
+      <button class="tnav" data-go="/library" data-nav="library" data-tip="활동 기록" aria-label="활동 기록" data-ic="cal"></button>
+      <button class="tnav" data-go="/tips" data-nav="tips" data-tip="발표 꿀팁" aria-label="발표 꿀팁" data-ic="bulb"></button>
+      <button class="tnav" data-go="/guide" data-nav="guide" data-tip="이용 가이드" aria-label="이용 가이드" data-ic="book"></button>
+    </nav>
+  </div>
+  <div class="tr">
+    <button class="btn sm pro-o probtn" data-act="pro" data-tip="PRO로 업그레이드" aria-label="PRO로 업그레이드"><span>PRO</span></button>
+    <button class="btn sm newbtn" data-act="newUpload"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>새 PPT</span></button>
+    <button class="ibtn" data-act="apiKey" data-tip="AI 연결 설정" aria-label="AI 연결 설정" id="keyBtn"></button>
+    <button class="ibtn" data-act="toggleTheme" aria-label="화면 테마 전환" id="themeBtn"></button>
+    <button class="acct" id="acctBtn" data-act="acct" aria-label="내 계정"></button>
+  </div>
+</header>
+<div class="statbar" id="statbar" role="toolbar" aria-label="내 진행 상황"></div>
+<div class="pop hide" id="pop" role="dialog"></div>
+
+<input type="file" id="fileInput" accept=".pptx,.slideread,application/vnd.openxmlformats-officedocument.presentationml.presentation" class="hide">
+
+<main>
+  <div class="mockbar hide" id="mockBar"><span><b>체험 모드</b> · 실제 AI 대신 미리 정해진 예시 답변이 나와요</span><button class="btn sm" data-act="exitDemo">실제 AI로 전환</button></div>
+  <section class="page" id="page-home"></section>
+  <section class="page" id="page-project"></section>
+  <section class="page" id="page-library"></section>
+
+  <section class="page" id="page-tips"></section>
+  <section class="page" id="page-guide"></section>
+  <section class="page" id="page-privacy"><div class="wrap"><div class="card pad policy" style="margin-top:28px">
+    <h2>개인정보 처리방침</h2>
+    <p>SlideRead(이하 "서비스")는 「개인정보 보호법」 등 관련 법령을 준수하며, 이용자의 정보를 아래와 같이 처리합니다.</p>
+    <h3>1. 처리하는 정보</h3>
+    <ul><li><b>회원가입 시</b> 이메일, 이름(닉네임), 비밀번호(복호화할 수 없게 암호화해 저장), 가입일, 마케팅 수신 동의 여부를 수집합니다.</li>
+    <li>이용 목적: 회원 식별과 로그인, 서비스 제공, 문의 응대, (동의한 경우에 한해) 새 기능·이벤트 안내</li>
+    <li>보유 기간: 회원 탈퇴 시까지. 탈퇴하면 회원 정보를 지체 없이 파기합니다.</li>
+    <li>'로그인 없이 둘러보기'로 이용하면 회원 정보를 수집하지 않습니다.</li>
+    <li>업로드한 PPT 파일은 <b>이용자 기기(브라우저) 안에서</b> 텍스트만 추출하며, 파일 원본은 서버로 전송되지 않습니다.</li>
+    <li class="ai-only">추출된 슬라이드 텍스트와 AI 코치에 입력한 질문은 결과 생성을 위해 AI 처리 업체로 전송됩니다.</li>
+    <li class="ai-only">서비스 제공 과정에서 접속 IP 등이 남용 방지 목적으로 일시 처리될 수 있습니다.</li></ul>
+    <h3>2. 처리 위탁 및 국외 이전</h3>
+    <ul><li>회원 계정 관리: Supabase, Inc. — 로그인과 계정 정보 보관 (보관 지역은 운영자가 선택한 서버 지역)</li></ul>
+    <p class="free-only">발표 자료 관련 기능은 모두 이용자 기기 안에서 처리되며, 업로드한 자료를 외부로 전송하지 않습니다. 유료 AI 기능을 출시할 때 이 방침을 개정하여 미리 알려 드립니다.</p>
+    <ul class="ai-only"><li>수탁자: Anthropic, PBC (미국) — AI 분석 결과 생성</li>
+    <li>이전 항목: 슬라이드 텍스트, 이용자가 입력한 질문 / 이전 시점: 분석 요청 시 네트워크로 전송</li>
+    <li>보유 기간: 수탁자의 데이터 보존 정책에 따름 (API 입력은 모델 학습에 사용되지 않음)</li>
+    <li>이전을 원하지 않으면 분석 기능을 사용하지 않으면 됩니다. 이 경우 AI 기능은 이용할 수 없습니다.</li></ul>
+    <h3>회원 탈퇴</h3>
+    <p>앱 오른쪽 위 계정 메뉴의 [회원 탈퇴] 또는 문의 이메일로 언제든 탈퇴할 수 있습니다.</p>
+    <h3>3. 기기 내 저장</h3>
+    <p>분석 기록·대본·연습 기록은 이용자 브라우저의 로컬 저장소에만 저장되며, 서비스 운영자 서버에 보관하지 않습니다. 브라우저 데이터를 삭제하거나 [내 기록 → 전체 삭제]로 언제든 지울 수 있습니다.</p>
+    <h3>4. 음성 인식(리허설 모드)</h3>
+    <p>리허설 중 마이크 기능을 켜면 말하기 속도·군말 분석을 위해 브라우저의 음성 인식 기능을 사용합니다. 일부 브라우저는 음성 인식을 위해 음성 데이터를 브라우저 제공사 서버로 전송할 수 있습니다. 녹음 파일은 저장하지 않습니다.</p>
+    <h3>5. 민감한 자료 업로드 주의</h3>
+    <p>주민등록번호, 고객 개인정보, 회사 기밀 등이 포함된 자료는 업로드하지 마세요.</p>
+    <h3>6. 개인정보 보호책임자 및 문의</h3>
+    <p>운영자: <b>[운영자/상호명 입력]</b><br>이메일: tngustngus0523@gmail.com</p>
+    <p class="small muted" style="margin-top:18px">시행일: 2026년 10월 10일</p>
+  </div></div></section>
+
+  <section class="page" id="page-terms"><div class="wrap"><div class="card pad policy" style="margin-top:28px">
+    <h2>이용약관</h2>
+    <h3>1. 서비스 개요</h3><p>SlideRead는 PPT의 글을 분석해 점수와 피드백, 대본 초안, 예상 질문, 퀴즈, 리허설 기능을 제공합니다. 기본 기능은 무료이며, 생성형 AI를 활용한 유료 기능(PRO)은 출시 시 별도로 안내합니다.</p>
+    <h3>2. 생성형 AI 고지</h3><p class="free-only">현재 제공하는 점수와 피드백은 생성형 AI가 아닌 정해진 기준(글 양, 제목, 숫자 근거 등)으로 자동 계산한 참고 지표입니다. 디자인·이미지는 평가하지 않습니다.</p><p class="ai-only">본 서비스의 분석·점수·대본·답변은 생성형 AI가 만든 결과물입니다. 사실과 다르거나 부정확한 내용이 포함될 수 있으므로 반드시 검토 후 사용하세요. 점수는 텍스트만을 기준으로 한 참고 지표이며 디자인·이미지는 평가하지 않습니다.</p>
+    <h3>3. 이용 조건</h3><p>만 14세 이상 이용할 수 있습니다. 타인의 권리를 침해하거나 불법적인 자료를 업로드해서는 안 됩니다. 과도한 자동화 요청 등 서비스 운영을 방해하는 행위는 제한될 수 있습니다.</p>
+    <h3>4. 저작권</h3><p>업로드 자료의 권리는 원저작자에게 있습니다. 생성된 결과물은 이용자가 자유롭게 사용할 수 있으나, 그 사용에 따른 책임은 이용자에게 있습니다.</p>
+    <h3>5. 면책</h3><p>서비스는 결과의 정확성·완전성을 보증하지 않으며, 결과 사용으로 발생한 손해에 대해 고의 또는 중과실이 없는 한 책임지지 않습니다. 기기에 저장된 기록이 브라우저 정리 등으로 삭제되는 경우 복구할 수 없습니다.</p>
+    <h3>6. 문의</h3><p>tngustngus0523@gmail.com</p>
+    <p class="small muted" style="margin-top:18px">시행일: 2026년 10월 10일</p>
+  </div></div></section>
+
+  <footer class="footer">
+    <span class="ai-only">SlideRead는 생성형 AI 기반 서비스입니다. AI 결과는 부정확할 수 있으니 확인 후 사용하세요. ·</span>
+    <span class="free-only">점수와 피드백은 슬라이드 글을 기준으로 자동 계산한 참고 지표예요. ·</span>
+    <a href="#/privacy" style="color:inherit">개인정보 처리방침</a> · <a href="#/terms" style="color:inherit">이용약관</a>
+  </footer>
+</main>
+
+<div id="practice" class="pr hide" role="dialog" aria-label="리허설 모드"></div>
+<div id="modalRoot"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>/* auth.js·config.js 가 같은 폴더에 없을 때(파일만 따로 열었을 때) 멈추지 않고 게스트로 열기 */
+if (!window.SRAuth) window.SRAuth = { mode: 'local', social: [], allowGuest: true, missing: true,
+  validate: { email: () => '', password: () => '', name: v => (v || '').trim().length < 2 ? '이름을 2자 이상 입력해 주세요.' : '' },
+  appURL: () => 'app.html', homeURL: () => 'index.html',
+  session: async () => null, signOut: async () => {}, signUp: async () => { throw new Error('로그인 파일(auth.js)이 없어요.'); },
+  signIn: async () => { throw new Error('로그인 파일(auth.js)이 없어요.'); }, reset: async () => {}, updatePassword: async () => {}, oauth: async () => {},
+  updateName: async n => null, deleteAccount: async () => {}, onRecovery: () => null,
+  guest: { get: () => true, set: () => {} } };
+</script>
+<script>
+'use strict';
+/* ═══════════ 설정 ═══════════ */
+const CONFIG = {
+  API_URL: '/api/claude',              // 서버 프록시 주소 (API 키는 절대 프론트에 두지 마세요)
+  DIRECT_MODEL: 'claude-sonnet-4-6',   // 미리보기 환경에서 직접 호출할 때만 사용 (배포 시에는 서버 환경변수 모델 사용)
+  // 요금제 — 가격·혜택·결제 주소(url)를 여기서 바꾸세요. url이 비어 있으면 '출시 알림 신청'으로 동작해요.
+  PLANS: (window.SR_CONFIG && SR_CONFIG.PLANS) || [
+    { id: 'free', name: '무료', price: '0원', per: '', desc: '기본 기능',
+      features: ['발표 점검 점수·피드백', '대본 초안', '예상 질문·퀴즈', '리허설·음성 분석', '레벨·배지'] },
+    { id: 'lite', name: '라이트', price: '1,900원', per: '/ 월', desc: '광고 없이 깔끔하게', url: '',
+      features: ['무료 기능 전부', '광고 없음', '발표 무제한 저장 (무료는 3개)', 'Word·PDF로 내보내기', '테마 5종·골드 배지 테두리'] },
+    { id: 'pro', name: 'PRO', price: '4,900원', per: '/ 월', desc: 'AI가 직접 고쳐 줘요', tag: '추천', url: '',
+      features: ['라이트 기능 전부', 'AI 정밀 분석 (문장·논리)', '목표 시간 맞춤 AI 대본', 'AI 문장 다듬기', '맞춤 예상 질문·모범 답변', 'AI 코치 대화'] },
+    { id: 'team', name: '팀·학교', price: '9,900원', per: '/ 월 · 5명', desc: '함께 준비하는 발표', url: '',
+      features: ['PRO 기능 전부', '공유 파일로 발표 함께 보기', '슬라이드별 팀 코멘트', '팀원 리허설 현황', '5명 = 이용권 5개'] },
+  ],
+  WAITLIST_URL: '',                    // 출시 알림 신청 폼 주소 (예: 구글 폼). 비어 있으면 기기에만 신청 기록
+  ADS_ENABLED: false,                  // 무료 플랜에 광고를 넣을 때 true (아래 .adslot 자리에 광고 코드를 넣으세요)
+  AI_ENABLED: false,                   // PRO(AI 기능) 출시 때 true로 바꾸세요. 서버(api/claude.js) 배포가 필요해요.
+  MOCK: new URLSearchParams(location.search).has('mock'), // ?mock=1 → AI 호출 없이 UI 테스트
+  MAX_FILE_MB: 50,
+  CHARS_PER_MIN: 300,                  // 한국어 발표 평균 말하기 속도(음절/분) 근사치
+  CONCURRENCY: 3,
+  MAX_PROJECTS: 100,
+  FREE_PROJECT_LIMIT: 3,               // 무료 플랜 발표 저장 개수 (샘플 제외)
+  // 이용권 — tools/make-codes.mjs 가 출력한 줄을 여기에 붙여 넣으세요. 예: { h: '해시', plan: 'lite', days: 31 },
+  // 운영자(오너) 코드 해시 — 이 코드를 넣은 기기는 모든 요금제를 자유롭게 바꿀 수 있어요. 코드 원문은 앱에 넣지 마세요.
+  OWNER: ['e53102a42e5d728b4f458e0939b2488d70ec1aaecb53362c9850b5dc2bd64149'],
+  LICENSES: [
+  ],
+};
+
+/* ═══════════ 유틸 ═══════════ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const fmtDay = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const today = () => fmtDay(new Date());
+const fmtTime = s => { s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); };
+const fmtDate = t => { const d = new Date(t); return (d.getMonth()+1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); };
+const scoreCls = n => n >= 80 ? 'ok' : n >= 60 ? 'wn' : 'bad';
+const scoreColor = n => `var(--${scoreCls(n)})`;
+const icon = {
+  check: '<svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+  play: '<svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',
+  edit: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  dl: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+  copy: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  redo: '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>',
+  sun: '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  moon: '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  mic: '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>',
+  spk: '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+  scroll: '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
+  x: '<svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  file: '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg>',
+};
+const PATHS = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14 9l2 2"/>',
+  home: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+  folder: '<path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  gauge: '<path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 13 4-5"/><circle cx="12" cy="13" r="1.2"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/>',
+  checksq: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  pen: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  medal: '<circle cx="12" cy="15" r="6"/><path d="M8.5 9.6 6 2h4l2 5 2-5h4l-2.5 7.6"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/>',
+  flame: '<path d="M12 22c3.9 0 7-2.9 7-7 0-4.6-3.6-7-4.8-11-2.2 2.5-1.6 5-3.4 6.3C10 9 9.4 8 9.4 8 9 11 5 12.2 5 15c0 4.1 3.1 7 7 7z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  quiet: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/><path d="M9 12h6"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  chat: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
+  bulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+  flag: '<path d="M5 22V4M5 4h12l-2.5 4L17 12H5"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+};
+const I = (k, s = 16) => `<svg width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">${PATHS[k] || ''}</svg>`;
+const TIPS = [
+  '발표 꿀팁 · 첫 30초 안에 결론을 먼저 말하면 청중의 집중도가 올라가요.',
+  '발표 꿀팁 · 슬라이드 한 장에 메시지는 하나만. 나머지는 말로 채우세요.',
+  '발표 꿀팁 · 숫자는 비교 대상과 함께 말하면 기억에 오래 남아요.',
+  '발표 꿀팁 · 질문을 받으면 2초 쉬고 답하세요. 훨씬 여유 있어 보여요.',
+  '발표 꿀팁 · "음, 어" 대신 짧게 멈추는 게 더 자신감 있게 들려요.',
+  '발표 꿀팁 · 마지막 슬라이드는 "감사합니다"보다 핵심 한 문장으로 끝내 보세요.',
+  '발표 꿀팁 · 리허설은 실제 속도로 소리 내서 해야 시간 계산이 정확해요.',
+];
+
+/* ═══════════ 저장소 ═══════════ */
+const Store = {
+  key: 'slideread.v2',
+  data: { projects: [], stats: { days: [], badges: [], practiceCount: 0, xp: 0, qDate: '', qDone: [] }, settings: { theme: 'auto' } },
+  load() {
+    try {
+      const d = JSON.parse(localStorage.getItem(this.key) || 'null');
+      if (d) this.data = { ...this.data, ...d, stats: { ...this.data.stats, ...d.stats }, settings: { ...this.data.settings, ...d.settings } };
+    } catch {}
+  },
+  save() {
+    try { localStorage.setItem(this.key, JSON.stringify(this.data)); if (typeof renderStatbar === 'function') renderStatbar(); }
+    catch { toast('기기 저장 공간이 부족해 기록이 저장되지 않았어요. 오래된 발표를 삭제해 주세요.'); }
+  },
+};
+const getP = id => Store.data.projects.find(p => p.id === id);
+const touch = p => { p.updatedAt = Date.now(); Store.save(); };
+
+/* ═══════════ 배지·연속기록 ═══════════ */
+const BADGES = [
+  { id: 'first_analysis', c: '#1f7a5c', i: 'search', t: '첫 분석', d: 'PPT를 처음 분석했어요' },
+  { id: 'first_script', c: '#b4532a', i: 'pen', t: '대본 완성', d: '발표 대본을 만들었어요' },
+  { id: 'score80', c: '#b8860b', i: 'medal', t: '80점 돌파', d: '분석 점수 80점 이상' },
+  { id: 'qa_ready', c: '#3f5b8c', i: 'shield', t: '질문 방어', d: '예상 질문 5개 이상 자신있음' },
+  { id: 'quiz_perfect', c: '#b3263f', i: 'target', t: '퀴즈 만점', d: '내용 퀴즈 전부 정답' },
+  { id: 'practice1', c: '#7a4f2a', i: 'mic', t: '첫 리허설', d: '리허설을 끝까지 완주' },
+  { id: 'practice5', c: '#d9541e', i: 'flame', t: '연습벌레', d: '리허설 5회 완주' },
+  { id: 'on_time', c: '#1d7f8c', i: 'clock', t: '시간 장인', d: '목표 시간 ±10% 이내 완주' },
+  { id: 'no_filler', c: '#56667a', i: 'quiet', t: '군말 제로', d: '음성 인식 켜고 1분 이상 군말 0회' },
+  { id: 'streak3', c: '#c2410c', i: 'cal', t: '3일 연속', d: '3일 연속 연습' },
+  { id: 'streak7', c: '#9a6b00', i: 'trophy', t: '7일 연속', d: '7일 연속 연습' },
+  { id: 'improver', c: '#2e7d32', i: 'trend', t: '성장 중', d: '재분석으로 점수 10점 이상 상승' },
+];
+function award(id) {
+  const s = Store.data.stats;
+  if (s.badges.includes(id)) return;
+  s.badges.push(id); (s.badgeAt = s.badgeAt || {})[id] = Date.now(); Store.save();
+  const b = BADGES.find(x => x.id === id);
+  if (b) stampBadge(b);
+  addXP(50, null, true);
+}
+/* 배지 도장 애니메이션 */
+const stampQ = []; let stampOn = false;
+function stampBadge(b) { stampQ.push(b); if (!stampOn) nextStamp(); }
+function nextStamp() {
+  const b = stampQ.shift(); if (!b) { stampOn = false; document.body.classList.remove('stamping'); return; }
+  stampOn = true; document.body.classList.add('stamping');
+  const d = new Date(), date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  const w = document.createElement('div'); w.className = 'stamp-wrap'; w.setAttribute('role', 'alert'); w.style.setProperty('--bc', b.c);
+  w.innerHTML = `<div class="stamp"><div class="stamp-ring"></div><div class="stamp-in">${I(b.i, 44)}<b>${esc(b.t)}</b><span>${date}</span></div><svg class="stamp-ink" viewBox="0 0 200 200" aria-hidden="true">${Array.from({ length: 14 }, () => `<circle cx="${(Math.random() * 180 + 10).toFixed(0)}" cy="${(Math.random() * 180 + 10).toFixed(0)}" r="${(Math.random() * 3 + 1).toFixed(1)}"/>`).join('')}</svg></div>
+    <div class="stamp-cap"><b>배지 획득!</b> <span>+50 XP</span><small>${esc(b.d)}</small></div><div class="stamp-tap">화면을 누르면 닫혀요</div>`;
+  document.body.appendChild(w);
+  setTimeout(() => { document.body.classList.add('thud'); setTimeout(() => document.body.classList.remove('thud'), 260); }, 300);
+  let done = false;
+  const close = () => { if (done) return; done = true; w.classList.add('out'); setTimeout(() => { w.remove(); setTimeout(nextStamp, 120); }, 260); };
+  w.addEventListener('click', close); setTimeout(close, 2600);
+}
+function markActive() {
+  const s = Store.data.stats;
+  if (!s.days.includes(today())) { s.days.push(today()); s.days = s.days.slice(-400); Store.save(); }
+  const k = streak();
+  if (k >= 3) award('streak3');
+  if (k >= 7) award('streak7');
+  renderStreak();
+}
+function streak() {
+  const set = new Set(Store.data.stats.days); const d = new Date();
+  if (!set.has(fmtDay(d))) d.setDate(d.getDate() - 1);
+  let c = 0; while (set.has(fmtDay(d))) { c++; d.setDate(d.getDate() - 1); }
+  return c;
+}
+/* 레벨·경험치·오늘의 목표 */
+const LEVELS = [0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200];
+function levelOf(xp) {
+  let l = 0; while (l < LEVELS.length - 1 && xp >= LEVELS[l + 1]) l++;
+  const nxt = LEVELS[l + 1];
+  return { lv: l + 1, cur: xp - LEVELS[l], need: nxt ? nxt - LEVELS[l] : 0, max: !nxt };
+}
+function addXP(n, why, quiet) {
+  const s = Store.data.stats, before = levelOf(s.xp || 0).lv;
+  s.xp = (s.xp || 0) + n; Store.save();
+  const after = levelOf(s.xp);
+  if (after.lv > before) toast(`${I('star', 18)} 레벨 업! <b>Lv.${after.lv}</b>`, 3800, true);
+  else if (!quiet && why) toast(`+${n} XP · ${esc(why)}`, 1600, true);
+}
+const QUESTS = [
+  { id: 'practice', t: '리허설 1회 완주', xp: 30 },
+  { id: 'quiz', t: '퀴즈 한 세트 풀기', xp: 20 },
+  { id: 'qa', t: '예상 질문 1개 연습', xp: 15 },
+];
+function questDone() { const s = Store.data.stats; return s.qDate === today() ? (s.qDone || []) : []; }
+function quest(id) {
+  const s = Store.data.stats;
+  if (s.qDate !== today()) { s.qDate = today(); s.qDone = []; }
+  if (s.qDone.includes(id)) return;
+  const q = QUESTS.find(x => x.id === id); if (!q) return;
+  s.qDone.push(id); Store.save();
+  addXP(q.xp, '오늘 목표 · ' + q.t);
+  if (s.qDone.length === QUESTS.length) setTimeout(() => { toast(`${I('flag', 18)} 오늘 목표 모두 달성! <b>+50 XP</b>`, 3500, true); addXP(50, null, true); }, 900);
+}
+
+/* 상단 상태 바 */
+function renderStatbar() {
+  const el = document.getElementById('statbar'); if (!el) return;
+  const s = Store.data.stats, L = levelOf(s.xp || 0), k = streak(), qd = questDone().length;
+  const ps = Store.data.projects, best = Math.max(0, ...ps.map(p => p.analysis?.scores?.total || 0));
+  const cur = curId && getP(curId);
+  const recent = s.badges.slice(-3).reverse().map(id => BADGES.find(b => b.id === id)).filter(Boolean);
+  el.innerHTML = `
+    <button class="sc" data-act="pop" data-v="level" aria-label="레벨"><span class="lvb">Lv.${L.lv}</span>
+      <span class="xpbar"><i style="width:${L.max ? 100 : Math.round(L.cur / L.need * 100)}%"></i></span><span class="sc-m">${L.max ? 'MAX' : L.cur + '/' + L.need}</span></button>
+    <button class="sc ${k ? 'hot' : ''}" data-act="pop" data-v="streak" aria-label="연속 연습">${I('flame', 15)}<span class="sc-t">${k}일 연속</span></button>
+    <button class="sc ${qd === QUESTS.length ? 'done' : ''}" data-act="pop" data-v="quest" aria-label="오늘 목표">${I('flag', 15)}<span class="sc-t">오늘 목표 ${qd}/${QUESTS.length}</span>
+      <span class="qdots">${QUESTS.map(q => `<i class="${questDone().includes(q.id) ? 'on' : ''}"></i>`).join('')}</span></button>
+    <button class="sc" data-act="pop" data-v="badges" aria-label="배지">${I('medal', 15)}<span class="sc-t">배지 ${s.badges.length}/${BADGES.length}</span>
+      ${recent.length ? `<span class="mini">${recent.map(b => `<i title="${esc(b.t)}" style="--bc:${b.c}">${I(b.i, 11)}</i>`).join('')}</span>` : ''}</button>
+    <button class="sc" data-go="/library" aria-label="리허설 횟수">${I('mic', 15)}<span class="sc-t">리허설 ${s.practiceCount}회</span></button>
+    <button class="sc" data-go="/library" aria-label="최고 점수">${I('chart', 15)}<span class="sc-t">최고 ${best ? best + '점' : '–'}</span></button>
+    ${cur ? `<button class="sc cur" data-go="/p/${cur.id}/overview" aria-label="현재 발표 준비도">${I('target', 15)}<span class="sc-t">준비도 ${progressOf(cur).pct}%</span></button>` : ''}`;
+}
+function openPop(kind, anchor) {
+  const pop = $('#pop');
+  if (!pop.classList.contains('hide') && pop.dataset.kind === kind) return closePop();
+  const s = Store.data.stats; let h = '';
+  if (kind === 'level') {
+    const L = levelOf(s.xp || 0);
+    h = `<div class="pop-h">Lv.${L.lv}</div>
+      <div class="prog" style="margin:8px 0 4px"><i style="width:${L.max ? 100 : Math.round(L.cur / L.need * 100)}%"></i></div>
+      <div class="small muted" style="margin-bottom:12px">${L.max ? '최고 레벨이에요!' : `Lv.${L.lv + 1}까지 ${L.need - L.cur} XP`}</div>
+      <div class="pop-h" style="font-size:12px;color:var(--tx3)">경험치 얻는 법</div>
+      ${[['AI 분석 받기', 30], ['대본 만들기', 30], ['리허설 완주', 40], ['퀴즈 풀기', '10+'], ['예상 질문 연습', 5], ['배지 획득', 50], ['오늘 목표 모두 달성', 50]].map(([t, x]) => `<div class="pop-r"><span>${t}</span><b>+${x}</b></div>`).join('')}`;
+  } else if (kind === 'streak') {
+    const days = new Set(s.days), cells = [];
+    for (let i = 27; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); cells.push(`<i class="${days.has(fmtDay(d)) ? 'on' : ''} ${i === 0 ? 'today' : ''}" title="${fmtDay(d)}"></i>`); }
+    const k = streak();
+    h = `<div class="pop-h">${k ? k + '일 연속 연습 중' : '연속 기록을 시작해 보세요'}</div>
+      <div class="small muted" style="margin:4px 0 12px">${days.has(today()) ? '오늘 기록 완료! 내일도 이어가요.' : '오늘 분석·퀴즈·리허설 중 하나만 해도 기록이 이어져요.'}</div>
+      <div class="heat">${cells.join('')}</div><div class="small muted" style="margin-top:8px">최근 4주 · 총 ${s.days.length}일 활동</div>`;
+  } else if (kind === 'quest') {
+    const d = questDone();
+    h = `<div class="pop-h">오늘의 목표</div><div class="small muted" style="margin:4px 0 10px">자정에 새로 시작돼요 · 모두 달성하면 +50 XP</div>
+      ${QUESTS.map(q => `<div class="pop-r"><span class="row" style="gap:8px"><span class="ck ${d.includes(q.id) ? 'on' : ''}">${d.includes(q.id) ? icon.check : ''}</span><span style="${d.includes(q.id) ? 'text-decoration:line-through;color:var(--tx3)' : ''}">${q.t}</span></span><b>+${q.xp}</b></div>`).join('')}
+      ${curId ? `<button class="btn sm full" style="margin-top:12px" data-go="/p/${curId}/${!d.includes('practice') ? 'practice' : !d.includes('quiz') ? 'quiz' : 'qa'}">지금 하러 가기</button>` : Store.data.projects[0] ? `<button class="btn sm full" style="margin-top:12px" data-go="/p/${Store.data.projects[0].id}/practice">최근 발표로 가기</button>` : ''}`;
+  } else if (kind === 'badges') {
+    h = `<div class="between"><div class="pop-h">배지</div><span class="small muted">${s.badges.length}/${BADGES.length}</span></div>
+      <div class="pop-badges">${BADGES.map(b => `<div class="pb ${s.badges.includes(b.id) ? 'on' : ''}" title="${esc(b.d)}" style="--bc:${b.c}"><span class="bdg-i">${I(b.i, 18)}</span><span>${esc(b.t)}</span></div>`).join('')}</div>
+      <button class="btn ghost sm full" style="margin-top:10px" data-go="/library">전체 기록 보기</button>`;
+  }
+  pop.innerHTML = h; pop.dataset.kind = kind; pop.classList.remove('hide');
+  const r = anchor.getBoundingClientRect(), w = Math.min(320, innerWidth - 24);
+  pop.style.width = w + 'px';
+  pop.style.left = clamp(r.left, 12, innerWidth - w - 12) + 'px';
+  pop.style.top = (r.bottom + 6) + 'px';
+}
+function closePop() { const p = $('#pop'); p.classList.add('hide'); p.dataset.kind = ''; }
+function renderStreak() {
+  renderStatbar();
+  const k = streak(), el = $('#streakChip'); if (!el) return;
+  el.classList.toggle('hide', k < 1);
+  el.innerHTML = I('flame', 14) + k + '일';
+}
+
+/* ═══════════ UI 공통 ═══════════ */
+function toast(html, ms = 2600, raw = false) {
+  const el = document.createElement('div'); el.className = 'toast';
+  el.innerHTML = raw ? html : esc(html);
+  const box = $('#toasts'); box.appendChild(el);
+  while (box.children.length > 2) box.firstChild.remove();
+  setTimeout(() => { el.style.transition = 'opacity .3s'; el.style.opacity = 0; setTimeout(() => el.remove(), 300); }, ms);
+}
+function modal(html, onMount, wide) {
+  const root = $('#modalRoot');
+  root.innerHTML = `<div class="modal-bg"><div class="modal${wide ? ' wide' : ''}" role="dialog" aria-modal="true">${html}</div></div>`;
+  const bg = root.firstChild;
+  bg.addEventListener('click', e => { if (e.target === bg) closeModal(); });
+  onMount?.(bg.firstChild);
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; }
+function ask(title, desc, okText = '확인', danger = false) {
+  return new Promise(res => {
+    modal(`<h3>${esc(title)}</h3><p class="muted" style="font-size:13px;line-height:1.7;margin-bottom:18px">${esc(desc)}</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">취소</button><button class="btn ${danger ? 'ac' : ''}" id="mOk" style="${danger ? 'background:var(--bad)' : ''}">${esc(okText)}</button></div>`,
+      m => { m.querySelector('#mNo').onclick = () => { closeModal(); res(false); }; m.querySelector('#mOk').onclick = () => { closeModal(); res(true); }; });
+  });
+}
+function prompt2(title, value) {
+  return new Promise(res => {
+    modal(`<h3>${esc(title)}</h3><input id="mIn" value="${esc(value)}" maxlength="80" style="margin:8px 0 16px">
+      <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mNo">취소</button><button class="btn" id="mOk">저장</button></div>`,
+      m => { const i = m.querySelector('#mIn'); i.focus(); i.select();
+        const ok = () => { closeModal(); res(i.value.trim()); };
+        i.onkeydown = e => { if (e.key === 'Enter') ok(); };
+        m.querySelector('#mNo').onclick = () => { closeModal(); res(null); }; m.querySelector('#mOk').onclick = ok; });
+  });
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); toast('복사했어요'); }
+  catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('복사했어요'); } catch { toast('복사에 실패했어요'); } ta.remove(); }
+}
+async function download(name, text, type = 'text/plain') {
+  if (dlCap) {
+    try { await dlCap.save({ filename: name, data: new Blob([text], { type: type + ';charset=utf-8' }) }); }
+    catch (e) { if (!['declined', 'cancelled', 'dismissed'].includes(e?.code)) toast('파일을 저장하지 못했어요'); }
+    return;
+  }
+  const blob = new Blob([text], { type: type + ';charset=utf-8' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const safeName = s => (s || 'slideread').replace(/\.pptx?$/i, '').replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60);
+
+/* ═══════════ 테마 ═══════════ */
+function applyTheme() {
+  const t = Store.data.settings.theme;
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  $('#themeBtn').innerHTML = dark ? icon.sun : icon.moon;
+  document.querySelector('meta[name=theme-color]').content = dark ? '#17171b' : '#ffffff';
+  if (typeof applyAccent === 'function') try { applyAccent(); } catch {}
+}
+function toggleTheme() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+  Store.data.settings.theme = dark ? 'light' : 'dark'; Store.save(); applyTheme();
+  try { const d = JSON.parse(localStorage.getItem('slideread.v2') || '{}'); d.settings = { ...(d.settings || {}), theme: Store.data.settings.theme }; if (Store.key !== 'slideread.v2') localStorage.setItem('slideread.v2', JSON.stringify(d)); } catch {}
+}
+
+/* ═══════════ PPTX 파서 (브라우저 내 처리) ═══════════ */
+async function inflateRaw(data) {
+  if (typeof DecompressionStream !== 'undefined') {
+    const s = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(s).arrayBuffer());
+  }
+  const { inflateSync } = await import('https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js'); // 구형 브라우저 대비
+  return inflateSync(data);
+}
+function openZip(buf) {
+  const v = new DataView(buf), u = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = u.length - 22; i >= Math.max(0, u.length - 65558); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error('PPTX 파일 구조를 읽을 수 없어요. 파일이 손상됐거나 암호가 걸려 있을 수 있어요.');
+  const cdOff = v.getUint32(eocd + 16, true), cdSz = v.getUint32(eocd + 12, true);
+  if (cdOff === 0xffffffff) throw new Error('너무 큰 파일(ZIP64)은 지원하지 않아요.');
+  const entries = {}; let pos = cdOff;
+  const dec = new TextDecoder();
+  while (pos < cdOff + cdSz && pos < u.length - 46) {
+    if (v.getUint32(pos, true) !== 0x02014b50) break;
+    const comp = v.getUint16(pos + 10, true), cSz = v.getUint32(pos + 20, true);
+    const fnL = v.getUint16(pos + 28, true), exL = v.getUint16(pos + 30, true), cmL = v.getUint16(pos + 32, true);
+    const lhOff = v.getUint32(pos + 42, true);
+    entries[dec.decode(u.subarray(pos + 46, pos + 46 + fnL))] = { comp, cSz, lhOff };
+    pos += 46 + fnL + exL + cmL;
+  }
+  return {
+    names: Object.keys(entries),
+    has: n => !!entries[n],
+    async text(name) {
+      const e = entries[name]; if (!e) return null;
+      const lp = e.lhOff, start = lp + 30 + v.getUint16(lp + 26, true) + v.getUint16(lp + 28, true);
+      const raw = u.subarray(start, start + e.cSz);
+      if (e.comp === 0) return new TextDecoder('utf-8').decode(raw);
+      if (e.comp === 8) return new TextDecoder('utf-8').decode(await inflateRaw(raw));
+      throw new Error('지원하지 않는 압축 방식이에요 (' + e.comp + ')');
+    },
+  };
+}
+const decodeXML = s => s.replace(/&(lt|gt|amp|quot|apos|#\d+|#x[\da-f]+);/gi, (m, e) => {
+  const map = { lt: '<', gt: '>', amp: '&', quot: '"', apos: "'" };
+  if (map[e.toLowerCase()]) return map[e.toLowerCase()];
+  const code = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+  try { return String.fromCodePoint(code); } catch { return m; }
+});
+function paras(xml) {
+  const out = [];
+  xml = xml.replace(/<a:p\s*\/>/g, '');
+  for (const p of xml.matchAll(/<a:p\b[^>]*>[\s\S]*?<\/a:p>/g)) {
+    const t = [...p[0].matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map(m => decodeXML(m[1])).join('').replace(/\s+/g, ' ').trim();
+    if (t) out.push(t);
+  }
+  return out;
+}
+function relMap(xml, baseDir) {
+  const m = {};
+  if (!xml) return m;
+  for (const r of xml.matchAll(/<Relationship\b[^>]*>/g)) {
+    const id = r[0].match(/\bId="([^"]+)"/)?.[1], tg = r[0].match(/\bTarget="([^"]+)"/)?.[1];
+    if (id && tg) m[id] = resolvePath(baseDir, tg);
+  }
+  return m;
+}
+function resolvePath(base, target) {
+  if (target.startsWith('/')) return target.slice(1);
+  const parts = (base + '/' + target).split('/'), out = [];
+  for (const p of parts) { if (p === '..') out.pop(); else if (p && p !== '.') out.push(p); }
+  return out.join('/');
+}
+async function parsePptx(buf) {
+  const zip = openZip(buf);
+  // 실제 슬라이드 순서: presentation.xml 의 sldIdLst (파일명 번호와 다를 수 있음)
+  let order = [];
+  const pres = await zip.text('ppt/presentation.xml');
+  const prels = relMap(await zip.text('ppt/_rels/presentation.xml.rels'), 'ppt');
+  if (pres) for (const m of pres.matchAll(/<p:sldId\b[^>]*r:id="([^"]+)"/g)) if (prels[m[1]]) order.push(prels[m[1]]);
+  if (!order.length) order = zip.names.filter(n => /^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a, b) => parseInt(a.match(/(\d+)\.xml/)[1]) - parseInt(b.match(/(\d+)\.xml/)[1]));
+  if (!order.length) throw new Error('슬라이드를 찾지 못했어요. PowerPoint에서 .pptx로 다시 저장해 보세요.');
+  const slides = [];
+  for (let i = 0; i < order.length; i++) {
+    const path = order[i], xml = await zip.text(path);
+    if (!xml) continue;
+    const hidden = /<p:sld\b[^>]*\bshow="0"/.test(xml);
+    let title = '', titleParas = [];
+    for (const sp of xml.matchAll(/<p:sp\b[\s\S]*?<\/p:sp>/g)) {
+      if (/<p:ph\b[^>]*type="(?:ctrTitle|title)"/.test(sp[0])) { titleParas = paras(sp[0]); title = titleParas.join(' '); break; }
+    }
+    let body = paras(xml);
+    if (titleParas.length) { const set = new Set(titleParas); body = body.filter(t => !set.has(t)); }
+    if (!title && body.length) title = body.shift();
+    // 발표자 노트
+    let notes = '';
+    const dir = path.split('/').slice(0, -1).join('/'), file = path.split('/').pop();
+    const srels = relMap(await zip.text(dir + '/_rels/' + file + '.rels'), dir);
+    const notesPath = Object.values(srels).find(t => /notesSlides\/notesSlide\d+\.xml$/.test(t));
+    if (notesPath) {
+      const nx = await zip.text(notesPath);
+      if (nx) {
+        const ns = [];
+        for (const sp of nx.matchAll(/<p:sp\b[\s\S]*?<\/p:sp>/g)) {
+          if (/<p:ph\b[^>]*type="(?:sldNum|sldImg|hdr|ftr|dt)"/.test(sp[0])) continue;
+          ns.push(...paras(sp[0]));
+        }
+        notes = ns.join('\n');
+      }
+    }
+    slides.push({ n: i + 1, title: title.slice(0, 200), body: body.join('\n').slice(0, 3000), notes: notes.slice(0, 2000), hidden });
+  }
+  if (!slides.some(s => s.title || s.body)) throw new Error('슬라이드에서 텍스트를 찾지 못했어요. 이미지로만 된 PPT는 분석할 수 없어요.');
+  return slides;
+}
+
+/* ═══════════ Claude API (서버 프록시 경유) ═══════════ */
+/* 연결 방식 자동 선택
+   1) proxy  : 배포 서버의 /api/claude (정식 운영)
+   2) direct : api.anthropic.com 직접 호출 — Claude 앱 미리보기(아티팩트) 안에서만 동작
+   둘 다 안 되면 '서버 미연결' 오류 → 체험 모드 안내 */
+let apiMode = null;
+// Claude 앱(아티팩트) 안에서 열리면 사용자의 Claude 구독으로 AI를 부를 수 있어요 (API 비용 없음)
+const IN_CLAUDE = !!(window.claude && window.claude.use);
+const samplePromise = IN_CLAUDE ? window.claude.use('sample').catch(() => null) : Promise.resolve(null);
+let dlCap = null;
+if (IN_CLAUDE) window.claude.use('downloads').then(d => { dlCap = d; }).catch(() => {});
+const SAMPLE_ERR = {
+  not_granted: 'Claude 사용을 허용해야 AI 기능을 쓸 수 있어요. 새로고침한 뒤 허용을 눌러 주세요.',
+  rate_limited: 'Claude 사용량 한도에 걸렸어요. 잠시 후 다시 시도해 주세요.',
+  session_expired: 'Claude에 다시 로그인해 주세요.',
+  sampling_disabled: '이 계정에서는 AI 기능을 쓸 수 없어요.',
+  prompt_too_large: '발표 자료가 너무 길어요. 슬라이드 수를 줄여 주세요.',
+  refused: 'AI가 이 요청에 답하지 않았어요. 내용을 바꿔 다시 시도해 주세요.',
+};
+async function callSample(sfn, { system, messages }) {
+  const turns = messages.map(m => ({ role: m.role, content: m.content }));
+  const input = system ? [{ role: 'user', content: '[지침]\n' + system }, ...turns] : turns;
+  try { const r = await sfn(input.length === 1 ? input[0].content : input, { cache: false }); return r.text; }
+  catch (e) { throw new Error(SAMPLE_ERR[e?.code] || 'AI 응답 중 문제가 생겼어요. 다시 시도해 주세요.'); }
+}
+const NO_SERVER = 'AI 서버에 연결되지 않았어요. 오른쪽 위 열쇠 버튼에서 API 키를 넣거나, 체험 모드로 둘러보세요.';
+const DEFAULT_KEY_MODEL = 'claude-sonnet-5-5';
+async function callOnce(mode, body) {
+  const keyMode = mode === 'key', direct = mode === 'direct' || keyMode;
+  const st = Store.data.settings;
+  const url = direct ? 'https://api.anthropic.com/v1/messages' : CONFIG.API_URL;
+  const payload = keyMode ? { model: st.model || DEFAULT_KEY_MODEL, ...body } : direct ? { model: CONFIG.DIRECT_MODEL, ...body } : body;
+  const headers = { 'Content-Type': 'application/json' };
+  if (keyMode) Object.assign(headers, { 'x-api-key': st.apiKey, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' });
+  if (!payload.system) delete payload.system;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 120000);
+    let res, data = null;
+    try {
+      res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload), signal: ctrl.signal });
+      const ct = res.headers.get('content-type') || '';
+      data = ct.includes('json') ? await res.json().catch(() => null) : null;
+    } catch (e) {
+      clearTimeout(timer);
+      if (e.name === 'AbortError') throw new Error('응답 시간이 초과됐어요. 다시 시도해 주세요.');
+      if (!navigator.onLine) throw new Error('인터넷 연결이 끊겼어요. 연결을 확인해 주세요.');
+      if (keyMode) throw new Error('Anthropic 서버에 연결하지 못했어요. 회사망·보안 프로그램이 막고 있는지 확인해 주세요.');
+      throw Object.assign(new Error(NO_SERVER), { noServer: true }); // 서버 없음 / CORS 차단
+    }
+    clearTimeout(timer);
+    if (keyMode && res.status === 401) throw new Error('API 키가 올바르지 않아요. 열쇠 버튼에서 키를 다시 확인해 주세요.');
+    if (keyMode && res.status === 404) throw new Error(`모델 이름(${payload.model})을 찾을 수 없어요. 열쇠 버튼에서 모델 이름을 확인해 주세요.`);
+    if (keyMode && res.status === 400 && /credit|balance/i.test(data?.error?.message || '')) throw new Error('API 크레딧이 부족해요. Anthropic 콘솔에서 결제 정보를 확인해 주세요.');
+    if (res.ok && data) return (data.content ?? []).map(c => c.text ?? '').join('').trim();
+    // 프록시가 없는 정적 호스팅: 404/405 또는 JSON이 아닌 HTML 응답
+    if (!data || res.status === 404 || res.status === 405 || (direct && (res.status === 401 || res.status === 403)))
+      throw Object.assign(new Error(NO_SERVER), { noServer: true });
+    if ([429, 500, 502, 503, 529].includes(res.status) && attempt < 2) { await sleep(2000 * (attempt + 1)); continue; }
+    if (res.status === 429) throw new Error('지금 요청이 많아요. 1~2분 뒤 다시 시도해 주세요.');
+    throw new Error(data?.error?.message || `서버 오류가 발생했어요 (${res.status})`);
+  }
+}
+async function callClaude({ system, messages, max_tokens = 2000, kind, ctx }) {
+  if (CONFIG.MOCK) { await sleep(500 + Math.random() * 700); return mockReply(kind, ctx); }
+  if (!Store.data.settings.apiKey) { const sfn = await samplePromise; if (sfn) return callSample(sfn, { system, messages }); }
+  const body = { system, messages, max_tokens };
+  const modes = Store.data.settings.apiKey ? ['key'] : apiMode && apiMode !== 'key' ? [apiMode] : location.protocol === 'file:' ? ['direct'] : ['proxy', 'direct'];
+  let last;
+  for (const m of modes) {
+    try { const t = await callOnce(m, { ...body }); if (m !== 'key') apiMode = m; return t; }
+    catch (e) { last = e; if (!e.noServer) throw e; }
+  }
+  throw last;
+}
+function parseJSON(text) {
+  const s = text.replace(/```(?:json)?/gi, '');
+  const i = [s.indexOf('{'), s.indexOf('[')].filter(k => k >= 0).sort((a, b) => a - b)[0];
+  const j = Math.max(s.lastIndexOf('}'), s.lastIndexOf(']'));
+  if (i === undefined || j < i) throw new Error('AI 응답 형식이 올바르지 않아요.');
+  return JSON.parse(s.slice(i, j + 1));
+}
+async function askJSON(opts) {
+  let last;
+  for (let k = 0; k < 2; k++) {
+    try { return parseJSON(await callClaude(opts)); }
+    catch (e) { last = e; if (!(e instanceof SyntaxError) && !/형식/.test(e.message)) throw e; }
+  }
+  throw new Error('AI 응답을 해석하지 못했어요. 다시 시도해 주세요.');
+}
+function deckText(p, per = 1200, total = 40000) {
+  let out = '';
+  for (const s of p.slides) {
+    let t = `[슬라이드 ${s.n}]${s.hidden ? ' (숨김)' : ''}\n제목: ${s.title || '(없음)'}\n${s.body ? '내용: ' + s.body.slice(0, per) : ''}${s.notes ? '\n발표자 노트: ' + s.notes.slice(0, 500) : ''}\n\n`;
+    if (out.length + t.length > total) { out += `(이후 ${p.slides.length - s.n + 1}장 생략)\n`; break; }
+    out += t;
+  }
+  return out;
+}
+const SYS_COACH = '당신은 한국어 프레젠테이션 코치입니다. 따뜻하지만 솔직하게, 구체적이고 실행 가능한 조언을 합니다. 슬라이드에 없는 사실이나 수치를 지어내지 않습니다. 디자인·이미지는 볼 수 없으므로 텍스트 기준으로만 판단합니다.';
+
+/* ═══════════ 상태 ═══════════ */
+const busy = {};            // `${pid}:${job}` → {msg, done, total}
+const errs = {};            // `${pid}:${job}` → message
+let curId = null, curTab = 'overview';
+const setBusy = (p, job, v) => { const k = p.id + ':' + job; if (v) busy[k] = v; else delete busy[k]; if (curId === p.id) renderProject(); renderSidebar(); };
+const isBusy = (p, job) => busy[p.id + ':' + job];
+
+/* ═══════════ 프로젝트 생성 ═══════════ */
+function newProject(name, slides, sample = false) {
+  const p = { id: uid(), name: name.replace(/\.pptx?$/i, ''), createdAt: Date.now(), updatedAt: Date.now(), sample,
+    slides, analysis: null, scoreHistory: [], script: null, qa: null, quiz: null, quizBest: null, practices: [], chat: [] };
+  Store.data.projects.unshift(p);
+  while (Store.data.projects.length > CONFIG.MAX_PROJECTS) Store.data.projects.pop();
+  Store.save();
+  return p;
+}
+let reuploadId = null;
+async function handleFile(file) {
+  if (!file) { reuploadId = null; return; }
+  if (/\.(slideread|json)$/i.test(file.name)) {
+    try { const p = importShare(await file.text()); go('/p/' + p.id + '/slides'); } catch (e) { toast(e.message, 3500); }
+    finally { $('#fileInput').value = ''; reuploadId = null; } return;
+  }
+  if (/\.ppt$/i.test(file.name)) { toast('예전 .ppt 형식은 지원하지 않아요. PowerPoint에서 .pptx로 저장 후 올려주세요.', 4200); return; }
+  if (!/\.pptx$/i.test(file.name)) { toast('.pptx 파일만 올릴 수 있어요.'); return; }
+  if (file.size > CONFIG.MAX_FILE_MB * 1024 * 1024) { toast(`${CONFIG.MAX_FILE_MB}MB 이하 파일만 올릴 수 있어요.`); return; }
+  toast('슬라이드를 읽는 중…', 1500);
+  try {
+    const slides = await parsePptx(await file.arrayBuffer());
+    const rp = reuploadId && getP(reuploadId); reuploadId = null;
+    if (!rp && !(await canCreateProject())) return;
+    if (rp) { rp.slides = slides; rp.version = (rp.version || 1) + 1; touch(rp); toast(`수정본(v${rp.version})을 올렸어요`); go('/p/' + rp.id + '/overview'); runAnalysis(rp); return; }
+    const p = newProject(file.name, slides);
+    go('/p/' + p.id + '/overview');
+    runAnalysis(p);
+  } catch (e) { toast(e.message, 4500); }
+  finally { $('#fileInput').value = ''; }
+}
+const SAMPLE = [
+  { n: 1, title: '우리 동네 제로웨이스트 카페 창업 계획', body: '2026 청년 창업 지원사업 발표\n발표자: 김지원', notes: '' },
+  { n: 2, title: '문제 정의', body: '카페 1곳당 하루 평균 일회용 컵 300개 사용\n동네 주민 설문 응답자 68%가 다회용 컵 이용 의향 있음\n하지만 근처에 다회용 컵 전문 매장 없음', notes: '설문은 9월에 주민 212명 대상으로 진행' },
+  { n: 3, title: '해결 방법', body: '다회용 컵 보증금제 (1,000원)\n텀블러 지참 시 500원 할인\n동네 3개 카페와 컵 공동 반납 네트워크', notes: '' },
+  { n: 4, title: '타깃 고객', body: '도보 10분 내 직장인 약 4,000명\n환경에 관심 있는 20~30대\n아이와 함께 오는 부모', notes: '' },
+  { n: 5, title: '수익 구조', body: '음료 판매 70%\n원두·굿즈 판매 20%\n제로웨이스트 클래스 10%\n월 매출 목표 2,400만 원 / 손익분기 14개월', notes: '' },
+  { n: 6, title: '실행 일정', body: '1~2월: 매장 계약 및 인테리어\n3월: 공동 반납 네트워크 협약\n4월: 오픈 및 SNS 캠페인', notes: '' },
+  { n: 7, title: '마무리', body: '컵 하나로 시작하는 동네의 변화\n감사합니다', notes: '' },
+];
+function startSample() {
+  const p = newProject('샘플 · 제로웨이스트 카페 창업 계획', SAMPLE.map(s => ({ ...s, hidden: false })), true);
+  go('/p/' + p.id + '/overview');
+  runAnalysis(p);
+}
+
+/* ═══════════ AI 작업들 ═══════════ */
+async function runAnalysis(p) {
+  if (isBusy(p, 'analysis')) return;
+  if (!aiOn()) {
+    const prev = p.analysis?.scores?.total, a = analyzeLocal(p);
+    p.analysis = { ...a, at: Date.now() }; p.scoreHistory.push({ at: Date.now(), total: a.scores.total });
+    touch(p); markActive(); addXP(30, '발표 점검'); award('first_analysis');
+    if (a.scores.total >= 80) award('score80');
+    if (prev != null && a.scores.total - prev >= 10) award('improver');
+    if (prev != null) toast(`다시 점검 완료 · ${prev}점 → ${a.scores.total}점`, 3200);
+    if (curId === p.id) renderProject(); renderSidebar(); return;
+  }
+  delete errs[p.id + ':analysis'];
+  setBusy(p, 'analysis', { msg: 'AI가 슬라이드를 읽고 있어요' });
+  const n = p.slides.length;
+  const prompt = `발표 자료 "${p.name}" (총 ${n}장)\n\n${deckText(p)}\n위 발표 자료를 분석해서 아래 JSON 형식으로만 답하세요. 다른 말은 쓰지 마세요.
+{"scores":{"total":0-100 정수,"구성":0-100,"명확성":0-100,"설득력":0-100,"간결성":0-100,"청중적합":0-100},
+"oneLine":"한 문장 총평 (칭찬 1 + 개선점 1)",
+"summary":["전체 요약 3~5개"],
+"structure":["흐름·논리 전개 분석 3~4개"],
+"strengths":["잘한 점 2~3개"],
+"improvements":[{"title":"개선 제목","detail":"구체적 방법 1~2문장","slide":관련 슬라이드 번호 또는 0}],
+"keywords":["핵심 키워드 5~8개"],
+"audience":["적합한 청중과 이유 2~3개"],
+"slides":[{"n":슬라이드번호,"score":0-100,"comment":"이 슬라이드의 핵심 평가 한 문장","tip":"바로 고칠 수 있는 팁 한 문장"}]}
+improvements는 3~5개, slides는 모든 슬라이드(${n}개)에 대해 작성. 점수는 후하게 주지 말고 현실적으로.`;
+  try {
+    const a = await askJSON({ kind: 'analysis', ctx: p, system: SYS_COACH, messages: [{ role: 'user', content: prompt }], max_tokens: Math.min(8000, 2500 + n * 110) });
+    a.scores = a.scores || {}; a.scores.total = clamp(Math.round(+a.scores.total || 0), 0, 100);
+    const prev = p.analysis?.scores?.total;
+    p.analysis = { ...a, at: Date.now() };
+    p.scoreHistory.push({ at: Date.now(), total: a.scores.total });
+    touch(p); markActive();
+    addXP(30, 'AI 분석');
+    award('first_analysis');
+    if (a.scores.total >= 80) award('score80');
+    if (prev != null && a.scores.total - prev >= 10) award('improver');
+    if (prev != null) toast(`재분석 완료 · ${prev}점 → ${a.scores.total}점`, 3200);
+  } catch (e) { errs[p.id + ':analysis'] = e.message; }
+  setBusy(p, 'analysis', null);
+}
+
+const TONES = { formal: '격식 있는 발표체 (~습니다)', friendly: '친근하고 편안한 말투 (~해요)', story: '이야기하듯 몰입감 있는 스토리텔링' };
+async function pool(tasks, n, onDone) {
+  const out = new Array(tasks.length); let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, tasks.length) }, async () => {
+    while (i < tasks.length) { const k = i++; try { out[k] = { ok: true, v: await tasks[k]() }; } catch (e) { out[k] = { ok: false, e }; } onDone?.(); }
+  }));
+  return out;
+}
+function scriptOpts(p) { return p.scriptOpts || (p.scriptOpts = { tone: 'formal', minutes: 0 }); }
+function charsPerSlide(p, minutes) {
+  const vis = p.slides.filter(s => !s.hidden).length || 1;
+  return minutes ? clamp(Math.round(minutes * CONFIG.CHARS_PER_MIN / vis), 80, 1200) : 320;
+}
+function scriptPrompt(p, slides, opts, extra = '') {
+  const N = p.slides.length, chars = charsPerSlide(p, opts.minutes);
+  const flow = p.slides.map(s => `${s.n}. ${s.title || '(제목 없음)'}`).join('\n');
+  const content = slides.map(s => `[슬라이드 ${s.n}]\n제목: ${s.title}\n내용: ${s.body.slice(0, 1200)}${s.notes ? '\n발표자 노트: ' + s.notes.slice(0, 600) : ''}`).join('\n\n');
+  return `발표 제목: ${p.name}\n전체 ${N}장 / ${opts.minutes ? '목표 발표 시간 ' + opts.minutes + '분' : '시간 제한 없음'} / 말투: ${TONES[opts.tone]}\n\n[전체 흐름]\n${flow}\n\n[이번에 작성할 슬라이드]\n${content}\n
+규칙:
+- 발표자가 실제로 소리 내어 읽을 구어체 대본
+- 슬라이드당 약 ${chars}자 (±20%)
+- 1번 슬라이드는 인사·주제 소개, 마지막 슬라이드는 핵심 정리와 마무리
+- 앞 슬라이드에서 자연스럽게 이어지는 연결 문장 포함
+- 슬라이드에 없는 수치·사실은 지어내지 말 것
+- 잠깐 멈출 곳은 (쉼), 힘주어 말할 단어는 *단어* 로 표시 가능
+${extra}
+JSON 배열로만 답하세요: [{"n":슬라이드번호,"script":"대본"}]`;
+}
+async function runScript(p) {
+  if (isBusy(p, 'script')) return;
+  if (!aiOn()) {
+    const had = !!p.script;
+    p.script = { opts: { ...scriptOpts(p) }, at: Date.now(), src: 'draft', items: scriptLocal(p, scriptOpts(p).tone) };
+    touch(p); if (!had) addXP(30, '대본 초안'); award('first_script'); markActive();
+    toast('초안을 만들었어요. 눌러서 내 말로 고쳐 쓰세요.', 2800); if (curId === p.id) renderProject(); return;
+  }
+  delete errs[p.id + ':script'];
+  const opts = { ...scriptOpts(p) };
+  const targets = p.slides.filter(s => !s.hidden || p.slides.every(x => x.hidden));
+  const B = 4, batches = [];
+  for (let i = 0; i < targets.length; i += B) batches.push(targets.slice(i, i + B));
+  let done = 0;
+  setBusy(p, 'script', { msg: '대본을 쓰고 있어요', done, total: batches.length });
+  const chars = charsPerSlide(p, opts.minutes);
+  const res = await pool(batches.map(b => () => askJSON({ kind: 'script', ctx: { p, nums: b.map(s => s.n) }, system: SYS_COACH,
+    messages: [{ role: 'user', content: scriptPrompt(p, b, opts) }], max_tokens: Math.min(8000, 500 + Math.round(chars * b.length * 1.6)) })),
+    CONFIG.CONCURRENCY, () => { done++; setBusy(p, 'script', { msg: '대본을 쓰고 있어요', done, total: batches.length }); });
+  const items = {}; const fails = [];
+  res.forEach((r, i) => {
+    if (r.ok && Array.isArray(r.v)) r.v.forEach(x => { if (x && x.n != null && x.script) items[+x.n] = String(x.script).trim(); });
+    else fails.push(batches[i].map(s => s.n).join(','));
+  });
+  if (Object.keys(items).length) {
+    p.script = { opts, at: Date.now(), items: { ...(p.script?.items || {}), ...items } };
+    touch(p); addXP(30, '발표 대본'); award('first_script'); markActive();
+    if (fails.length) errs[p.id + ':script'] = `일부 슬라이드(${fails.join(' / ')}) 대본 생성에 실패했어요. 해당 슬라이드에서 '다시 쓰기'를 눌러주세요.`;
+  } else errs[p.id + ':script'] = res.find(r => !r.ok)?.e?.message || '대본 생성에 실패했어요.';
+  setBusy(p, 'script', null);
+}
+const REGEN = { again: '같은 길이로 새롭게 다시 써주세요.', short: '지금보다 30% 짧게 핵심만 남겨주세요.', long: '지금보다 30% 길게, 예시나 설명을 보태주세요.', easy: '중학생도 이해할 만큼 쉬운 단어로 바꿔주세요.', hook: '청중의 관심을 끄는 질문이나 장면으로 시작하게 바꿔주세요.' };
+async function regenSlide(p, n, mode) {
+  if (!aiOn()) return proModal('AI 문장 다듬기');
+  const s = p.slides.find(x => x.n === n); if (!s) return;
+  const job = 'regen' + n; if (isBusy(p, job)) return;
+  setBusy(p, job, { msg: '다시 쓰는 중' });
+  const cur = p.script?.items?.[n] || '';
+  try {
+    const r = await askJSON({ kind: 'script', ctx: { p, nums: [n] }, system: SYS_COACH, max_tokens: 2500,
+      messages: [{ role: 'user', content: scriptPrompt(p, [s], scriptOpts(p), cur ? `\n현재 대본:\n${cur}\n\n요청: ${REGEN[mode]}` : '') }] });
+    const x = (Array.isArray(r) ? r : [r]).find(v => v?.script);
+    if (x) { p.script = p.script || { opts: { ...scriptOpts(p) }, at: Date.now(), items: {} }; p.script.items[n] = String(x.script).trim(); touch(p); toast(`슬라이드 ${n} 대본을 바꿨어요`); }
+  } catch (e) { toast(e.message, 3500); }
+  setBusy(p, job, null);
+}
+async function runQA(p) {
+  if (isBusy(p, 'qa')) return;
+  if (!aiOn()) { p.qa = qaLocal(p); p.qaSrc = 'rule'; touch(p); markActive(); if (curId === p.id) renderProject(); return; }
+  p.qaSrc = 'ai';
+  delete errs[p.id + ':qa'];
+  setBusy(p, 'qa', { msg: '청중이 물어볼 질문을 예상하고 있어요' });
+  try {
+    const r = await askJSON({ kind: 'qa', ctx: p, system: SYS_COACH, max_tokens: 4000, messages: [{ role: 'user', content:
+      `${deckText(p)}\n이 발표 후 청중·심사위원이 할 법한 질문 8개와 모범 답변을 만들어주세요. 쉬운 이해 질문, 날카로운 반론, 심화 질문을 섞어주세요. 답변은 발표 내용에 근거해 2~4문장 구어체로, 자료에 근거가 없으면 솔직하게 인정하고 보완 방법을 말하는 답변으로.\nJSON 배열로만: [{"q":"질문","a":"모범 답변","type":"이해|반론|심화","tip":"답변할 때 요령 한 문장"}]` }] });
+    p.qa = (Array.isArray(r) ? r : []).filter(x => x?.q).map(x => ({ ...x, conf: null, open: false }));
+    touch(p); markActive();
+  } catch (e) { errs[p.id + ':qa'] = e.message; }
+  setBusy(p, 'qa', null);
+}
+async function runQuiz(p) {
+  if (isBusy(p, 'quiz')) return;
+  delete errs[p.id + ':quiz'];
+  if (!aiOn()) {
+    const items = quizLocal(p);
+    if (items.length < 2) errs[p.id + ':quiz'] = '퀴즈로 만들 숫자나 제목이 부족해요. 슬라이드에 제목과 숫자가 있으면 문제가 더 많이 나와요.';
+    else { p.quiz = { items, picks: [] }; touch(p); }
+    if (curId === p.id) renderProject(); return;
+  }
+  setBusy(p, 'quiz', { msg: '내용 퀴즈를 만들고 있어요' });
+  try {
+    const r = await askJSON({ kind: 'quiz', ctx: p, system: SYS_COACH, max_tokens: 3000, messages: [{ role: 'user', content:
+      `${deckText(p)}\n발표자가 자기 발표 내용을 정확히 기억하는지 확인하는 객관식 퀴즈 5문제를 만들어주세요. 수치·순서·핵심 주장 위주로, 반드시 위 자료에 있는 내용만으로.\nJSON 배열로만: [{"q":"문제","options":["보기1","보기2","보기3","보기4"],"answer":정답 인덱스 0-3,"explain":"해설 한 문장"}]` }] });
+    p.quiz = { items: (Array.isArray(r) ? r : []).filter(x => x?.q && Array.isArray(x.options)).slice(0, 5), picks: [] };
+    touch(p);
+  } catch (e) { errs[p.id + ':quiz'] = e.message; }
+  setBusy(p, 'quiz', null);
+}
+async function sendChat(p, text) {
+  if (!aiOn()) return proModal('AI 코치 대화');
+  text = text.trim(); if (!text || isBusy(p, 'chat')) return;
+  p.chat.push({ role: 'user', content: text }); touch(p);
+  setBusy(p, 'chat', { msg: '생각 중' });
+  const a = p.analysis;
+  const system = SYS_COACH + `\n\n[발표 자료]\n${deckText(p, 600, 18000)}` + (a ? `\n[분석 요약] 총점 ${a.scores?.total}점. ${a.oneLine || ''}` : '') +
+    '\n\n답변은 짧고 구체적으로. 필요하면 바로 쓸 수 있는 문장 예시를 주세요. 마크다운 표나 헤더는 쓰지 말고 짧은 문단과 "- " 목록만 사용하세요.';
+  try {
+    const reply = await callClaude({ kind: 'chat', ctx: { p, text }, system, max_tokens: 1500, messages: p.chat.slice(-12).map(m => ({ role: m.role, content: m.content })) });
+    p.chat.push({ role: 'assistant', content: reply || '(빈 응답)' });
+  } catch (e) { p.chat.pop(); toast(e.message, 3500); $('#chatIn') && ($('#chatIn').value = text); }
+  touch(p); setBusy(p, 'chat', null);
+  setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 50);
+}
+
+/* ═══════════ 무료 기능 (AI 없이 기기 안에서 계산) ═══════════
+   AI 기능은 CONFIG.AI_ENABLED = true 로 켜면 PRO 기능으로 동작해요. */
+function aiOn() { return CONFIG.MOCK || !!Store.data.settings.apiKey || (CONFIG.AI_ENABLED && has('ai')); }
+const NUM_RE = /(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s?(%|퍼센트|만\s?원|억\s?원|천\s?원|억|조|원|명|개월|개|년|월|일|배|시간|분|초|건|곳|회|점|km|kg|장|위)?/g;
+const STOP = new Set(['그리고','하지만','그러나','또한','위한','대한','통해','있는','있습니다','합니다','입니다','하는','되는','것','수','등','및','더','그','이','저','우리','여러분','감사합니다','감사','발표','슬라이드','내용','발표자','오늘','있음','없음','위해','대해','같은','모든','가장','질의응답','목차','마무리','정리','결론','요약','소개','개요','계획','방법','문제','해결','프로그램','자료','설명']);
+const JOSA = /(으로써|에서는|으로는|에게서|이라는|라는|에서|으로|에게|까지|부터|이다|입니다|합니다|하는|하고|하여|해요|은|는|이|가|을|를|의|에|로|와|과|도|만)$/;
+const hasBatchim = w => { const c = (w || '').charCodeAt((w || '').length - 1) - 0xAC00; return c >= 0 && c <= 11171 && c % 28 !== 0; };
+const iga = w => hasBatchim(w) ? '이' : '가';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function tokens(t) { return (String(t || '').match(/[가-힣A-Za-z][가-힣A-Za-z0-9]+/g) || []).map(w => w.replace(JOSA, '')).filter(w => w.length >= 2 && !STOP.has(w)); }
+function keywordsOf(p) {
+  const c = {};
+  p.slides.forEach(s => { tokens(s.title).forEach(w => c[w] = (c[w] || 0) + 3 * (w.length >= 3 ? 1.5 : 1)); tokens(s.body).forEach(w => c[w] = (c[w] || 0) + (w.length >= 3 ? 1.5 : 1)); tokens(s.notes).forEach(w => c[w] = (c[w] || 0) + 0.5); });
+  return Object.entries(c).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
+}
+function factsOf(p) {
+  const out = [];
+  p.slides.filter(s => !s.hidden).forEach(s => [s.title, ...String(s.body || '').split('\n')].forEach(line => {
+    if (!line) return;
+    for (const m of line.matchAll(NUM_RE)) {
+      const v = parseFloat(m[1].replace(/,/g, '')), after = line[m.index + m[0].length] || '', before = line[m.index - 1] || '';
+      if (/[~\-–]/.test(after) || /[~\-–]/.test(before)) continue;                  // 20~30대 같은 범위 제외
+      if (!m[2] && (v < 100 || /^(19|20)\d\d$/.test(m[1]))) continue;               // 단위 없는 작은 수·연도 제외
+      if (m[2] && v < 2) continue;
+      out.push({ n: s.n, line: line.trim(), tok: m[0].trim(), num: m[1], unit: m[2] || '', v, pri: /%|퍼센트|원|명|억|조|개월/.test(m[2] || '') ? 2 : 1 });
+    }
+  }));
+  return out.sort((a, b) => b.pri - a.pri);
+}
+const visible = p => p.slides.filter(s => !s.hidden);
+function estAnySec(p, s) {
+  const sc = p.script?.items?.[s.n];
+  if (sc) return estSec(p, s);
+  if (s.notes && s.notes.length > 30) return Math.max(15, sylCount(s.notes) / CONFIG.CHARS_PER_MIN * 60 + 2);
+  return Math.max(20, sylCount((s.title || '') + ' ' + (s.body || '')) * 2 / CONFIG.CHARS_PER_MIN * 60 + 5); // 글머리표는 말로 풀면 약 2배
+}
+function slideMetrics(s) {
+  const lines = String(s.body || '').split('\n').filter(x => x.trim());
+  return {
+    lines: lines.length,
+    chars: (String(s.title || '') + s.body).replace(/\s/g, '').length,
+    longest: Math.max(0, ...lines.map(l => l.length)),
+    nums: [...String(s.title + ' ' + s.body).matchAll(NUM_RE)].filter(m => m[2] || parseFloat(m[1].replace(/,/g, '')) >= 10).length,
+    titleOk: !!s.title && s.title.length <= 40,
+    noTitle: !s.title,
+    generic: GENERIC_TITLE.test(String(s.title || '').trim()),
+    notes: !!(s.notes && s.notes.trim()),
+  };
+}
+function slideReview(s, i, total) {
+  const m = slideMetrics(s); let sc = 100; const issues = [];
+  if (m.chars > 350) { sc -= 30; issues.push([`글이 너무 많아요 (약 ${m.chars}자)`, '핵심 3줄만 남기고 나머지는 말로 설명하세요.']); }
+  else if (m.chars > 220) { sc -= 15; issues.push([`글이 조금 많아요 (약 ${m.chars}자)`, '읽지 않아도 이해되도록 한 줄씩 줄여 보세요.']); }
+  if (m.lines > 8) { sc -= 15; issues.push([`항목이 ${m.lines}개로 많아요`, '비슷한 항목을 묶어 3~5개로 줄이세요.']); }
+  else if (m.lines > 6) { sc -= 8; issues.push([`항목이 ${m.lines}개예요`, '청중이 기억하는 건 3~5개까지예요.']); }
+  if (m.longest > 60) { sc -= 10; issues.push(['한 줄이 너무 길어요', '한 줄은 25~40자 안으로 끊어 보세요.']); }
+  if (m.noTitle) { sc -= 15; issues.push(['제목이 없어요', '이 장의 메시지를 한 문장 제목으로 적어 보세요.']); }
+  else if (!m.titleOk) { sc -= 8; issues.push(['제목이 길어요', '제목은 20자 안팎의 한 문장이 좋아요.']); }
+  if (m.generic && i > 0 && i < total - 1) { sc -= 10; issues.push(['제목이 주제만 말해요', `"${s.title}" 대신 이 장의 결론을 제목으로 적어 보세요. 예: 숫자가 들어간 한 문장`]); }
+  if (m.chars < 15 && i > 0 && i < total - 1) { sc -= 5; issues.push(['글이 거의 없어요', '이미지 슬라이드라면 할 말을 발표자 노트에 적어 두세요.']); }
+  const top = issues[0];
+  return { n: s.n, score: clamp(sc, 35, 100),
+    comment: top ? top[0] : '한눈에 읽히는 분량이에요.',
+    tip: top ? top[1] : m.nums ? '가장 중요한 숫자 하나를 크게 강조해 보세요.' : '근거가 되는 숫자나 사례를 하나 넣어 보세요.', m };
+}
+const GENERIC_TITLE = /^(문제\s?정의|문제점|해결\s?(방법|방안|책)|목차|개요|소개|마무리|결론|요약|배경|현황|감사합니다|Q\s*&\s*A|질의응답|타깃\s?고객|수익\s?구조|실행\s?(일정|계획)|추진\s?(일정|계획)|기대\s?효과|향후\s?계획|시장\s?분석|경쟁\s?분석|팀\s?소개|서론|본론|목표)$/i;
+const AUDIENCE_RULES = [
+  [/투자|매출|수익|손익|창업|사업|시장/, '투자자·심사위원: 시장 규모, 수익 구조, 실행 일정을 숫자로 확인하고 싶어 해요.'],
+  [/교육|학생|학부모|학교|수업|입시|설명회/, '학부모·학생: 일정, 준비물, 달라지는 점을 구체적으로 알고 싶어 해요.'],
+  [/고객|마케팅|브랜드|캠페인|판매/, '마케팅·영업 담당자: 고객 반응과 성과 지표에 관심이 많아요.'],
+  [/연구|실험|분석|데이터|논문/, '연구자·교수: 방법과 데이터의 근거를 꼼꼼히 봐요.'],
+  [/보고|실적|분기|성과|목표|팀|프로젝트/, '팀장·임원: 결론과 다음 할 일을 먼저 듣고 싶어 해요.'],
+  [/환경|지역|주민|동네|사회/, '지역 주민·일반 청중: 생활 속에서 무엇이 바뀌는지에 공감해요.'],
+];
+function analyzeLocal(p) {
+  const vis = visible(p).length ? visible(p) : p.slides, N = vis.length;
+  const reviews = vis.map((s, i) => slideReview(s, i, N));
+  const all = vis.map(s => s.title + ' ' + s.body + ' ' + s.notes).join(' ');
+  const kws = keywordsOf(p), facts = factsOf(p);
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  const first = vis[0], last = vis[N - 1];
+  const hasOpen = !!first && slideMetrics(first).chars < 120;
+  const hasClose = !!last && /감사|마무리|결론|정리|요약|Q\s*&\s*A|질문|맺음/.test(last.title + last.body);
+  const titles = vis.map(s => s.title).filter(Boolean);
+  const dupTitles = titles.filter((t, i) => titles.indexOf(t) !== i);
+  const numSlides = reviews.filter(r => r.m.nums > 0).length;
+  const noteSlides = reviews.filter(r => r.m.notes).length;
+  const logicHits = (all.match(/문제|해결|효과|결과|성과|비교|사례|근거|이유|목표|계획/g) || []).length;
+  const heavy = reviews.filter(r => r.m.chars > 220 || r.m.lines > 6);
+  const untitled = reviews.filter(r => r.m.noTitle);
+  const longLines = reviews.filter(r => r.m.longest > 60);
+  const mid = reviews.slice(1, -1), msgTitles = mid.filter(r => !r.m.generic && !r.m.noTitle).length;
+  const cta = /부탁|함께|제안|요청|지원|참여|투자|선택|신청|기억해/.test(vis.slice(-2).map(s => s.title + s.body + s.notes).join(' '));
+  const scores = {
+    구성: Math.round(clamp(50 + (hasOpen ? 15 : 0) + (hasClose ? 15 : 0) + (N >= 5 && N <= 25 ? 10 : 3) + (dupTitles.length ? 0 : 10), 0, 100)),
+    명확성: Math.round(clamp(35 + 25 * (1 - untitled.length / N) + 15 * (1 - longLines.length / N) + 25 * (mid.length ? msgTitles / mid.length : 1), 0, 100)),
+    설득력: Math.round(clamp(40 + 25 * Math.min(1, numSlides / N * 2) + (logicHits >= 3 ? 15 : logicHits ? 8 : 0) + (hasClose ? 5 : 0) + (cta ? 15 : 0), 0, 100)),
+    간결성: Math.round(avg(reviews.map(r => r.score))),
+    발표준비: Math.round(40 + 60 * noteSlides / N),
+  };
+  scores.total = Math.round(scores.구성 * .2 + scores.명확성 * .2 + scores.설득력 * .2 + scores.간결성 * .25 + scores.발표준비 * .15);
+  const totalSec = vis.reduce((a, s) => a + estAnySec(p, s), 0);
+  const improvements = [];
+  if (heavy.length) improvements.push({ title: '글이 많은 슬라이드 줄이기', detail: `${heavy.map(r => r.n).join(', ')}번 슬라이드는 글이 많아요. 핵심 3줄만 남기고 나머지는 말로 설명하세요.`, slide: heavy[0].n });
+  if (numSlides < Math.ceil(N / 3)) improvements.push({ title: '숫자 근거 더하기', detail: `숫자가 들어간 슬라이드가 ${numSlides}장뿐이에요. 주장마다 숫자나 사례를 하나씩 붙이면 설득력이 올라가요.`, slide: 0 });
+  if (!hasClose) improvements.push({ title: '마무리 슬라이드 만들기', detail: '마지막 장에 핵심 메시지 한 문장과 청중에게 바라는 행동을 적어 보세요.', slide: last?.n || 0 });
+  const gen = mid.filter(r => r.m.generic);
+  if (gen.length >= 2) { const g = vis.find(x => x.n === gen[0].n), gf = factsOf({ slides: [g] })[0];
+    improvements.push({ title: '제목을 결론 문장으로 바꾸기', detail: `${gen.map(r => r.n).join(', ')}번 슬라이드 제목이 주제 이름이에요. "${g.title}" 대신 ${gf ? `"${gf.line.slice(0, 30).trim()}"처럼` : '이 장의 결론을'} 한 문장 제목으로 쓰면 청중이 제목만 읽어도 이해해요.`, slide: gen[0].n }); }
+  if (!cta) improvements.push({ title: '청중에게 바라는 행동 말하기', detail: '마지막 장에 "함께해 주세요", "지원을 부탁드립니다"처럼 청중이 할 일을 한 문장으로 적어 보세요.', slide: last?.n || 0 });
+  if (untitled.length) improvements.push({ title: '제목 없는 슬라이드에 제목 달기', detail: `${untitled.map(r => r.n).join(', ')}번 슬라이드에 이 장의 메시지를 담은 제목을 붙이세요.`, slide: untitled[0].n });
+  if (noteSlides < N / 2) improvements.push({ title: '발표자 노트 쓰기', detail: `노트가 있는 슬라이드가 ${noteSlides}장이에요. 노트에 할 말을 적으면 리허설 프롬프터에 그대로 떠요.`, slide: 0 });
+  if (longLines.length) improvements.push({ title: '긴 문장 끊기', detail: `${longLines.map(r => r.n).join(', ')}번 슬라이드에 60자가 넘는 줄이 있어요. 두 줄로 나누거나 줄여 보세요.`, slide: longLines[0].n });
+  if (dupTitles.length) improvements.push({ title: '겹치는 제목 정리', detail: `"${dupTitles[0]}" 제목이 여러 장에 반복돼요. 장마다 다른 메시지를 제목으로 쓰세요.`, slide: 0 });
+  const strengths = [];
+  if (hasOpen) strengths.push('첫 장이 짧고 깔끔해서 주제가 바로 보여요.');
+  if (hasClose) strengths.push('마무리 슬라이드가 있어서 끝맺음이 분명해요.');
+  if (numSlides >= N / 3) strengths.push(`숫자가 들어간 슬라이드가 ${numSlides}장으로 근거가 탄탄해요.`);
+  if (!heavy.length) strengths.push('모든 슬라이드의 글 양이 적당해요.');
+  if (!untitled.length) strengths.push('모든 슬라이드에 제목이 있어요.');
+  if (noteSlides >= N / 2) strengths.push('발표자 노트를 꼼꼼히 준비했어요.');
+  if (cta) strengths.push('마지막에 청중에게 바라는 행동이 분명해요.');
+  if (!strengths.length) strengths.push('필요한 내용이 빠짐없이 담겨 있어요. 이제 덜어내는 연습을 해 보세요.');
+  const subs = Object.entries(scores).filter(([k]) => k !== 'total').sort((a, b) => b[1] - a[1]);
+  const aud = AUDIENCE_RULES.filter(([re]) => re.test(all)).map(x => x[1]).slice(0, 2);
+  return {
+    src: 'rule', scores,
+    oneLine: `${subs[0][0]} 점수가 가장 좋아요. ${improvements[0] ? improvements[0].title + '부터 해 보세요.' : '이대로 리허설로 넘어가도 좋아요.'}`,
+    summary: [`총 ${N}장${p.slides.length > N ? ` (숨김 ${p.slides.length - N}장 제외)` : ''}`, `예상 발표 시간 약 ${Math.max(1, Math.round(totalSec / 60))}분 (장당 평균 ${Math.round(totalSec / N)}초)`,
+      `숫자가 들어간 슬라이드 ${numSlides}장 · 발표자 노트가 있는 슬라이드 ${noteSlides}장`, kws.length ? `자주 나온 단어: ${kws.slice(0, 4).join(', ')}` : '자주 나온 단어를 찾지 못했어요'],
+    structure: [`흐름: ${titles.slice(0, 8).join(' → ')}${titles.length > 8 ? ' → …' : ''}`, hasOpen ? '시작 슬라이드가 있어요.' : '첫 장에 글이 많아요. 표지는 제목과 발표자만 두는 게 좋아요.',
+      hasClose ? '마무리 슬라이드가 있어요.' : '마무리(정리·결론) 슬라이드를 찾지 못했어요.', N > 25 ? `${N}장은 많은 편이에요. 10분 발표라면 10~15장이 적당해요.` : N < 5 ? '슬라이드가 적어요. 근거나 사례 슬라이드를 더해 보세요.' : `슬라이드 수(${N}장)가 적당해요.`],
+    strengths, improvements: improvements.slice(0, 5), keywords: kws,
+    audience: aud.length ? aud : ['일반 청중: 어려운 용어는 쉬운 말로 풀고, 기억할 숫자 하나를 앞에 두세요.'],
+    slides: reviews.map(({ n, score, comment, tip }) => ({ n, score, comment, tip })),
+  };
+}
+function quizLocal(p) {
+  const qs = [], vis = visible(p);
+  const fmtNum = (v, like) => { const r = Number.isInteger(+like.replace(/,/g, '')) ? Math.round(v) : Math.round(v * 10) / 10; return /,/.test(like) || r >= 10000 ? r.toLocaleString('ko-KR') : String(r); };
+  const seen = new Set();
+  for (const f of shuffle(factsOf(p))) {
+    if (qs.length >= 3) break;
+    if (seen.has(f.line)) continue; seen.add(f.line);
+    const alts = new Set();
+    for (const k of shuffle([0.5, 0.7, 0.8, 1.2, 1.3, 1.5, 2])) {
+      let v = f.v * k; if (f.unit === '%' || f.unit === '퍼센트') v = clamp(v, 1, 99);
+      const s = fmtNum(v, f.num) + (f.unit ? (f.tok.includes(' ' + f.unit) ? ' ' : '') + f.unit : '');
+      if (s !== f.tok && fmtNum(v, f.num) !== f.num) alts.add(s);
+      if (alts.size >= 3) break;
+    }
+    if (alts.size < 3) continue;
+    const opts = shuffle([f.tok, ...alts]);
+    const at = f.line.indexOf(f.tok), from = Math.max(0, at - 22), to = Math.min(f.line.length, at + f.tok.length + 22);
+    const snip = (from ? '…' : '') + f.line.slice(from, to).replace(f.tok, '____') + (to < f.line.length ? '…' : '');
+    qs.push({ q: `빈칸에 들어갈 값은? "${snip}"`, options: opts, answer: opts.indexOf(f.tok), explain: `${f.n}번 슬라이드: ${f.line}` });
+  }
+  const titled = shuffle(vis.filter(s => s.title));
+  for (const s of titled) {
+    if (qs.length >= 5 || vis.length < 4) break;
+    const nums = shuffle(vis.map(x => vis.indexOf(x) + 1).filter(k => k !== vis.indexOf(s) + 1)).slice(0, 3);
+    const right = vis.indexOf(s) + 1, opts = shuffle([right, ...nums]).map(k => k + '번째');
+    qs.push({ q: `"${s.title}" 슬라이드는 몇 번째로 나오나요?`, options: opts, answer: opts.indexOf(right + '번째'), explain: `${right}번째 슬라이드예요. 흐름: ${vis.slice(Math.max(0, right - 2), right + 1).map(x => x.title).join(' → ')}` });
+  }
+  if (qs.length < 5) {
+    const kws = keywordsOf(p);
+    for (const s of titled) {
+      if (qs.length >= 5) break;
+      const w = tokens(s.title).find(t => kws.includes(t) || t.length >= 2); if (!w) continue;
+      const others = shuffle(kws.filter(k => k !== w && !s.title.includes(k))).slice(0, 3);
+      if (others.length < 3) continue;
+      const opts = shuffle([w, ...others]);
+      const q = `다음 슬라이드 제목의 빈칸은? "${s.title.replace(w, '____')}"`;
+      if (qs.some(x => x.q === q)) continue;
+      qs.push({ q, options: opts, answer: opts.indexOf(w), explain: `${s.n}번 슬라이드 제목: ${s.title}` });
+    }
+  }
+  return qs.slice(0, 5);
+}
+function qaLocal(p) {
+  const kws = keywordsOf(p), f = factsOf(p)[0], k0 = kws[0] || '이 주제', k1 = kws[1] || '이 방법', k2 = kws[2] || k1;
+  const guide = {
+    def: '① 한 문장 정의 → ② 왜 중요한지 → ③ 슬라이드 속 예시 하나. 30초 안에 끝내세요.',
+    src: '① 출처(기관·시기) → ② 조사·계산 방법 → ③ 한계가 있다면 솔직히 인정하고 보완 계획을 말하세요.',
+    risk: '① 위험 하나를 먼저 인정 → ② 대비책 두 가지 → ③ "그래서 진행할 가치가 있다"로 마무리.',
+    diff: '① 비교 대상 이름 → ② 가장 큰 차이 하나 → ③ 그 차이가 청중에게 주는 이득.',
+    one: '발표의 핵심 메시지 한 문장 + 그걸 보여주는 숫자 하나.',
+    cost: '① 우선순위가 높은 것만 남기는 계획 → ② 단계별로 나눠 진행 → ③ 언제 멈출지 기준.',
+    kpi: '측정할 숫자 1~2개 + 목표치 + 언제 확인하는지.',
+    next: '가장 먼저 할 일 하나 + 날짜 + 담당.',
+    oppose: '① 반대 의견을 그대로 요약 → ② 인정할 부분 → ③ 그래도 이 방법이 나은 이유.',
+    case: '실제 사례가 있으면 이름·결과를, 없으면 비슷한 사례와 작게 시험해 볼 계획을 말하세요.',
+  };
+  const bank = [
+    { q: `"${k0}", 정확히 어떤 의미로 쓰신 건지 한 문장으로 설명해 주시겠어요?`, a: guide.def, type: '이해' },
+    { q: f ? `"${f.line.length > 40 ? f.tok : f.line}" — 이 수치는 어디서 나온 건가요? 출처와 기준을 알려 주세요.` : '주장하신 내용의 근거 자료는 무엇인가요?', a: guide.src, type: '반론' },
+    { q: '가장 큰 위험 요소는 무엇이고, 어떻게 대비하고 있나요?', a: guide.risk, type: '반론' },
+    { q: '다른 방법과 비교했을 때 이 계획의 가장 큰 차별점은 무엇인가요?', a: guide.diff, type: '심화' },
+    { q: '오늘 발표에서 딱 하나만 기억해야 한다면 무엇인가요?', a: guide.one, type: '이해' },
+    { q: '예상보다 비용이나 시간이 두 배 든다면 어떻게 하실 건가요?', a: guide.cost, type: '반론' },
+    { q: '성공했는지는 어떤 숫자로 판단하나요?', a: guide.kpi, type: '심화' },
+    { q: '다음 단계로 가장 먼저 할 일은 무엇인가요?', a: guide.next, type: '심화' },
+    { q: '이 내용에 반대하는 사람은 뭐라고 할까요? 어떻게 설득하시겠어요?', a: guide.oppose, type: '반론' },
+    { q: `"${k0}"와 관련해 실제로 해 본 사례나 근거가 있나요?`, a: guide.case, type: '심화' },
+  ];
+  return shuffle(bank).slice(0, 8).map(x => ({ ...x, tip: '', conf: null, open: false }));
+}
+function toSentence(l, formal) {
+  l = l.replace(/^\s*(?:[\-•·▪●○◦*]+|\d+[.)])\s*/, '').trim().replace(/[.。]+$/, '');
+  if (!l) return '';
+  const map = formal ? [[/있음$/, '있습니다'], [/없음$/, '없습니다'], [/됨$/, '됩니다'], [/함$/, '합니다'], [/임$/, '입니다']] : [[/있음$/, '있어요'], [/없음$/, '없어요'], [/됨$/, '돼요'], [/함$/, '해요'], [/임$/, '이에요']];
+  for (const [re, r] of map) if (re.test(l)) return l.replace(re, r) + '.';
+  if (/(사용|진행|운영|도입|제공|추진|확보|개발|구축|지원|활용|참여|협약)$/.test(l)) return l + (formal ? '합니다.' : '해요.');
+  if (/(증가|감소|개선|확대|향상|완료|예정)$/.test(l)) return l + (/예정$/.test(l) ? (formal ? '입니다.' : '이에요.') : (formal ? '됩니다.' : '돼요.'));
+  if (/(다|요|까)$/.test(l)) return l + '.';
+  return l + (formal ? '입니다.' : (hasBatchim(l) ? '이에요.' : '예요.'));
+}
+function scriptLocal(p, tone) {
+  const formal = tone !== 'friendly', vis = visible(p).length ? visible(p) : p.slides, items = {};
+  const ORD = ['먼저', '다음으로', '또', '그리고', '이어서', '또한'];
+  vis.forEach((s, i) => {
+    if (s.notes && s.notes.trim().length > 30) { items[s.n] = s.notes.trim(); return; }
+    const isFirst = i === 0, isLast = i === vis.length - 1;
+    const lines = String(s.body || '').split('\n').map(x => x.trim()).filter(x => x && !/^감사합니다\.?$|^Q\s*&\s*A$/i.test(x)).slice(0, 6);
+    let t = isFirst ? (formal ? `안녕하세요. 오늘 「${s.title}」에 대해 말씀드리겠습니다.` : `안녕하세요! 오늘은 「${s.title}」 이야기를 해 볼게요.`)
+      : isLast ? (formal ? '마지막으로 정리하겠습니다.' : '마지막으로 정리해 볼게요.')
+      : (formal ? `이번에는 ${s.title}에 대해 말씀드리겠습니다.` : `이번엔 ${s.title} 이야기예요.`);
+    if (lines.length && !isFirst) t += ' (쉼)\n' + lines.map((l, k) => `${lines.length > 1 && !/^(하지만|그러나|그래서|또한|그리고|따라서)/.test(l) ? (k === lines.length - 1 && k > 1 ? '마지막으로' : ORD[k]) + ', ' : ''}${toSentence(l, formal)}`).join('\n');
+    if (isLast) t += '\n' + (formal ? '이상으로 발표를 마치겠습니다. 들어주셔서 감사합니다.' : '여기까지 들어주셔서 고마워요!');
+    items[s.n] = t;
+  });
+  return items;
+}
+function waitOf(id) { const w = Store.data.settings.waitlist; return typeof w === 'number' ? id === 'pro' : !!(w && w[id]); }
+function proModal(feature, focus = 'pro') {
+  const st = Store.data.settings, ck = t => `<li>${I('check', 13)}<span>${esc(t)}</span></li>`;
+  const curPl = plan();
+  const btn = pl => {
+    if (pl.id === curPl) return `<button class="btn ghost sm full" disabled>현재 플랜</button>`;
+    if (PLAN_RANK[pl.id] < PLAN_RANK[curPl]) return `<button class="btn ghost sm full" disabled>포함됨</button>`;
+    const cls = pl.id === focus ? 'btn pro sm full' : 'btn ghost sm full';
+    if (pl.url) return `<a class="${cls}" href="${esc(pl.url)}" target="_blank" rel="noopener">${esc(pl.name)} 시작하기</a>`;
+    if (waitOf(pl.id)) return `<button class="btn pro-o sm full" disabled>${I('check', 13)} 알림 신청됨</button>`;
+    return CONFIG.WAITLIST_URL ? `<a class="${cls}" data-wait="${pl.id}" href="${esc(CONFIG.WAITLIST_URL)}" target="_blank" rel="noopener">출시 알림 받기</a>`
+      : `<button class="${cls}" data-wait="${pl.id}">출시 알림 받기</button>`;
+  };
+  const plans = CONFIG.PLANS.map(pl => {
+    let feats = pl.id === 'free' && CONFIG.ADS_ENABLED ? [...pl.features, '광고 포함'] : pl.features;
+    if (!CONFIG.AI_ENABLED) feats = feats.map(t => /^AI|AI /.test(t) ? t + ' · 출시 예정' : t);
+    return `<div class="plan ${pl.id === focus ? 'hl' : ''} ${pl.id === curPl ? 'cur' : ''}">${pl.tag ? `<span class="plan-tag">${esc(pl.tag)}</span>` : ''}
+      <b>${esc(pl.name)}</b><div class="plan-p">${esc(pl.price)} <small>${esc(pl.per || '')}</small></div>
+      <div class="small" style="color:${pl.id === focus ? 'var(--goldtx)' : 'var(--tx3)'}">${esc(pl.desc)}</div>
+      <ul>${feats.map(ck).join('')}</ul>${btn(pl)}</div>`;
+  }).join('');
+  const anyUrl = CONFIG.PLANS.some(p => p.url);
+  modal(`<div class="between" style="margin-bottom:4px"><div class="row" style="gap:8px"><span class="tag pro">PRO</span><h3 style="margin:0">요금제 선택</h3></div><button class="ibtn" id="pX" aria-label="닫기">${icon.x}</button></div>
+    <p class="small muted" style="line-height:1.7;margin-bottom:18px">${feature ? `<b style="color:var(--tx)">${esc(feature)}</b>은(는) ${esc(PLAN_NAME(focus))} 플랜부터 쓸 수 있어요. ` : ''}필요한 만큼만 골라 쓰세요. 언제든 해지할 수 있어요.</p>
+    <div class="plans">${plans}</div>
+    <div class="small muted" style="text-align:center">${anyUrl ? '결제 후 받은 이용권 코드를 아래에 입력하면 바로 켜져요' : '유료 플랜은 출시 준비 중이에요. 알림을 신청하면 출시될 때 앱에서 알려 드려요.'}</div>
+    <div class="lic"><div class="small"><b>이용권 코드가 있나요?</b>${Store.data.settings.owner ? ` <span class="muted">· 운영자 모드 (${esc(PLAN_NAME(curPl))})</span>` : curPl !== 'free' ? ` <span class="muted">· 지금 ${esc(PLAN_NAME(curPl))} · ${fmtDay(new Date(Store.data.settings.license.until))}까지</span>` : ''}</div>
+      <div class="row" style="flex-wrap:nowrap"><input id="licIn" placeholder="SR-XXXX-XXXX-XXXX" autocomplete="off" aria-label="이용권 코드"><button class="btn sm" id="licOk">등록</button></div></div>
+    ${Store.data.settings.owner ? `<div class="owner"><span class="small"><b>운영자 모드</b> <span class="muted">· 요금제를 자유롭게 바꿔 볼 수 있어요</span></span><div class="row">${Object.keys(PLAN_RANK).map(k => `<button class="chip ${plan() === k ? 'on' : ''}" data-devplan="${k}">${esc(PLAN_NAME(k))}</button>`).join('')}<button class="chip" data-ownerout>운영자 모드 끄기</button></div></div>` : ''}`,
+  m => {
+    m.querySelector('#pX').onclick = closeModal;
+    const li = m.querySelector('#licIn'), lok = m.querySelector('#licOk');
+    const go2 = async () => { lok.disabled = true; try { const l = await redeem(li.value); if (l.owner) { route(); proModal(feature, focus); toast(`${I('key', 16)} 운영자 모드가 켜졌어요. 아래에서 요금제를 바꿔 보세요.`, 4000, true); return; } closeModal(); toast(`${I('star', 16)} <b>${esc(PLAN_NAME(l.plan))}</b> 플랜이 켜졌어요 · ${fmtDay(new Date(l.until))}까지`, 4000, true); addXP(20, null, true); route(); } catch (e) { toast(e.message, 3500); lok.disabled = false; } };
+    lok.onclick = go2; li.onkeydown = e => { if (e.key === 'Enter') go2(); };
+    m.querySelectorAll('[data-devplan]').forEach(b => b.onclick = () => { if (!Store.data.settings.owner) return; Store.data.settings.ownerPlan = b.dataset.devplan; Store.save(); applyPlan(); route(); proModal(feature, focus); toast(`운영자 모드 · ${PLAN_NAME(b.dataset.devplan)} 플랜으로 보는 중`); });
+    m.querySelector('[data-ownerout]')?.addEventListener('click', () => { delete Store.data.settings.owner; delete Store.data.settings.ownerPlan; Store.save(); applyPlan(); closeModal(); route(); toast('운영자 모드를 껐어요'); });
+    m.querySelectorAll('[data-wait]').forEach(el => el.addEventListener('click', () => {
+      const id = el.dataset.wait; let w = st.waitlist; if (!w || typeof w === 'number') w = typeof w === 'number' ? { pro: w } : {};
+      w[id] = Date.now(); st.waitlist = w; Store.save();
+      const name = CONFIG.PLANS.find(p => p.id === id)?.name || id;
+      if (!CONFIG.WAITLIST_URL) { proModal(feature, focus); toast(`${name} 출시 알림을 신청했어요`, 2600); } else setTimeout(() => proModal(feature, focus), 400);
+    }));
+  }, true);
+}
+function adSlot() { return CONFIG.ADS_ENABLED && !has('noads') ? '<div class="adslot">광고</div>' : ''; } // 여기 광고 코드를 넣으세요
+
+/* ═══════════ 플랜·이용권 ═══════════
+   결제 서버 없이 '이용권 코드'로 플랜을 켜요. 코드는 tools/make-codes.mjs 로 만들고,
+   출력된 해시 줄을 CONFIG.LICENSES 에 붙여 넣으세요. (코드 원문은 앱에 들어가지 않아요) */
+const PLAN_RANK = { free: 0, lite: 1, pro: 2, team: 3 };
+const FEATURE_MIN = { noads: 1, unlimited: 1, export: 1, themes: 1, ai: 2, team: 3 };
+const PLAN_NAME = id => CONFIG.PLANS.find(p => p.id === id)?.name || '무료';
+function plan() {
+  const st = Store.data.settings;
+  if (st.owner) return st.ownerPlan || 'team';
+  const l = st.license;
+  return l && l.until > Date.now() && PLAN_RANK[l.plan] != null ? l.plan : 'free';
+}
+const has = f => PLAN_RANK[plan()] >= (FEATURE_MIN[f] ?? 99);
+function needPlan(f, label) { // 잠긴 기능을 누르면 해당 플랜을 보여 줘요
+  const id = Object.keys(PLAN_RANK).find(k => PLAN_RANK[k] === FEATURE_MIN[f]) || 'lite';
+  proModal(label, id); return false;
+}
+const lockTag = f => has(f) ? '' : `<span class="tag pro" style="margin-left:6px;padding:1px 6px;font-size:9px">${esc(PLAN_NAME(Object.keys(PLAN_RANK).find(k => PLAN_RANK[k] === FEATURE_MIN[f])))}</span>`;
+async function sha256(t) {
+  if (!crypto?.subtle) throw new Error('이 브라우저에서는 코드를 확인할 수 없어요. https 주소에서 열어 주세요.');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function redeem(raw) {
+  const code = String(raw || '').toUpperCase().replace(/\s+/g, '').replace(/[^A-Z0-9-]/g, '');
+  if (!code) throw new Error('이용권 코드를 입력해 주세요.');
+  const h = await sha256(code);
+  if ((CONFIG.OWNER || []).includes(h)) { const st = Store.data.settings; st.owner = true; st.ownerPlan = st.ownerPlan || 'team'; Store.save(); applyPlan(); return { plan: st.ownerPlan, until: 0, owner: true }; }
+  const lic = (CONFIG.LICENSES || []).find(x => x.h === h);
+  if (!lic) throw new Error('맞지 않는 코드예요. 대소문자와 하이픈(-)까지 확인해 주세요.');
+  const st = Store.data.settings, used = st.usedCodes || [];
+  if (used.includes(h)) throw new Error('이미 이 기기에서 사용한 코드예요.');
+  const cur = st.license && st.license.until > Date.now() ? st.license : null;
+  const base = cur && cur.plan === lic.plan ? cur.until : Date.now();   // 같은 플랜이면 기간을 이어 붙여요
+  st.license = { plan: lic.plan, until: base + (lic.days || 31) * 864e5, at: Date.now() };
+  st.usedCodes = [...used, h]; Store.save(); applyPlan();
+  return st.license;
+}
+function applyPlan() {
+  const pl = plan();
+  document.body.classList.toggle('paid', pl !== 'free');
+  document.body.classList.toggle('is-pro', aiOn() && !CONFIG.MOCK);
+  const b = $('.probtn');
+  if (b) { b.lastElementChild.textContent = pl === 'free' ? 'PRO' : PLAN_NAME(pl); b.dataset.tip = pl === 'free' ? 'PRO로 업그레이드' : '내 플랜'; }
+  applyAccent();
+  renderStatbar?.();
+}
+function checkExpiry() {
+  const l = Store.data.settings.license;
+  if (l && l.until <= Date.now() && !l.expiredNotice) { l.expiredNotice = true; Store.save(); setTimeout(() => toast(`${PLAN_NAME(l.plan)} 이용 기간이 끝났어요. 새 이용권 코드로 연장할 수 있어요.`, 4200), 900); }
+}
+/* 테마 (라이트 이상) */
+const ACCENTS = {
+  mono: { name: '기본', l: null, d: null },
+  forest: { name: '숲', l: ['#1f4d3a', '#e6efe9'], d: ['#86c9a8', '#1b2a22'] },
+  wine: { name: '와인', l: ['#6d2333', '#f4e7ea'], d: ['#e3a0ae', '#2b1a1f'] },
+  ocean: { name: '바다', l: ['#14505f', '#e2eef1'], d: ['#86c6d6', '#16262c'] },
+  sand: { name: '모래', l: ['#7a5a2b', '#f3ece0'], d: ['#dcbd8e', '#2a2318'] },
+};
+function isDark() { const t = Store.data.settings.theme; return t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); }
+function applyAccent() {
+  const r = document.documentElement.style, k = has('themes') ? (Store.data.settings.accent || 'mono') : 'mono', a = ACCENTS[k] || ACCENTS.mono;
+  const v = a.l ? (isDark() ? a.d : a.l) : null;
+  ['--ink', '--ac', '--acs', '--onink'].forEach(x => r.removeProperty(x));
+  if (v) { r.setProperty('--ink', v[0]); r.setProperty('--ac', v[0]); r.setProperty('--acs', v[1]); r.setProperty('--onink', isDark() ? '#111114' : '#ffffff'); }
+}
+/* 무료 저장 한도 */
+function canCreateProject() {
+  if (has('unlimited')) return Promise.resolve(true);
+  const own = Store.data.projects.filter(p => !p.sample);
+  if (own.length < CONFIG.FREE_PROJECT_LIMIT) return Promise.resolve(true);
+  return new Promise(res => {
+    const oldest = own[own.length - 1];
+    modal(`<h3>무료 플랜은 발표 ${CONFIG.FREE_PROJECT_LIMIT}개까지 저장돼요</h3>
+      <p class="small muted" style="line-height:1.7;margin-bottom:16px">라이트 플랜부터는 무제한으로 저장할 수 있어요. 아니면 가장 오래된 발표 <b style="color:var(--tx)">"${esc(oldest.name)}"</b>를 지우고 계속할 수 있어요.</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn pro full" id="lUp">${I('star', 14)} 라이트로 무제한 저장</button>
+        <button class="btn ghost full danger" id="lDel">오래된 발표 지우고 계속</button>
+        <button class="btn ghost full" id="lNo">취소</button></div>`, m => {
+      m.querySelector('#lUp').onclick = () => { res(false); proModal('발표 무제한 저장', 'lite'); };
+      m.querySelector('#lDel').onclick = () => { Store.data.projects = Store.data.projects.filter(x => x.id !== oldest.id); Store.save(); closeModal(); res(true); };
+      m.querySelector('#lNo').onclick = () => { closeModal(); res(false); };
+    });
+  });
+}
+/* Word 내보내기 (라이트 이상) — Word가 여는 HTML 문서(.doc) */
+function exportWord(p) {
+  const md = toMarkdown(p);
+  const body = esc(md).replace(/^### (.+)$/gm, '<h3>$1</h3>').replace(/^## (.+)$/gm, '<h2>$1</h2>').replace(/^# (.+)$/gm, '<h1>$1</h1>')
+    .replace(/^&gt; (.+)$/gm, '<p style="border-left:3pt solid #111;padding-left:8pt">$1</p>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/^- (.+)$/gm, '<p style="margin-left:12pt">• $1</p>').replace(/\n{2,}/g, '<br>').replace(/\n/g, '<br>');
+  const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(p.name)}</title>
+    <style>body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;font-size:11pt;line-height:1.6}h1{font-size:18pt}h2{font-size:14pt;margin-top:18pt}h3{font-size:12pt}</style></head><body>${body}</body></html>`;
+  download(safeName(p.name) + '.doc', '﻿' + doc, 'application/msword');
+}
+/* 팀: 공유 파일·코멘트·연습 현황 */
+function myName() { return Store.data.settings.name || (typeof ME !== 'undefined' && ME?.name) || ''; }
+async function ensureName() {
+  if (myName()) return myName();
+  const v = await prompt2('팀원에게 보일 이름', ''); if (!v) return '';
+  Store.data.settings.name = v.slice(0, 20); Store.save(); return Store.data.settings.name;
+}
+function exportShare(p) {
+  p.shareId = p.shareId || uid();
+  const me = myName() || '나';
+  p.practices.forEach(x => { if (!x.author || x.author === '나') x.author = me; });
+  (p.comments || []).forEach(c => { if (!c.author) c.author = me; });
+  touch(p);
+  const data = { app: 'slideread', v: 1, exportedBy: myName(), at: Date.now(), project: { ...p, chat: [] } };
+  download(safeName(p.name) + '.slideread', JSON.stringify(data), 'application/json');
+  toast('공유 파일을 저장했어요. 팀원에게 보내 주세요.', 3000);
+}
+function importShare(text) {
+  let d; try { d = JSON.parse(text); } catch { throw new Error('공유 파일을 읽을 수 없어요.'); }
+  if (d?.app !== 'slideread' || !d.project?.slides) throw new Error('SlideRead 공유 파일이 아니에요.');
+  const inc = d.project, ex = Store.data.projects.find(x => x.shareId && x.shareId === inc.shareId);
+  if (ex) {
+    const ids = new Set((ex.comments || []).map(c => c.id));
+    ex.comments = [...(ex.comments || []), ...(inc.comments || []).filter(c => !ids.has(c.id))].sort((a, b) => a.at - b.at);
+    const keys = new Set(ex.practices.map(x => x.at + '|' + (x.author || '')));
+    ex.practices = [...ex.practices, ...(inc.practices || []).filter(x => !keys.has(x.at + '|' + (x.author || '')))].sort((a, b) => a.at - b.at);
+    touch(ex); toast(`${d.exportedBy || '팀원'}님의 코멘트와 연습 기록을 합쳤어요`, 3000); return ex;
+  }
+  const p = { ...inc, id: uid(), chat: [], comments: inc.comments || [], practices: inc.practices || [], updatedAt: Date.now() };
+  Store.data.projects.unshift(p); Store.save(); toast(`${d.exportedBy || '팀원'}님이 공유한 발표를 열었어요`, 3000); return p;
+}
+function commentsHTML(p, s) {
+  const list = (p.comments || []).filter(c => c.n === s.n);
+  if (!has('team') && !list.length) return '';
+  return `<div class="cmts">${list.map(c => `<div class="cmt"><b>${esc(c.author || '팀원')}</b><span class="muted small"> · ${fmtDate(c.at)}</span><div>${esc(c.text)}</div></div>`).join('')}
+    ${has('team') ? `<div class="cmt-in"><input id="cm${s.n}" placeholder="이 슬라이드에 코멘트 남기기" maxlength="300" aria-label="슬라이드 ${s.n} 코멘트"><button class="btn ghost sm" data-act="addComment" data-n="${s.n}">남기기</button></div>` : ''}</div>`;
+}
+function teamStatsHTML(p) {
+  const by = {};
+  p.practices.forEach(x => { const a = x.author || '나'; (by[a] = by[a] || []).push(x); });
+  const names = Object.keys(by);
+  if (!has('team')) return `<div class="card pad blk"><div class="between"><span class="blk-h" style="margin:0">팀원 리허설 현황${lockTag('team')}</span><button class="btn ghost sm" data-act="pro" data-v="팀원 리허설 현황" data-plan="team">알아보기</button></div><div class="small muted" style="margin-top:6px">공유 파일을 주고받으면 팀원별 연습 횟수와 기록을 한눈에 볼 수 있어요.</div></div>`;
+  return `<div class="card pad blk"><div class="between" style="margin-bottom:8px"><span class="blk-h" style="margin:0">팀원 리허설 현황</span><span class="row"><button class="btn ghost sm" data-act="importShare">공유 파일 가져오기</button><button class="btn sm" data-act="exportShare">공유 파일 보내기</button></span></div>
+    ${names.length ? names.map(n => { const a = by[n], best = a.filter(x => x.target).sort((x, y) => Math.abs(x.total - x.target) - Math.abs(y.total - y.target))[0];
+      return `<div class="check"><span class="ck on" style="background:var(--ink);border-color:var(--ink);color:var(--onink);font-size:10px;font-weight:700">${esc(n.slice(0, 1))}</span><span class="grow"><b>${esc(n)}</b><div class="small muted">마지막 연습 ${fmtDate(a.at(-1).at)}</div></span><span class="tag">${a.length}회</span>${best ? `<span class="tag ${Math.abs(best.total - best.target) <= best.target * .1 ? 'ok' : 'wn'}">최고 ${fmtTime(best.total)}</span>` : ''}</div>`; }).join('')
+      : '<div class="small muted">아직 연습 기록이 없어요. 리허설을 하고 공유 파일을 팀원과 주고받아 보세요.</div>'}</div>`;
+}
+
+/* ═══════════ 라우터 ═══════════ */
+function go(path) { if (location.hash !== '#' + path) location.hash = path; else route(); }
+function showPage(id, navKey = id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === 'page-' + id));
+  document.querySelectorAll('.tnav').forEach(b => b.classList.toggle('on', b.dataset.nav === navKey));
+  const on = document.querySelector('.tnav.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function route() {
+  const [, a, b, c] = (location.hash.slice(1) || '/').split('/');
+  closeSidebar(); closeModal();
+  if (a === 'p' && getP(b)) {
+    const changed = curId !== b; curId = b; curTab = c || 'overview';
+    showPage('project', 'tab-' + curTab); renderProject(); if (changed) window.scrollTo(0, 0);
+  } else {
+    curId = null;
+    if (a === 'library') { showPage('library'); renderLibrary(); }
+    else if (a === 'badges') { showPage('library', 'badges'); renderLibrary(); requestAnimationFrame(() => $('#badgesSec')?.scrollIntoView({ block: 'start' })); renderSidebar(); renderStatbar(); return; }
+    else if (a === 'tips') { showPage('tips'); renderTips(); }
+    else if (a === 'guide') { showPage('guide'); renderGuide(); }
+    else if (a === 'privacy' || a === 'terms') showPage(a);
+    else { showPage('home'); renderHome(); }
+    window.scrollTo(0, 0);
+  }
+  renderSidebar(); renderStatbar();
+}
+
+/* ═══════════ 사이드바 ═══════════ */
+function toggleSidebar() { $('#sidebar').classList.toggle('open'); $('#overlay').classList.toggle('show'); }
+function closeSidebar() { $('#sidebar').classList.remove('open'); $('#overlay').classList.remove('show'); }
+function renderSidebar() {
+  const ps = Store.data.projects;
+  $('#sbList').innerHTML = ps.length ? ps.map(p => {
+    const s = p.analysis?.scores?.total;
+    return `<button class="pitem ${p.id === curId ? 'on' : ''}" data-go="/p/${p.id}/overview">
+      <span class="pitem-i" style="${s != null ? `color:${scoreColor(s)}` : ''}">${s != null ? s : '—'}</span>
+      <span style="min-width:0;flex:1"><div class="pitem-n">${esc(p.name)}</div><div class="pitem-m">${fmtDate(p.updatedAt)} · ${p.slides.length}장${isBusy(p, 'analysis') || isBusy(p, 'script') ? ' · 작업 중…' : ''}</div></span></button>`;
+  }).join('') : '<div class="empty-s">아직 분석한 발표가 없어요.<br>PPT를 올려 시작해 보세요.</div>';
+}
+
+/* ═══════════ 홈 ═══════════ */
+function renderHome() {
+  const ps = Store.data.projects.slice(0, 4), k = streak();
+  $('#page-home').innerHTML = `<div class="wrap">
+  <div class="hero">
+    <div class="badge">PPT 발표 코치</div>
+    <h1>PPT만 올리면<br>발표 준비가 끝나요</h1>
+    <p>${aiOn() ? '점수와 피드백, 슬라이드별 대본, 예상 질문, 실전 리허설까지 한 곳에서.' : '발표 점검, 대본 초안, 예상 질문, 퀴즈, 실전 리허설까지. 모두 무료예요.'}</p>
+  </div>
+  <div class="drop" id="drop" data-act="pick" role="button" tabindex="0" aria-label="PPTX 파일 선택">
+    <div class="drop-i">${icon.file}</div>
+    <div class="drop-t">PPTX 파일을 끌어다 놓거나 눌러서 선택</div>
+    <div class="drop-s">최대 ${CONFIG.MAX_FILE_MB}MB · ${aiOn() ? '파일은 기기 안에서 읽고, 텍스트만 AI로 보내요' : '파일은 내 기기 안에서만 읽고 어디에도 보내지 않아요'}</div>
+  </div>
+  <div class="or">또는</div>
+  <button class="btn ghost full" data-act="sample">샘플 발표로 먼저 체험해 보기 →</button>
+
+  ${ps.length ? `<div class="sec-h">이어서 하기 <button class="btn ghost sm" data-go="/library">전체 보기</button></div>
+  <div class="card">${ps.map(p => projRow(p)).join('')}</div>` : ''}
+
+  ${k ? `<div class="card tipbox" style="margin-top:12px"><span class="feat-i" style="margin:0;color:var(--wn);background:var(--wns)">${I('flame', 18)}</span><div><b>${k}일 연속 연습 중!</b><div class="small muted">오늘도 리허설 한 번이면 기록이 이어져요.</div></div></div>` : ''}
+
+  <div class="sec-h">이런 걸 할 수 있어요</div>
+  <div class="grid2">
+    ${[['chart','발표 점수','구성·명확성·설득력·간결성·발표 준비 5개 항목으로 점수를 매기고, 수정본을 올릴 때마다 변화를 기록해요.'],
+       ['list','슬라이드별 피드백','글 양, 항목 수, 제목, 숫자 근거를 장마다 점검하고 바로 고칠 팁을 드려요.'],
+       ['pen','발표 대본', aiOn() ? '목표 시간과 말투에 맞춰 슬라이드별 대본을 쓰고, 한 장씩 다시 쓸 수 있어요.' : '슬라이드 글과 노트로 대본 초안을 만들고, 내 말로 고쳐 써요.'],
+       ['shield','예상 질문','발표 뒤 자주 나오는 질문과 답변 가이드로 질의응답을 대비해요.'],
+       ['mic','리허설 모드','프롬프터·타이머·음성 인식으로 말하기 속도와 "음, 어" 군말을 체크해요.'],
+       ['chat', aiOn() ? 'AI 코치' : 'AI 코치 · PRO 준비 중', '"도입부를 더 세게", "3분 버전으로" 같은 요청을 대화로 해결해요.']]
+      .map(([i,t,d]) => `<div class="card feat"><div class="feat-i">${I(i, 17)}</div><div class="feat-t">${t}</div><div class="feat-d">${d}</div></div>`).join('')}
+  </div>
+  ${adSlot()}
+  <div class="card tipbox" style="margin-top:12px"><span class="feat-i" style="margin:0">${I('bulb', 17)}</span><div class="small" style="line-height:1.7">${esc(TIPS[new Date().getDate() % TIPS.length].replace('발표 꿀팁 · ', '오늘의 발표 꿀팁 · '))}</div></div>
+  </div>`;
+  bindDrop($('#drop'));
+}
+function projRow(p) {
+  const s = p.analysis?.scores?.total;
+  const prog = progressOf(p);
+  return `<div class="lib-item"><div class="lib-main" data-go="/p/${p.id}/overview">
+    <div class="between"><b style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%">${esc(p.name)}</b>${s != null ? `<span class="tag ${scoreCls(s)}">${s}점</span>` : '<span class="tag">분석 전</span>'}</div>
+    <div class="row small muted" style="margin:4px 0 8px">${p.slides.length}장 · ${fmtDate(p.updatedAt)} · 준비도 ${prog.pct}%</div>
+    <div class="prog"><i style="width:${prog.pct}%"></i></div></div></div>`;
+}
+function bindDrop(el) {
+  if (!el) return;
+  el.ondragover = e => { e.preventDefault(); el.classList.add('drag'); };
+  el.ondragleave = () => el.classList.remove('drag');
+  el.ondrop = e => { e.preventDefault(); el.classList.remove('drag'); handleFile(e.dataTransfer.files[0]); };
+  el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fileInput').click(); } };
+}
+
+/* ═══════════ 프로젝트 화면 ═══════════ */
+function progressOf(p) {
+  const steps = [
+    { t: '발표 점검 받기', ok: !!p.analysis, tab: 'overview', act: 'analyze' },
+    { t: '발표 대본 만들기', ok: !!p.script && Object.keys(p.script.items).length > 0, tab: 'script' },
+    { t: '예상 질문 3개 이상 "자신있음"', ok: (p.qa || []).filter(q => q.conf === 'ok').length >= 3, tab: 'qa' },
+    { t: '내용 퀴즈 80점 이상', ok: (p.quizBest ?? 0) >= 80, tab: 'quiz' },
+    { t: '리허설 1회 완주', ok: p.practices.length > 0, tab: 'practice' },
+    { t: '목표 시간 안에 리허설', ok: p.practices.some(x => x.target && Math.abs(x.total - x.target) <= x.target * 0.1), tab: 'practice' },
+  ];
+  return { steps, pct: Math.round(steps.filter(s => s.ok).length / steps.length * 100) };
+}
+const TABS = [['overview', '개요'], ['analysis', '분석'], ['slides', '슬라이드'], ['script', '대본'], ['qa', '예상 질문'], ['quiz', '퀴즈'], ['practice', '리허설'], ['chat', 'AI 코치']];
+function renderProject() {
+  const p = getP(curId); if (!p) return go('/');
+  if (!TABS.some(t => t[0] === curTab)) curTab = 'overview';
+  const est = estMinutes(p);
+  const done = { overview: !!p.analysis, analysis: !!p.analysis, script: !!p.script, qa: !!p.qa, quiz: p.quizBest != null, practice: p.practices.length > 0 };
+  const chatInput = $('#chatIn')?.value;
+  $('#page-project').innerHTML = `<div class="wrap">
+    <div class="phead between">
+      <div style="min-width:0;flex:1">
+        <div class="ptitle"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</span><button data-act="rename" aria-label="이름 바꾸기">${icon.edit}</button></div>
+        <div class="small muted">${p.slides.length}장${p.slides.some(s => s.hidden) ? ` (숨김 ${p.slides.filter(s => s.hidden).length})` : ''} · 예상 발표 ${est ? '약 ' + est + '분' : '대본 생성 후 계산'}${p.sample ? ' · 샘플' : ''}</div>
+      </div>
+      <div class="row">
+        <button class="btn ghost sm" data-act="export">${icon.dl} 내보내기</button>
+        ${PLAN_RANK[plan()] >= PLAN_RANK.pro ? '' : `<button class="btn pro sm" data-act="pro">${I('star', 13)} PRO 업그레이드</button>`}
+        <button class="btn ac sm" data-act="practice">${icon.play} 리허설</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">${TABS.map(([k, t]) => `<button class="tab ${k === curTab ? 'on' : ''}" role="tab" data-go="/p/${p.id}/${k}">${t}${k === 'chat' && !aiOn() ? '<span class="tag pro" style="padding:1px 5px;font-size:9px">PRO</span>' : ''}${done[k] && k !== 'overview' ? '<span class="dot"></span>' : ''}</button>`).join('')}</nav>
+    <div id="tabBody">${({ overview: tOverview, analysis: tAnalysis, slides: tSlides, script: tScript, qa: tQA, quiz: tQuiz, practice: tPractice, chat: tChat })[curTab](p)}</div>
+  </div>`;
+  if (curTab === 'chat' && chatInput && $('#chatIn')) $('#chatIn').value = chatInput;
+  animateBars();
+}
+function animateBars() { requestAnimationFrame(() => document.querySelectorAll('[data-w]').forEach(el => el.style.width = el.dataset.w + '%')); }
+let tipTimer = null;
+function loadingBox(msg, prog) {
+  clearInterval(tipTimer);
+  tipTimer = setInterval(() => { const el = $('#loadTip'); if (el) el.textContent = TIPS[Math.floor(Math.random() * TIPS.length)]; else clearInterval(tipTimer); }, 4500);
+  return `<div class="card loading"><div class="spin"></div><div class="load-t">${esc(msg)}…${prog ? ` (${prog.done}/${prog.total})` : ''}</div>
+    ${prog ? `<div class="prog" style="width:200px"><i style="width:${Math.round(prog.done / prog.total * 100)}%"></i></div>` : ''}
+    <div class="load-tip" id="loadTip">${esc(TIPS[Math.floor(Math.random() * TIPS.length)])}</div></div>`;
+}
+function errBox(p, job, act) {
+  const m = errs[p.id + ':' + job]; if (!m) return '';
+  const ns = m === NO_SERVER;
+  return `<div class="err"><span>${esc(m)}</span><span class="row" style="flex-wrap:nowrap">${ns ? '<button class="btn sm" data-act="apiKey">API 키 넣기</button><button class="btn ghost sm" data-act="demo">체험 모드</button>' : ''}${act ? `<button class="btn ghost sm" data-act="${act}">다시 시도</button>` : ''}</span></div>`;
+}
+function emptyBox(i, t, d, btn, act, extra = '') { return `<div class="card empty"><div class="empty-i">${I(i, 22)}</div><div class="empty-t">${t}</div><div class="empty-d">${d}</div>${extra}<button class="btn ac" data-act="${act}">${btn}</button></div>`; }
+const srcTag = src => src === 'rule' ? '<span class="ai-note">자동 점검 · 슬라이드 글 기준</span>' : '<span class="ai-note">AI 생성 결과 · 참고용</span>';
+
+function ring(score, size = 120) {
+  const r = 46, c = 2 * Math.PI * r, off = c * (1 - score / 100);
+  return `<div class="ring"><svg width="${size}" height="${size}" viewBox="0 0 110 110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--sf2)" stroke-width="9"/>
+    <circle cx="55" cy="55" r="${r}" fill="none" stroke="${scoreColor(score)}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 55 55)"/></svg>
+    <div class="ring-n"><b>${score}</b><span>/ 100</span></div></div>`;
+}
+function spark(hist) {
+  if (hist.length < 2) return '';
+  const h = hist.slice(-10), w = 160, ht = 40, min = Math.min(...h.map(x => x.total)) - 5, max = Math.max(...h.map(x => x.total)) + 5;
+  const pts = h.map((x, i) => `${(i / (h.length - 1)) * w},${ht - ((x.total - min) / (max - min || 1)) * ht}`).join(' ');
+  const diff = h.at(-1).total - h[0].total;
+  return `<div class="row small muted" style="margin-top:14px"><svg width="${w}" height="${ht}" viewBox="-2 -2 ${w + 4} ${ht + 4}"><polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="2" stroke-linejoin="round"/></svg>
+    <span>분석 ${h.length}회 · 처음보다 <b style="color:${diff >= 0 ? 'var(--ok)' : 'var(--bad)'}">${diff >= 0 ? '+' : ''}${diff}점</b></span></div>`;
+}
+function tOverview(p) {
+  const a = p.analysis, b = isBusy(p, 'analysis'), prog = progressOf(p);
+  let top;
+  if (b && !a) top = loadingBox(b.msg);
+  else if (!a) top = errBox(p, 'analysis', 'analyze') + emptyBox('chart', '아직 점검 전이에요', '슬라이드 글을 바탕으로 점수와 고칠 점을 알려 드려요.', aiOn() ? 'AI 분석 시작' : '발표 점검 시작', 'analyze');
+  else {
+    const sc = a.scores || {};
+    const subs = Object.entries(sc).filter(([k]) => k !== 'total');
+    const weakest = subs.slice().sort((x, y) => x[1] - y[1])[0];
+    top = errBox(p, 'analysis', 'analyze') + `<div class="card pad">
+      <div class="between" style="margin-bottom:14px"><span class="blk-h" style="margin:0">발표 점수</span><div class="row">${srcTag(a.src)}${a.src === 'rule' ? `<button class="btn ghost sm" data-act="reupload">${icon.redo} 수정본 올려 다시 점검</button>` : `<button class="btn ghost sm" data-act="analyze" ${b ? 'disabled' : ''}>${b ? '분석 중…' : icon.redo + ' 다시 분석'}</button>`}</div></div>
+      <div class="score-wrap">${ring(sc.total)}
+        <div class="bars">${subs.map(([k, v]) => `<div class="bar-r"><span>${esc(k)}</span><div class="bar"><i data-w="${clamp(+v, 0, 100)}" style="width:0;background:${scoreColor(+v)}"></i></div><b style="text-align:right">${esc(v)}</b></div>`).join('')}</div></div>
+      ${a.oneLine ? `<div class="oneline">“${esc(a.oneLine)}”</div>` : ''}
+      ${weakest ? `<div class="small muted" style="margin-top:8px">가장 약한 항목은 <b style="color:var(--tx)">${esc(weakest[0])}</b>이에요. <a href="#/p/${p.id}/analysis" style="color:var(--ac)">개선 방법 보기 →</a></div>` : ''}
+      ${spark(p.scoreHistory)}
+    </div>`;
+  }
+  const next = prog.steps.find(s => !s.ok);
+  return top + `<div class="card pad" style="margin-top:12px">
+    <div class="between" style="margin-bottom:10px"><span class="blk-h" style="margin:0">발표 준비도</span><b style="font-size:18px">${prog.pct}%</b></div>
+    <div class="prog" style="margin-bottom:8px"><i style="width:${prog.pct}%"></i></div>
+    ${prog.steps.map(s => `<div class="check"><span class="ck ${s.ok ? 'on' : ''}">${s.ok ? icon.check : ''}</span><span class="grow" style="${s.ok ? 'color:var(--tx3);text-decoration:line-through' : ''}">${esc(s.t)}</span>${!s.ok ? `<button class="btn ghost sm" data-go="/p/${p.id}/${s.tab}">하러 가기</button>` : ''}</div>`).join('')}
+    ${next ? '' : '<div class="tag ok" style="margin-top:10px">발표 준비 완료! 실전에서 잘하실 거예요.</div>'}
+  </div>
+  ${a?.improvements?.length ? `<div class="card pad" style="margin-top:12px"><div class="blk-h">가장 먼저 고칠 것</div>${impHTML(p, a.improvements[0])}</div>` : ''}`;
+}
+function impHTML(p, x) {
+  return `<div class="imp"><div class="imp-t">${esc(x.title)}${x.slide ? `<a class="tag" href="#/p/${p.id}/slides" style="text-decoration:none">슬라이드 ${esc(x.slide)}</a>` : ''}</div><div class="imp-d">${esc(x.detail)}</div></div>`;
+}
+function list(arr) { return `<ul class="blist">${(arr || []).map(t => `<li>${esc(typeof t === 'string' ? t : JSON.stringify(t))}</li>`).join('')}</ul>`; }
+function tAnalysis(p) {
+  const a = p.analysis, b = isBusy(p, 'analysis');
+  if (!a) return b ? loadingBox(b.msg) : errBox(p, 'analysis', 'analyze') + emptyBox('search', '점검 결과가 없어요', '먼저 발표 점검을 받아 보세요.', aiOn() ? 'AI 분석 시작' : '발표 점검 시작', 'analyze');
+  return `<div class="between" style="margin-bottom:12px">${srcTag(a.src)}<button class="btn ghost sm" data-act="copyAnalysis">${icon.copy} 복사</button></div>
+  <div class="card pad blk"><div class="blk-h">전체 요약</div>${list(a.summary)}</div>
+  <div class="card pad blk"><div class="blk-h">구조·흐름</div>${list(a.structure)}</div>
+  <div class="card pad blk"><div class="blk-h">잘한 점</div>${list(a.strengths)}</div>
+  <div class="card pad blk"><div class="blk-h">개선 제안</div>${(a.improvements || []).map(x => impHTML(p, x)).join('')}
+    ${aiOn() ? '<button class="btn ghost sm" data-act="chatAsk" data-q="개선 제안 중 첫 번째를 반영해서 해당 슬라이드 문구를 직접 고쳐줘">AI 코치에게 고쳐달라고 하기 →</button>' : '<button class="btn ghost sm" data-act="pro" data-v="AI 문장 고쳐 쓰기">AI가 문장까지 고쳐 주는 기능 <span class="tag pro" style="margin-left:4px">PRO</span></button>'}</div>
+  <div class="grid2">
+    <div class="card pad blk"><div class="blk-h">핵심 키워드</div><div class="chips">${(a.keywords || []).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div></div>
+    <div class="card pad blk"><div class="blk-h">어울리는 청중</div>${list(a.audience)}</div>
+  </div>`;
+}
+function tSlides(p) {
+  const a = p.analysis, map = {};
+  (a?.slides || []).forEach(s => map[+s.n] = s);
+  return `${has('team') ? `<div class="card pad blk between"><div class="small"><b>팀 코멘트</b> <span class="muted">· 슬라이드마다 의견을 남기고 공유 파일로 주고받아요</span></div><span class="row"><button class="btn ghost sm" data-act="importShare">가져오기</button><button class="btn sm" data-act="exportShare">보내기</button></span></div>` : ''}<div class="small muted" style="margin-bottom:10px">PPT에서 읽은 글과 슬라이드별 평가예요. 이미지·도형 속 그림은 읽지 못해요.</div>
+  <div class="card">${p.slides.map(s => { const f = map[s.n]; const sec = estSec(p, s);
+    return `<div class="slide"><div class="slide-h"><span class="sn">${s.n}</span><div class="st">${esc(s.title || '(제목 없음)')}${s.hidden ? ' <span class="tag">숨김</span>' : ''}</div>
+      ${f?.score != null ? `<span class="tag ${scoreCls(+f.score)}">${esc(f.score)}점</span>` : ''}</div>
+      ${s.body ? `<div class="sbody">${esc(s.body)}</div>` : ''}
+      ${s.notes ? `<div class="snotes">노트 · ${esc(s.notes)}</div>` : ''}
+      ${f ? `<div class="scom">${esc(f.comment || '')}${f.tip ? `<div style="margin-top:4px;color:var(--tx2)">팁 · ${esc(f.tip)}</div>` : ''}</div>` : ''}
+      ${sec ? `<div class="small muted" style="margin-top:8px">대본 기준 약 ${fmtTime(sec)}</div>` : ''}${commentsHTML(p, s)}</div>`; }).join('')}</div>`;
+}
+function fmtScript(t) { return esc(t).replace(/\(쉼\)/g, '<span class="pause">/ 쉼 /</span>').replace(/\*([^*\n]{1,40})\*/g, '<span class="emph">$1</span>'); }
+function tScript(p) {
+  const o = scriptOpts(p), b = isBusy(p, 'script');
+  if (!aiOn()) return tScriptFree(p, o);
+  const optsHTML = `<div class="card pad blk">
+    <div class="opt-grp"><span class="lbl">말투</span><div class="chips">${Object.entries({ formal: '격식 (~습니다)', friendly: '친근 (~해요)', story: '스토리텔링' }).map(([k, t]) => `<button class="chip ${o.tone === k ? 'on' : ''}" data-act="setTone" data-v="${k}">${t}</button>`).join('')}</div></div>
+    <div class="opt-grp"><span class="lbl">목표 발표 시간</span><div class="chips">${[0, 3, 5, 7, 10, 15, 20].map(m => `<button class="chip ${o.minutes === m ? 'on' : ''}" data-act="setMin" data-v="${m}">${m ? m + '분' : '자동'}</button>`).join('')}</div></div>
+    <button class="btn ac full" data-act="script" ${b ? 'disabled' : ''}>${p.script ? '이 설정으로 대본 전체 다시 만들기' : '발표 대본 만들기'}</button>
+  </div>`;
+  if (b) return optsHTML + loadingBox(b.msg, b);
+  if (!p.script) return errBox(p, 'script', 'script') + optsHTML + `<div class="small muted" style="text-align:center;margin-top:6px">슬라이드 ${p.slides.length}장 기준, 1~2분 정도 걸려요.</div>`;
+  const items = p.script.items;
+  const total = estMinutes(p);
+  return errBox(p, 'script') + `<div class="between" style="margin-bottom:10px"><div class="small muted">총 약 <b style="color:var(--tx)">${total}분</b> 분량 · 대본을 눌러 직접 고칠 수 있어요</div>
+    <div class="row"><button class="btn ghost sm" data-act="copyScript">${icon.copy} 전체 복사</button><button class="btn ac sm" data-act="practice">${icon.play} 리허설</button></div></div>
+  <div class="card">${p.slides.map(s => { const t = items[s.n]; const rb = isBusy(p, 'regen' + s.n);
+    return `<div class="slide"><div class="slide-h"><span class="sn">${s.n}</span><div class="st">${esc(s.title || '(제목 없음)')}</div><span class="small muted">${t ? fmtTime(estSec(p, s)) : ''}</span></div>
+      ${rb ? '<div class="row small muted" style="padding:10px 0"><div class="spin" style="width:16px;height:16px;border-width:2px"></div> 다시 쓰는 중…</div>'
+        : t ? `<div class="script-txt" contenteditable="true" spellcheck="false" data-edit="${s.n}" aria-label="슬라이드 ${s.n} 대본">${fmtScript(t)}</div>`
+        : `<div class="small muted" style="padding:6px 0">${s.hidden ? '숨김 슬라이드라 건너뛰었어요.' : '대본이 없어요.'}</div>`}
+      <div class="chips" style="margin-top:8px">${Object.entries({ again: '다시 쓰기', short: '더 짧게', long: '더 길게', easy: '더 쉽게', hook: '도입 강하게' }).map(([k, l]) => `<button class="chip" data-act="regen" data-n="${s.n}" data-v="${k}" ${rb ? 'disabled' : ''}>${l}</button>`).join('')}
+        ${t ? `<button class="chip" data-act="speak" data-n="${s.n}">듣기</button>` : ''}</div></div>`; }).join('')}</div>
+  <details style="margin-top:14px"><summary class="small muted" style="cursor:pointer;padding:6px 0">대본 설정 바꾸기</summary><div style="margin-top:8px">${optsHTML}</div></details>`;
+}
+function tScriptFree(p, o) {
+  const optsHTML = `<div class="card pad blk">
+    <div class="opt-grp"><span class="lbl">말투</span><div class="chips">${Object.entries({ formal: '격식 (~습니다)', friendly: '친근 (~해요)' }).map(([k, t]) => `<button class="chip ${o.tone === k ? 'on' : ''}" data-act="setTone" data-v="${k}">${t}</button>`).join('')}</div></div>
+    <div class="small muted" style="margin-bottom:12px;line-height:1.7">슬라이드 글과 발표자 노트로 대본 초안을 만들어요. 노트가 있는 슬라이드는 노트를 그대로 가져와요.</div>
+    <button class="btn ac full" data-act="script">${p.script ? '초안 다시 만들기 (고친 내용은 사라져요)' : '대본 초안 만들기'}</button>
+    <button class="btn ghost full" style="margin-top:8px" data-act="pro" data-v="AI 발표 대본">목표 시간에 맞춘 AI 대본 <span class="tag pro" style="margin-left:4px">PRO</span></button>
+  </div>`;
+  if (!p.script) return optsHTML;
+  const items = p.script.items;
+  return `<div class="between" style="margin-bottom:10px"><div class="small muted">총 약 <b style="color:var(--tx)">${estMinutes(p)}분</b> 분량 · 대본을 눌러 내 말로 고쳐 쓰세요</div>
+    <div class="row"><button class="btn ghost sm" data-act="copyScript">${icon.copy} 전체 복사</button><button class="btn ac sm" data-act="practice">${icon.play} 리허설</button></div></div>
+  <div class="card">${p.slides.map(s => { const t = items[s.n];
+    return `<div class="slide"><div class="slide-h"><span class="sn">${s.n}</span><div class="st">${esc(s.title || '(제목 없음)')}</div><span class="small muted">${t ? fmtTime(estSec(p, s)) : ''}</span></div>
+      ${s.hidden && !t ? '<div class="small muted" style="padding:6px 0">숨김 슬라이드라 건너뛰었어요.</div>'
+        : `<div class="script-txt" contenteditable="true" spellcheck="false" data-edit="${s.n}" data-ph="여기에 할 말을 적어 보세요" aria-label="슬라이드 ${s.n} 대본">${t ? fmtScript(t) : ''}</div>`}
+      <div class="chips" style="margin-top:8px">${t ? `<button class="chip" data-act="speak" data-n="${s.n}">듣기</button>` : ''}<button class="chip" data-act="pro" data-v="AI 문장 다듬기">AI로 다듬기 <span class="tag pro" style="padding:0 5px;font-size:9px;margin-left:3px">PRO</span></button></div></div>`; }).join('')}</div>
+  <details style="margin-top:14px"><summary class="small muted" style="cursor:pointer;padding:6px 0">초안 설정 바꾸기</summary><div style="margin-top:8px">${optsHTML}</div></details>`;
+}
+function tQA(p) {
+  const b = isBusy(p, 'qa');
+  if (b) return loadingBox(b.msg);
+  if (!p.qa) return errBox(p, 'qa', 'qa') + emptyBox('shield', '예상 질문 대비', aiOn() ? '발표 뒤 나올 법한 질문 8개와 모범 답변을 만들어 드려요.<br>먼저 스스로 답해 본 뒤 "답 보기"로 확인하세요.' : '발표 뒤 자주 나오는 질문 8개로 연습해요.<br>먼저 소리 내어 답해 본 뒤 답변 가이드로 확인하세요.', '예상 질문 받기', 'qa');
+  const ok = p.qa.filter(q => q.conf === 'ok').length;
+  const typeCls = { 이해: 'ok', 반론: 'bad', 심화: 'ac' };
+  return `<div class="card pad blk"><div class="between"><div><b>${ok} / ${p.qa.length}</b> <span class="small muted">자신있게 답할 수 있어요</span></div><div class="row">${srcTag(p.qaSrc)}<button class="btn ghost sm" data-act="qa">${icon.redo} 새 질문</button></div></div>
+    <div class="prog" style="margin-top:10px"><i style="width:${Math.round(ok / (p.qa.length || 1) * 100)}%;background:var(--ok)"></i></div></div>
+  ${p.qa.map((q, i) => `<div class="qa"><div class="row"><span class="tag ${typeCls[q.type] || ''}">${esc(q.type || '질문')}</span>${q.conf === 'ok' ? '<span class="tag ok">✓ 자신있음</span>' : q.conf === 'again' ? '<span class="tag wn">다시 연습</span>' : ''}</div>
+    <div class="qa-q">Q${i + 1}. ${esc(q.q)}</div>
+    ${q.open ? `<div class="qa-a">${p.qaSrc === 'rule' ? '<b style="color:var(--tx)">답변 가이드</b> · ' : ''}${esc(q.a)}${q.tip ? `<div class="small" style="margin-top:8px;color:var(--ac)">답변 요령 · ${esc(q.tip)}</div>` : ''}</div>
+      <div class="row"><button class="btn ghost sm" data-act="qaConf" data-i="${i}" data-v="again">다시 연습</button><button class="btn sm" data-act="qaConf" data-i="${i}" data-v="ok">✓ 자신있음</button>
+      ${aiOn() ? `<button class="btn ghost sm" data-act="chatAsk" data-q="${esc('예상 질문 "' + q.q + '"에 대해 더 설득력 있는 30초 답변을 다른 버전으로 써줘')}">다른 답변 →</button>` : ''}</div>`
+      : `<button class="btn ghost sm" data-act="qaOpen" data-i="${i}">먼저 소리 내어 답해본 뒤 → ${p.qaSrc === 'rule' ? '답변 가이드 보기' : '답 보기'}</button>`}
+  </div>`).join('')}`;
+}
+function tQuiz(p) {
+  const b = isBusy(p, 'quiz');
+  if (b) return loadingBox(b.msg);
+  if (!p.quiz?.items?.length) return errBox(p, 'quiz', 'quiz') + emptyBox('target', '내 발표, 얼마나 기억하나요?', '발표 내용으로 객관식 5문제를 만들어요.<br>수치와 순서를 확실히 외웠는지 확인해 보세요.', '퀴즈 시작', 'quiz', p.quizBest != null ? `<div class="small muted" style="margin-bottom:12px">최고 점수 ${p.quizBest}점</div>` : '');
+  const q = p.quiz, n = q.items.length, answered = q.picks.filter(x => x != null).length;
+  const correct = q.items.filter((it, i) => q.picks[i] === +it.answer).length;
+  const fin = answered === n;
+  return `<div class="card pad blk"><div class="between"><div><b>${answered}/${n}</b> <span class="small muted">문제 · 정답 ${correct}</span></div><div class="small muted">최고 ${p.quizBest ?? '-'}점</div></div></div>
+  ${fin ? `<div class="card pad blk" style="text-align:center"><div style="font-size:30px;font-weight:800;margin:6px 0">${Math.round(correct / n * 100)}점</div>
+    <div class="small muted" style="margin-bottom:14px">${correct === n ? '완벽해요! 내용을 정확히 알고 있어요.' : '틀린 문제의 슬라이드를 다시 읽어 보세요.'}</div>
+    <div class="row" style="justify-content:center"><button class="btn ghost sm" data-act="quizRetry">같은 문제 다시</button><button class="btn sm" data-act="quiz">새 문제 만들기</button></div></div>` : ''}
+  ${q.items.map((it, i) => { const pk = q.picks[i];
+    return `<div class="qa"><div class="small muted">문제 ${i + 1}</div><div class="qa-q">${esc(it.q)}</div>
+    ${it.options.map((o, j) => `<button class="quiz-o ${pk != null ? (j === +it.answer ? 'right' : j === pk ? 'wrong' : '') : ''}" data-act="quizPick" data-i="${i}" data-j="${j}" ${pk != null ? 'disabled' : ''}>${'ABCD'[j]}. ${esc(o)}</button>`).join('')}
+    ${pk != null ? `<div class="small" style="margin-top:6px;color:${pk === +it.answer ? 'var(--ok)' : 'var(--bad)'}">${pk === +it.answer ? '정답!' : '오답'} <span style="color:var(--tx2)">${esc(it.explain || '')}</span></div>` : ''}</div>`; }).join('')}`;
+}
+function tPractice(p) {
+  const pr = p.practices.slice().reverse();
+  const hasScript = p.script && Object.keys(p.script.items).length;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  return `<div class="card pad blk"><div class="blk-h">리허설 모드</div>
+    <div style="font-size:13px;line-height:1.8;color:var(--tx2);margin-bottom:14px">전체 화면 프롬프터로 실전처럼 연습해요. 슬라이드별 시간을 재고, ${IN_CLAUDE ? 'Claude 앱 안에서는 마이크를 쓸 수 없어 시간만 측정돼요.' : SR ? '마이크를 켜면 <b>말하기 속도</b>와 <b>"음·어" 같은 군말</b>도 세어 드려요.' : '이 브라우저는 음성 인식을 지원하지 않아 시간만 측정돼요 (Chrome 권장).'}<br>
+    ${hasScript ? '' : '<span style="color:var(--wn)">대본이 아직 없어서 슬라이드 텍스트로 진행돼요. <a href="#/p/' + p.id + '/script" style="color:var(--ac)">대본 먼저 만들기 →</a></span>'}</div>
+    <div class="row"><button class="btn ac" data-act="practice">${icon.play} 리허설 시작</button><span class="small muted">목표 ${scriptOpts(p).minutes ? scriptOpts(p).minutes + '분' : '약 ' + (estMinutes(p) || '?') + '분'} · ←/→ 키로 넘기기</span></div></div>
+  ${pr.length ? `<div class="card pad"><div class="blk-h">연습 기록 (${pr.length}회)</div>
+    ${pr.length > 1 ? `<div class="tbars" title="리허설별 소요 시간">${pr.slice(0, 12).reverse().map(x => `<i class="${x.target && x.total > x.target * 1.1 ? 'over' : ''}" style="height:${Math.round(x.total / Math.max(...pr.map(y => y.total)) * 100)}%"></i>`).join('')}</div><div class="small muted" style="margin-bottom:10px">최근 리허설 소요 시간 (빨강 = 목표 초과)</div>` : ''}
+    ${pr.slice(0, 10).map(x => `<div class="check"><span class="grow">${fmtDate(x.at)}</span><span class="small">${fmtTime(x.total)}${x.target ? ` <span class="muted">/ ${fmtTime(x.target)}</span>` : ''}</span>${x.mic ? `<span class="tag ${x.fillers ? 'wn' : 'ok'}">군말 ${x.fillers}</span><span class="tag">${x.spm}음절/분</span>` : ''}</div>`).join('')}</div>` : ''}${teamStatsHTML(p)}`;
+}
+function chatText(t) {
+  return esc(t).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/^#{1,4}\s*/gm, '');
+}
+function tChat(p) {
+  if (!aiOn()) return `<div class="card empty"><div class="empty-i">${I('chat', 22)}</div><div class="empty-t">AI 코치 <span class="tag pro">PRO</span></div>
+    <div class="empty-d">"도입부를 더 세게", "3분 버전으로 줄여줘" 같은 요청을 대화로 해결하는 기능이에요.<br>SlideRead PRO에서 곧 만나요.</div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" data-act="pro" data-v="AI 코치 대화">PRO 기능 보기</button><button class="btn ac" data-act="navTab" data-v="practice">무료 리허설 하기</button></div></div>`;
+  const b = isBusy(p, 'chat');
+  const sugg = ['도입부를 더 임팩트 있게 바꿔줘', '전체를 3분 버전으로 줄이면?', '심사위원이 가장 싫어할 부분은?', '마지막 멘트 3가지 버전 써줘', '슬라이드 순서를 바꾼다면?', '긴장 안 하는 방법 알려줘'];
+  return `<div class="chat">
+    <div class="msg a">안녕하세요! 이 발표를 읽어 둔 AI 코치예요. 문구 다듬기, 시간 줄이기, 질문 대비 무엇이든 물어보세요.</div>
+    ${p.chat.map(m => `<div class="msg ${m.role === 'user' ? 'u' : 'a'}">${m.role === 'user' ? esc(m.content) : chatText(m.content)}${m.role === 'assistant' ? `<div style="margin-top:6px"><button class="chip" data-act="copyMsg" data-t="${esc(m.content)}" style="padding:3px 9px;font-size:11px">${icon.copy} 복사</button></div>` : ''}</div>`).join('')}
+    ${b ? '<div class="msg a"><div class="row"><div class="spin" style="width:14px;height:14px;border-width:2px"></div><span class="muted">생각 중…</span></div></div>' : ''}
+  </div>
+  ${p.chat.length < 2 ? `<div class="chips" style="margin-bottom:10px">${sugg.map(s => `<button class="chip" data-act="chatAsk" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
+  <div class="chat-in"><textarea id="chatIn" rows="1" placeholder="무엇이든 물어보세요" aria-label="AI 코치에게 질문" maxlength="2000"></textarea><button class="btn ac" data-act="chatSend" ${b ? 'disabled' : ''}>보내기</button></div>
+  ${p.chat.length ? '<div style="text-align:right;margin-top:6px"><button class="chip" data-act="chatClear" style="font-size:11px">대화 지우기</button></div>' : ''}`;
+}
+
+/* ═══════════ 시간 계산 ═══════════ */
+const sylCount = t => (t.match(/[가-힣]/g) || []).length + Math.round((t.match(/[A-Za-z0-9]+/g) || []).length * 1.5);
+function slideSpeech(p, s) { return p.script?.items?.[s.n] || [s.title, s.body, s.notes].filter(Boolean).join('\n'); }
+function estSec(p, s) { if (!p.script?.items?.[s.n]) return 0; return Math.max(10, sylCount(p.script.items[s.n].replace(/\(쉼\)/g, '')) / CONFIG.CHARS_PER_MIN * 60 + 2); }
+function estMinutes(p) { const v = visible(p).length ? visible(p) : p.slides; const t = v.reduce((a, s) => a + estAnySec(p, s), 0); return t ? Math.max(1, Math.round(t / 60)) : 0; }
+
+/* ═══════════ 리허설 ═══════════ */
+const PR = { on: false };
+const FILLER = /^(음+|어+|으+음*|아+|그+|저+|뭐|약간|이제|막|그니까|그러니까)[.,?!~]*$/;
+function startPractice(p) {
+  const items = p.slides.filter(s => !s.hidden).map(s => {
+    const text = slideSpeech(p, s);
+    return { n: s.n, title: s.title, text, target: p.script?.items?.[s.n] ? Math.max(15, sylCount(text.replace(/\(쉼\)/g, '')) / CONFIG.CHARS_PER_MIN * 60 + 2) : estAnySec(p, s) };
+  });
+  if (!items.length) return toast('연습할 슬라이드가 없어요');
+  const tm = scriptOpts(p).minutes;
+  if (tm && p.script) { const sum = items.reduce((a, x) => a + x.target, 0); items.forEach(x => x.target = x.target / sum * tm * 60); }
+  Object.assign(PR, { on: true, p, items, i: 0, start: Date.now(), slideStart: Date.now(), spent: items.map(() => 0), font: PR.font || (innerWidth < 600 ? 22 : 30),
+    auto: false, mic: false, rec: null, fillers: 0, syl: 0, live: '', micMs: 0, micStart: 0, speaking: false });
+  PR.targetTotal = items.reduce((a, x) => a + x.target, 0);
+  $('#practice').classList.remove('hide'); document.body.style.overflow = 'hidden';
+  renderPractice(true);
+  PR.timer = setInterval(tickPractice, 250);
+  try { navigator.wakeLock?.request('screen').then(l => PR.lock = l).catch(() => {}); } catch {}
+}
+function renderPractice(full) {
+  const it = PR.items[PR.i], nx = PR.items[PR.i + 1], el = $('#practice');
+  if (full) el.innerHTML = `
+    <div class="pr-top">
+      <button class="ibtn" data-act="prExit" aria-label="리허설 종료">${icon.x}</button>
+      <div class="pr-time" id="prTime"></div>
+      <div class="row" style="gap:2px">
+        <button class="ibtn" data-act="prFont" data-v="-2" aria-label="글자 작게">A-</button>
+        <button class="ibtn" data-act="prFont" data-v="2" aria-label="글자 크게">A+</button>
+        <button class="ibtn ${PR.auto ? 'on' : ''}" data-act="prAuto" id="prAutoB" aria-label="자동 스크롤">${icon.scroll}</button>
+        <button class="ibtn" data-act="prSpeak" aria-label="대본 읽어주기">${icon.spk}</button>
+        <button class="ibtn ${PR.mic ? 'on' : ''}" data-act="prMic" id="prMicB" aria-label="음성 인식">${icon.mic}</button>
+      </div>
+    </div>
+    <div class="pr-body" id="prBody"></div>
+    <div class="pr-live ${PR.mic ? '' : 'hide'}" id="prLive">${icon.mic}<span class="tx" id="prLiveTx">듣고 있어요…</span><span id="prFill"></span></div>
+    <div class="pr-bot"><div class="pr-sbar"><i id="prBar"></i></div>
+      <div class="pr-nav"><button class="btn" data-act="prPrev" aria-label="이전 슬라이드">←</button><div class="pr-next" id="prNext"></div><button class="btn ac" data-act="prNext" id="prNextB">다음 →</button></div></div>`;
+  $('#prBody').innerHTML = `<div class="pr-st">${PR.i + 1} / ${PR.items.length} · 슬라이드 ${it.n} · ${esc(it.title || '')}</div><div class="pr-txt" style="font-size:${PR.font}px">${fmtScript(it.text)}</div>`;
+  $('#prBody').scrollTop = 0;
+  $('#prNext').textContent = nx ? '다음: ' + (nx.title || '슬라이드 ' + nx.n) : '마지막 슬라이드';
+  $('#prNextB').textContent = nx ? '다음 →' : '완료 ✓';
+  tickPractice();
+}
+function tickPractice() {
+  if (!PR.on) return;
+  const now = Date.now(), it = PR.items[PR.i];
+  const onSlide = PR.spent[PR.i] + (now - PR.slideStart) / 1000;
+  const total = (now - PR.start) / 1000;
+  const t = $('#prTime'); if (t) t.innerHTML = `${fmtTime(total)} <small>/ ${fmtTime(PR.targetTotal)}</small>`;
+  const bar = $('#prBar'); if (bar) { bar.style.width = Math.min(100, onSlide / it.target * 100) + '%'; bar.classList.toggle('over', onSlide > it.target * 1.15); }
+  if (PR.auto) { const b = $('#prBody'); if (b) { const max = b.scrollHeight - b.clientHeight; if (max > 0) b.scrollTop = Math.min(max, (onSlide / it.target) * max); } }
+}
+function prMove(d) {
+  const now = Date.now();
+  PR.spent[PR.i] += (now - PR.slideStart) / 1000; PR.slideStart = now;
+  const ni = PR.i + d;
+  if (ni < 0) return;
+  if (ni >= PR.items.length) return finishPractice();
+  PR.i = ni; speechSynthesis?.cancel?.(); renderPractice(false);
+}
+function prMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast('이 브라우저는 음성 인식을 지원하지 않아요. Chrome에서 이용해 주세요.', 3500);
+  if (PR.mic) { PR.mic = false; try { PR.rec?.stop(); } catch {} if (PR.micStart) { PR.micMs += Date.now() - PR.micStart; PR.micStart = 0; } }
+  else {
+    const rec = new SR(); rec.lang = 'ko-KR'; rec.continuous = true; rec.interimResults = true;
+    rec.onresult = e => {
+      let interim = '';
+      for (let k = e.resultIndex; k < e.results.length; k++) {
+        const r = e.results[k], txt = r[0].transcript;
+        if (r.isFinal) { PR.live = (PR.live + ' ' + txt).slice(-300); PR.syl += sylCount(txt); PR.fillers += txt.split(/\s+/).filter(w => FILLER.test(w)).length; }
+        else interim += txt;
+      }
+      const tx = $('#prLiveTx'); if (tx) tx.textContent = (PR.live + ' ' + interim).trim().slice(-120) || '듣고 있어요…';
+      const f = $('#prFill'); if (f) f.textContent = '군말 ' + PR.fillers;
+    };
+    rec.onerror = e => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { PR.mic = false; toast('마이크 권한이 필요해요. 브라우저 설정에서 허용해 주세요.', 3500); updMic(); } };
+    rec.onend = () => { if (PR.mic && PR.on) { try { rec.start(); } catch {} } };
+    try { rec.start(); PR.rec = rec; PR.mic = true; PR.micStart = Date.now(); } catch { toast('음성 인식을 시작하지 못했어요'); }
+  }
+  updMic();
+}
+function updMic() { $('#prMicB')?.classList.toggle('on', PR.mic); $('#prLive')?.classList.toggle('hide', !PR.mic); }
+function stopPracticeRuntime() {
+  clearInterval(PR.timer); PR.on = false;
+  if (PR.mic) { PR.mic = false; if (PR.micStart) PR.micMs += Date.now() - PR.micStart; }
+  try { PR.rec?.stop(); } catch {} try { speechSynthesis?.cancel(); } catch {} try { PR.lock?.release(); } catch {}
+  $('#practice').classList.add('hide'); $('#practice').innerHTML = ''; document.body.style.overflow = '';
+}
+async function exitPractice() {
+  const el = (Date.now() - PR.start) / 1000;
+  if (el > 20) { const ok = await ask('리허설을 그만할까요?', '끝까지 완주하지 않은 리허설은 기록되지 않아요.', '그만하기'); if (!ok) return; }
+  stopPracticeRuntime();
+}
+function finishPractice() {
+  const p = PR.p, total = PR.spent.reduce((a, b) => a + b, 0);
+  if (total < Math.min(30, PR.targetTotal * 0.3)) { stopPracticeRuntime(); toast('너무 빨리 끝나서 기록하지 않았어요. 실제 속도로 말하며 연습해 보세요.', 3500); return; }
+  stopPracticeRuntime();
+  const micSec = PR.micMs / 1000, usedMic = micSec > 10;
+  const rec = { author: myName() || '나', at: Date.now(), total: Math.round(total), target: Math.round(PR.targetTotal), spent: PR.spent.map(x => Math.round(x)), mic: usedMic, fillers: PR.fillers, spm: usedMic ? Math.round(PR.syl / (micSec / 60)) : 0 };
+  p.practices.push(rec); p.practices = p.practices.slice(-50);
+  Store.data.stats.practiceCount++; touch(p); markActive();
+  addXP(40, '리허설 완주'); quest('practice');
+  award('practice1'); if (Store.data.stats.practiceCount >= 5) award('practice5');
+  const onTime = Math.abs(rec.total - rec.target) <= rec.target * 0.1;
+  if (onTime) award('on_time');
+  if (usedMic && micSec >= 60 && rec.fillers === 0) award('no_filler');
+  const diff = rec.total - rec.target;
+  const spmMsg = !usedMic ? '' : rec.spm > 380 ? '조금 빨라요. 문장 끝에서 한 박자 쉬어 보세요.' : rec.spm < 220 ? '조금 느려요. 핵심 문장 위주로 리듬을 살려 보세요.' : '듣기 편한 속도예요!';
+  const maxS = Math.max(...rec.spent, 1);
+  modal(`<div style="text-align:center"><h3 style="margin-top:6px">리허설 완주!</h3>
+    <div class="small muted">${onTime ? '목표 시간에 딱 맞췄어요' : diff > 0 ? `목표보다 ${fmtTime(diff)} 길었어요` : `목표보다 ${fmtTime(-diff)} 짧았어요`}</div></div>
+    <div class="res-big"><div><b>${fmtTime(rec.total)}</b><span>소요 / 목표 ${fmtTime(rec.target)}</span></div>
+      <div><b>${usedMic ? rec.fillers : '–'}</b><span>군말 횟수</span></div><div><b>${usedMic ? rec.spm : '–'}</b><span>음절/분</span></div></div>
+    ${spmMsg ? `<div class="small" style="margin-bottom:10px">말하기 속도 · ${spmMsg}</div>` : usedMic ? '' : '<div class="small muted" style="margin-bottom:10px">다음엔 마이크를 켜고 해보세요. 말 속도와 군말을 세어 드려요.</div>'}
+    <div class="blk-h" style="margin-top:6px">슬라이드별 시간</div>
+    <div class="tbars">${rec.spent.map((s, i) => `<i class="${s > PR.items[i].target * 1.15 ? 'over' : ''}" style="height:${Math.round(s / maxS * 100)}%" title="${PR.items[i].n}번 ${fmtTime(s)}"></i>`).join('')}</div>
+    <div class="small muted" style="margin-bottom:16px">빨간 막대 = 목표보다 오래 머문 슬라이드</div>
+    <div class="row" style="justify-content:flex-end"><button class="btn ghost" id="mClose">닫기</button><button class="btn ac" id="mAgain">한 번 더</button></div>`,
+    m => { m.querySelector('#mClose').onclick = () => { closeModal(); renderProject(); }; m.querySelector('#mAgain').onclick = () => { closeModal(); startPractice(p); }; });
+  if (curId === p.id) renderProject();
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) return toast('이 브라우저는 읽어주기를 지원하지 않아요');
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+  const u = new SpeechSynthesisUtterance(text.replace(/\(쉼\)/g, ', ').replace(/\*/g, ''));
+  u.lang = 'ko-KR'; u.rate = 1.0;
+  const v = speechSynthesis.getVoices().find(v => v.lang?.startsWith('ko')); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+
+/* ═══════════ 발표 꿀팁 / 이용 가이드 ═══════════ */
+const TIP_GROUPS = [
+  ['준비', ['발표 목적을 한 문장으로 적어 보세요. 그 문장에 맞지 않는 슬라이드는 과감히 빼세요.', '청중이 누구인지 먼저 정하세요. 심사위원과 동료는 듣고 싶은 내용이 달라요.', '슬라이드 한 장에 메시지는 하나만. 나머지는 말로 채우세요.', '리허설은 실제 속도로 소리 내서 해야 시간 계산이 정확해요.']],
+  ['시작 30초', ['결론을 먼저 말하세요. "오늘 드릴 말씀은 하나입니다"로 시작하면 집중도가 올라가요.', '질문이나 짧은 장면으로 시작하면 청중이 이야기에 들어와요.', '자기소개는 짧게. 이름과 이 주제를 말할 자격 한 가지면 충분해요.']],
+  ['본론', ['숫자는 비교 대상과 함께 말하세요. "300개"보다 "하루 300개, 1년이면 10만 개"가 기억에 남아요.', '슬라이드를 읽지 말고, 슬라이드가 말하지 않는 것을 말하세요.', '"음, 어" 대신 짧게 멈추세요. 침묵이 더 자신감 있게 들려요.', '중요한 문장 앞에서는 한 박자 쉬고, 천천히 말하세요.']],
+  ['마무리', ['"감사합니다"보다 핵심 한 문장으로 끝내세요.', '청중이 발표 후에 해야 할 일 하나를 분명하게 말하세요.', '처음에 던진 질문으로 돌아가 답하면 깔끔하게 닫혀요.']],
+  ['질의응답', ['질문을 받으면 2초 쉬고 답하세요. 훨씬 여유 있어 보여요.', '모르는 건 모른다고 하고, 언제까지 확인해 드리겠다고 말하세요.', '답은 결론부터, 근거는 하나만. 길어지면 오히려 약해 보여요.', '날카로운 질문은 "좋은 지적입니다"로 받고, 사실로 답하세요.']],
+];
+function renderTips() {
+  $('#page-tips').innerHTML = `<div class="wrap" style="padding-top:24px">
+    <div class="ptitle" style="margin-bottom:4px">발표 꿀팁</div><div class="small muted" style="margin-bottom:18px">발표 전에 한 번씩 읽어 보세요.</div>
+    ${TIP_GROUPS.map(([h, list]) => `<div class="card pad blk"><div class="blk-h">${h}</div><ul class="blist">${list.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}
+    <div class="card pad blk between"><div><b>읽기만 하면 안 늘어요</b><div class="small muted">리허설로 직접 연습해 보세요.</div></div><button class="btn ac sm" data-act="navTab" data-v="practice">리허설 하러 가기</button></div>
+  </div>`;
+}
+function renderGuide() {
+  const steps = [
+    ['PPT 올리기', '홈에서 .pptx 파일을 끌어다 놓거나 눌러서 선택하세요. 파일은 기기 안에서 읽고 텍스트만 AI로 보내요. 파일이 없으면 샘플 발표로 먼저 써볼 수 있어요.'],
+    ['점수와 피드백 확인', '올리면 바로 분석이 시작돼요. 개요 탭에서 총점과 항목별 점수, 분석 탭에서 개선 제안, 슬라이드 탭에서 장별 평가를 볼 수 있어요.'],
+    ['대본 만들기', '대본 탭에서 말투와 목표 시간을 고르고 생성하세요. 대본을 눌러 직접 고치거나, 한 장씩 "더 짧게·더 쉽게"로 다시 쓸 수 있어요.'],
+    ['질문·퀴즈로 점검', '예상 질문에 먼저 소리 내어 답해 본 뒤 모범 답변을 확인하세요. 퀴즈로 수치와 순서를 외웠는지 확인하세요.'],
+    ['리허설', '전체 화면 프롬프터로 연습해요. 키보드 ←/→로 넘기고, 마이크를 켜면 말하기 속도와 군말 횟수를 세어 줘요 (Chrome 권장).'],
+    ['레벨·배지·오늘 목표', '활동할 때마다 경험치가 쌓여 레벨이 올라요. 위쪽 바에서 오늘 목표와 배지, 연속 연습 일수를 확인하세요.'],
+  ];
+  const faq = [
+    ['.ppt 파일도 되나요?', 'PowerPoint에서 "다른 이름으로 저장 → .pptx"로 바꾼 뒤 올려 주세요.'],
+    ['이미지·도표도 분석하나요?', '아니요. 슬라이드의 글자와 발표자 노트만 읽어요. 이미지로만 된 슬라이드는 분석할 수 없어요.'],
+    ['기록은 어디에 저장되나요?', '지금 쓰는 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 다른 기기에서는 보이지 않아요.'],
+    ['결과를 그대로 써도 되나요?', 'AI가 만든 결과라 틀린 내용이 있을 수 있어요. 수치와 사실은 꼭 확인해 주세요.'],
+  ];
+  $('#page-guide').innerHTML = `<div class="wrap" style="padding-top:24px">
+    <div class="ptitle" style="margin-bottom:18px">이용 가이드</div>
+    <div class="card">${steps.map(([t, d], i) => `<div class="slide"><div class="slide-h"><span class="sn">${i + 1}</span><div class="st">${t}</div></div><div class="sbody">${d}</div></div>`).join('')}</div>
+    <div class="sec-h">자주 묻는 질문</div>
+    <div class="card">${faq.map(([q, a]) => `<div class="slide"><div class="st" style="margin-bottom:4px">${q}</div><div class="sbody">${a}</div></div>`).join('')}</div>
+    <div style="text-align:center;margin-top:20px"><button class="btn ac" data-go="/">시작하기</button></div>
+  </div>`;
+}
+
+/* ═══════════ 내 기록 ═══════════ */
+function renderLibrary() {
+  const s = Store.data.stats, ps = Store.data.projects;
+  const days = new Set(s.days), cells = [];
+  for (let i = 27; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); cells.push(`<i class="${days.has(fmtDay(d)) ? 'on' : ''} ${i === 0 ? 'today' : ''}" title="${fmtDay(d)}"></i>`); }
+  const best = Math.max(0, ...ps.map(p => p.analysis?.scores?.total || 0));
+  $('#page-library').innerHTML = `<div class="wrap" style="padding-top:24px">
+    <div class="ptitle" style="margin-bottom:16px">내 기록</div>
+    ${(() => { const L = levelOf(s.xp || 0); return `<div class="card pad blk"><div class="between"><div><span class="lvb" style="font-size:14px;padding:4px 9px">Lv.${L.lv}</span></div><span class="small muted">총 ${s.xp || 0} XP</span></div>
+      <div class="prog" style="margin:12px 0 6px"><i style="width:${L.max ? 100 : Math.round(L.cur / L.need * 100)}%"></i></div><div class="small muted">${L.max ? '최고 레벨 달성!' : `다음 레벨까지 ${L.need - L.cur} XP`}</div></div>`; })()}
+    <div class="card pad blk between"><div><div class="blk-h" style="margin-bottom:4px">내 플랜</div><b style="font-size:16px">${esc(PLAN_NAME(plan()))}</b>${Store.data.settings.owner ? '<span class="small muted"> · 운영자 모드</span>' : plan() !== 'free' ? `<span class="small muted"> · ${fmtDay(new Date(Store.data.settings.license.until))}까지</span>` : `<span class="small muted"> · 발표 ${Store.data.projects.filter(x => !x.sample).length}/${CONFIG.FREE_PROJECT_LIMIT}개 저장</span>`}</div>
+      <button class="btn ${plan() === 'free' ? 'pro' : 'ghost'} sm" data-act="pro" data-plan="${plan() === 'free' ? 'lite' : plan()}">${plan() === 'free' ? '업그레이드' : '플랜·이용권'}</button></div>
+    <div class="card pad blk"><div class="blk-h">테마${lockTag('themes')}</div><div class="sws">${Object.entries(ACCENTS).map(([k, a]) => { const c = a.l ? (isDark() ? a.d[0] : a.l[0]) : 'var(--tx)'; const on = (has('themes') ? (Store.data.settings.accent || 'mono') : 'mono') === k;
+      return `<button class="sw ${on ? 'on' : ''} ${!has('themes') && k !== 'mono' ? 'lock' : ''}" data-act="accent" data-v="${k}" aria-label="${a.name} 테마"><i style="background:${c}"></i>${a.name}</button>`; }).join('')}</div></div>
+    <div class="grid3" style="margin-bottom:12px">
+      <div class="card stat"><b>${streak()}일</b><span>연속 연습</span></div>
+      <div class="card stat"><b>${s.practiceCount}회</b><span>리허설 완주</span></div>
+      <div class="card stat"><b>${best || '–'}${best ? '점' : ''}</b><span>최고 점수</span></div>
+    </div>
+    <div class="card pad blk"><div class="blk-h">최근 4주 활동</div><div class="heat">${cells.join('')}</div></div>
+    <div class="card pad blk" id="badgesSec" style="scroll-margin-top:120px"><div class="between" style="margin-bottom:12px"><span class="blk-h" style="margin:0">배지</span><span class="small muted">${s.badges.length} / ${BADGES.length}</span></div>
+      <div class="grid3">${BADGES.map(b => `<div class="bdg ${s.badges.includes(b.id) ? 'on' : ''}" style="--bc:${b.c}"><div class="bdg-i">${I(b.i, 22)}</div><div class="bdg-t">${b.t}</div><div class="bdg-d">${b.d}</div>${s.badges.includes(b.id) ? `<div class="bdg-at">${s.badgeAt?.[b.id] ? fmtDate(s.badgeAt[b.id]).split(' ')[0] + ' 획득' : '획득'}</div>` : '<div class="bdg-lock">아직 잠겨 있어요</div>'}</div>`).join('')}</div></div>
+    <div class="sec-h">내 발표 (${ps.length})<button class="btn ghost sm" data-act="newUpload">+ 새 PPT</button></div>
+    ${ps.length ? `<div class="card">${ps.map(p => `<div class="lib-item"><div class="lib-main" data-go="/p/${p.id}/overview"><b style="font-size:14px">${esc(p.name)}</b>
+      <div class="small muted">${p.slides.length}장 · ${fmtDate(p.updatedAt)} · 준비도 ${progressOf(p).pct}%${p.analysis ? ' · ' + p.analysis.scores.total + '점' : ''}</div></div>
+      <button class="btn ghost sm danger" data-act="delete" data-id="${p.id}">삭제</button></div>`).join('')}</div>` : '<div class="card empty"><div class="empty-d">아직 발표가 없어요.</div></div>'}
+    ${ps.length || s.badges.length ? '<div style="text-align:center;margin-top:20px"><button class="btn ghost sm danger" data-act="wipe">이 기기의 모든 기록 삭제</button></div>' : ''}
+  </div>`;
+}
+
+/* ═══════════ 내보내기 ═══════════ */
+function toMarkdown(p) {
+  let md = `# ${p.name}\n\n`;
+  const a = p.analysis;
+  if (a) {
+    md += `## 분석 결과 (${a.scores.total}점)\n\n> ${a.oneLine || ''}\n\n` + Object.entries(a.scores).filter(([k]) => k !== 'total').map(([k, v]) => `- ${k}: ${v}`).join('\n') + '\n\n';
+    md += '### 요약\n' + (a.summary || []).map(x => '- ' + x).join('\n') + '\n\n### 구조\n' + (a.structure || []).map(x => '- ' + x).join('\n') + '\n\n### 잘한 점\n' + (a.strengths || []).map(x => '- ' + x).join('\n') + '\n\n';
+    md += '### 개선 제안\n' + (a.improvements || []).map(x => `- **${x.title}**${x.slide ? ` (슬라이드 ${x.slide})` : ''}: ${x.detail}`).join('\n') + '\n\n';
+  }
+  if (p.script) md += '## 발표 대본\n\n' + p.slides.filter(s => p.script.items[s.n]).map(s => `### ${s.n}. ${s.title}\n\n${p.script.items[s.n]}\n`).join('\n') + '\n';
+  if (p.qa) md += '## 예상 질문\n\n' + p.qa.map((q, i) => `**Q${i + 1}. ${q.q}**\n\n${q.a}\n`).join('\n') + '\n';
+  return md + '\n---\nSlideRead · AI 생성 결과 (참고용)\n';
+}
+function printView(p) {
+  const md = toMarkdown(p);
+  const body = esc(md).replace(/^### (.+)$/gm, '<h3>$1</h3>').replace(/^## (.+)$/gm, '<h2>$1</h2>').replace(/^# (.+)$/gm, '<h1>$1</h1>')
+    .replace(/^&gt; (.+)$/gm, '<blockquote>$1</blockquote>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^- (.+)$/gm, '<li>$1</li>').replace(/\n{2,}/g, '<br><br>');
+  const w = window.open('', '_blank');
+  if (!w) return toast('팝업이 차단됐어요. 대신 Markdown 파일로 저장해 주세요.', 3500);
+  w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${esc(p.name)}</title><style>body{font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;max-width:720px;margin:0 auto;padding:40px 24px;color:#111;line-height:1.8;font-size:14px}h1{font-size:22px;border-bottom:2px solid #111;padding-bottom:10px}h2{font-size:17px;margin-top:30px;border-bottom:1px solid #ddd;padding-bottom:6px}h3{font-size:14px;margin:18px 0 4px}blockquote{margin:8px 0;padding:8px 14px;background:#f5f5f5;border-left:3px solid #111}li{margin-left:1.2em}</style></head><body>${body}<script>setTimeout(()=>print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+function exportMenu(p) {
+  modal(`<h3>내보내기</h3><p class="small muted" style="margin-bottom:14px">점검 결과, 대본, 예상 질문을 한 번에 내보내요.</p>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn ghost full" id="e1">${icon.dl} Markdown 파일 (.md)</button>
+      <button class="btn ghost full" id="e2">${icon.dl} 텍스트 파일 (.txt)</button>
+      <button class="btn ghost full" id="e5">${icon.dl} Word 문서 (.doc)${lockTag('export')}</button>
+      ${IN_CLAUDE ? '' : `<button class="btn ghost full" id="e3">PDF로 저장 (인쇄 화면)${lockTag('export')}</button>`}
+      <button class="btn ghost full" id="e6">팀 공유 파일 (.slideread)${lockTag('team')}</button>
+      <button class="btn ghost full" id="e4">${icon.copy} 대본만 복사</button>
+    </div>`, m => {
+    m.querySelector('#e1').onclick = () => { download(safeName(p.name) + '.md', toMarkdown(p), 'text/markdown'); closeModal(); };
+    m.querySelector('#e2').onclick = () => { download(safeName(p.name) + '.txt', toMarkdown(p).replace(/[#*>]/g, '')); closeModal(); };
+    m.querySelector('#e5').onclick = () => { if (!has('export')) return needPlan('export', 'Word 내보내기'); exportWord(p); closeModal(); };
+    m.querySelector('#e3')?.addEventListener('click', () => { if (!has('export')) return needPlan('export', 'PDF로 저장'); closeModal(); printView(p); });
+    m.querySelector('#e6').onclick = async () => { if (!has('team')) return needPlan('team', '팀 공유 파일'); closeModal(); if (await ensureName()) exportShare(p); };
+    m.querySelector('#e4').onclick = () => { closeModal(); copyScript(p); };
+  });
+}
+function copyScript(p) {
+  if (!p.script) return toast('아직 대본이 없어요');
+  copyText(p.slides.filter(s => p.script.items[s.n]).map(s => `[슬라이드 ${s.n}] ${s.title}\n${p.script.items[s.n]}`).join('\n\n'));
+}
+
+/* ═══════════ 이벤트 (위임) ═══════════ */
+document.addEventListener('click', async e => {
+  const g = e.target.closest('[data-go]');
+  if (g) { e.preventDefault(); closePop(); go(g.dataset.go); return; }
+  if (!e.target.closest('#pop') && !e.target.closest('[data-act=pop]')) closePop();
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act, p = getP(curId) || PR.p;
+  switch (act) {
+    case 'pop': openPop(el.dataset.v, el); break;
+    case 'navTab': {
+      const tp = getP(curId) || Store.data.projects[0];
+      if (tp) go('/p/' + tp.id + '/' + el.dataset.v);
+      else { closeSidebar(); go('/'); toast('먼저 PPT를 올리거나 샘플 발표로 시작해 보세요', 3000); }
+      break;
+    }
+    case 'apiKey': keyModal(); break;
+    case 'acct': accountModal(); break;
+    case 'pro': proModal(el.dataset.v, el.dataset.plan || 'pro'); break;
+    case 'addComment': {
+      const n = +el.dataset.n, inp = $('#cm' + n), t = inp?.value.trim(); if (!t) break;
+      if (!has('team')) { needPlan('team', '팀 코멘트'); break; }
+      const name = await ensureName(); if (!name) break;
+      (p.comments = p.comments || []).push({ id: uid(), n, author: name, text: t.slice(0, 300), at: Date.now() }); touch(p); renderProject(); break;
+    }
+    case 'exportShare': if (!has('team')) { needPlan('team', '팀 공유 파일'); break; } if (await ensureName()) exportShare(p); break;
+    case 'importShare': reuploadId = null; $('#fileInput').click(); break;
+    case 'accent': if (!has('themes')) { needPlan('themes', '테마'); break; } Store.data.settings.accent = el.dataset.v; Store.save(); applyAccent(); renderLibrary(); break;
+    case 'reupload': reuploadId = curId; $('#fileInput').click(); break;
+    case 'exitDemo': if (Store.data.settings.apiKey) location.href = location.pathname + location.hash; else keyModal(); break;
+    case 'demo': location.href = location.pathname + '?mock=1' + location.hash; break;
+    case 'toggleSidebar': toggleSidebar(); break;
+    case 'closeSidebar': closeSidebar(); break;
+    case 'toggleTheme': toggleTheme(); break;
+    case 'pick': $('#fileInput').click(); break;
+    case 'newUpload': reuploadId = null; closeSidebar(); if (location.hash.replace('#', '') !== '/' && location.hash) go('/'); setTimeout(() => $('#fileInput').click(), 50); break;
+    case 'sample': startSample(); break;
+    case 'analyze': runAnalysis(getP(curId)); break;
+    case 'script': runScript(getP(curId)); break;
+    case 'qa': runQA(getP(curId)); break;
+    case 'quiz': runQuiz(getP(curId)); break;
+    case 'setTone': scriptOpts(p).tone = el.dataset.v; touch(p); renderProject(); break;
+    case 'setMin': scriptOpts(p).minutes = +el.dataset.v; touch(p); renderProject(); break;
+    case 'regen': regenSlide(p, +el.dataset.n, el.dataset.v); break;
+    case 'speak': speak(p.script?.items?.[+el.dataset.n] || ''); break;
+    case 'copyScript': copyScript(p); break;
+    case 'copyAnalysis': copyText(toMarkdown({ ...p, script: null, qa: null })); break;
+    case 'copyMsg': copyText(el.dataset.t); break;
+    case 'qaOpen': p.qa[+el.dataset.i].open = true; touch(p); renderProject(); break;
+    case 'qaConf': p.qa[+el.dataset.i].conf = el.dataset.v; touch(p); markActive(); quest('qa'); addXP(5, null, true); if (p.qa.filter(q => q.conf === 'ok').length >= 5) award('qa_ready'); renderProject(); break;
+    case 'quizPick': {
+      const i = +el.dataset.i; p.quiz.picks[i] = +el.dataset.j;
+      const q = p.quiz;
+      if (q.items.every((_, k) => q.picks[k] != null)) {
+        const sc = Math.round(q.items.filter((it, k) => q.picks[k] === +it.answer).length / q.items.length * 100);
+        p.quizBest = Math.max(p.quizBest ?? 0, sc); markActive(); addXP(10 + Math.round(sc / 25) * 4, '퀴즈 ' + sc + '점'); quest('quiz'); if (sc === 100) award('quiz_perfect');
+      }
+      touch(p); renderProject(); break;
+    }
+    case 'quizRetry': p.quiz.picks = []; touch(p); renderProject(); break;
+    case 'chatSend': { const t = $('#chatIn').value; $('#chatIn').value = ''; sendChat(p, t); break; }
+    case 'chatAsk': if (!aiOn()) { proModal('AI 코치 대화'); break; } if (curTab !== 'chat') go('/p/' + p.id + '/chat'); setTimeout(() => sendChat(getP(curId), el.dataset.q), 30); break;
+    case 'chatClear': if (await ask('대화를 지울까요?', 'AI 코치와 나눈 대화가 모두 삭제돼요.', '지우기', true)) { p.chat = []; touch(p); renderProject(); } break;
+    case 'rename': { const v = await prompt2('발표 이름', p.name); if (v) { p.name = v; touch(p); renderProject(); renderSidebar(); } break; }
+    case 'export': exportMenu(p); break;
+    case 'practice': startPractice(getP(curId)); break;
+    case 'prExit': exitPractice(); break;
+    case 'prNext': prMove(1); break;
+    case 'prPrev': prMove(-1); break;
+    case 'prFont': PR.font = clamp(PR.font + +el.dataset.v, 16, 56); renderPractice(false); break;
+    case 'prAuto': PR.auto = !PR.auto; el.classList.toggle('on', PR.auto); break;
+    case 'prSpeak': speak(PR.items[PR.i].text); break;
+    case 'prMic': prMic(); break;
+    case 'delete': { const d = getP(el.dataset.id); if (d && await ask('발표를 삭제할까요?', `"${d.name}"의 분석·대본·연습 기록이 모두 삭제돼요.`, '삭제', true)) { Store.data.projects = Store.data.projects.filter(x => x.id !== d.id); Store.save(); renderLibrary(); renderSidebar(); } break; }
+    case 'wipe': if (await ask('모든 기록을 삭제할까요?', '이 기기에 저장된 발표, 배지, 연습 기록이 모두 사라지고 복구할 수 없어요.', '전체 삭제', true)) { localStorage.removeItem(Store.key); location.hash = '/'; location.reload(); } break;
+  }
+});
+// 대본 직접 수정 저장
+document.addEventListener('focusout', e => {
+  const el = e.target.closest?.('[data-edit]'); if (!el) return;
+  const p = getP(curId); if (!p?.script) return;
+  const n = +el.dataset.edit, v = el.innerText.replace(/\/ 쉼 \//g, '(쉼)').trim();
+  if (v && v !== p.script.items[n]) { p.script.items[n] = v; touch(p); toast('대본을 저장했어요', 1400); }
+});
+document.addEventListener('keydown', e => {
+  if (PR.on) {
+    if ($('#modalRoot').innerHTML) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !e.target.closest('button'))) { e.preventDefault(); prMove(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prMove(-1); }
+    else if (e.key === 'Escape') exitPractice();
+    return;
+  }
+  if (e.key === 'Escape') { closeModal(); closeSidebar(); }
+  if (e.target.id === 'chatIn' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); const t = e.target.value; e.target.value = ''; sendChat(getP(curId), t); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'chatIn') { e.target.style.height = 'auto'; e.target.style.height = Math.min(140, e.target.scrollHeight) + 'px'; } });
+$('#fileInput').addEventListener('change', e => handleFile(e.target.files[0]));
+// 페이지 아무 곳에나 파일을 떨어뜨려도 업로드
+document.addEventListener('dragover', e => { if (e.dataTransfer?.types?.includes('Files')) e.preventDefault(); });
+document.addEventListener('drop', e => { if (e.target.closest('#drop')) return; if (e.dataTransfer?.files?.length) { e.preventDefault(); handleFile(e.dataTransfer.files[0]); } });
+window.addEventListener('hashchange', route);
+window.addEventListener('resize', closePop);
+document.getElementById('statbar').addEventListener('scroll', closePop, { passive: true });
+window.addEventListener('beforeunload', e => { if (Object.keys(busy).length || PR.on) { e.preventDefault(); e.returnValue = ''; } });
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+window.addEventListener('storage', e => { if (e.key === Store.key) { Store.load(); route(); } });
+
+/* ═══════════ 테스트용 목업 응답 (?mock=1) ═══════════ */
+function mockReply(kind, ctx) {
+  const p = ctx?.p || ctx, S = p?.slides || [];
+  if (kind === 'analysis') return JSON.stringify({ scores: { total: 72 + (p.scoreHistory?.length || 0) * 6, 구성: 78, 명확성: 70, 설득력: 64, 간결성: 81, 청중적합: 69 },
+    oneLine: '문제 정의가 명확해 출발이 좋지만, 수익 구조의 근거를 조금 더 보여주면 설득력이 확 올라가요.',
+    summary: ['동네 카페의 일회용 컵 문제를 다회용 컵 보증금제로 풀겠다는 계획', '주민 설문으로 수요를 확인함', '음료·굿즈·클래스로 수익원을 나눔'],
+    structure: ['문제→해결→타깃→수익→일정 순서로 논리가 자연스러워요', '경쟁 분석 슬라이드가 없어 "왜 우리인가"가 약해요', '마무리 메시지가 짧아 여운이 부족해요'],
+    strengths: ['구체적인 숫자(300개, 68%)로 문제를 보여줌', '실행 일정이 월 단위로 명확함'],
+    improvements: [{ title: '손익분기 근거 추가', detail: '월 매출 2,400만 원의 산출 근거(객단가×일 방문객)를 한 줄로 보여주세요.', slide: 5 }, { title: '경쟁 매장 비교', detail: '근처 카페와 비교표를 넣어 차별점을 강조하세요.', slide: 3 }, { title: '마무리 강화', detail: '"감사합니다" 대신 핵심 숫자 하나로 끝내 보세요.', slide: S.length }],
+    keywords: ['제로웨이스트', '다회용 컵', '보증금제', '동네 네트워크', '청년 창업'], audience: ['창업 지원사업 심사위원: 수치와 일정이 중요', '지역 주민: 생활 속 변화에 공감'],
+    slides: S.map(s => ({ n: s.n, score: 58 + (s.n * 13) % 37, comment: `"${(s.title || '').slice(0, 14)}" 메시지가 한눈에 들어와요.`, tip: '핵심 숫자 하나를 크게 강조해 보세요.' })) });
+  if (kind === 'script') return JSON.stringify(ctx.nums.map(n => { const s = S.find(x => x.n === n); return { n, script: `${n === 1 ? '안녕하세요, 오늘 발표를 맡은 김지원입니다. (쉼) ' : '이어서 '}*${s.title}*에 대해 말씀드리겠습니다.\n${(s.body || '').split('\n').map(l => l + '라는 점이 중요합니다.').join(' ')} (쉼)\n이 부분이 다음 내용과 어떻게 이어지는지 함께 보시죠.` }; }));
+  if (kind === 'qa') return JSON.stringify(Array.from({ length: 8 }, (_, i) => ({ q: ['설문 표본이 212명인데 대표성이 있나요?', '보증금 1,000원이면 손님이 부담스러워하지 않을까요?', '공동 반납 네트워크 카페들이 이탈하면요?', '컵 세척 비용은 반영됐나요?', '손익분기 14개월의 근거는?', '경쟁 카페가 같은 제도를 도입하면?', '클래스 수요는 어떻게 확인했나요?', '초기 투자금은 얼마인가요?'][i], a: '좋은 질문입니다. 현재 자료 기준으로는 … 이렇게 보완할 계획입니다.', type: ['이해', '반론', '심화'][i % 3], tip: '숫자로 먼저 답하고 근거를 붙이세요.' })));
+  if (kind === 'quiz') return JSON.stringify([{ q: '설문 응답자 중 다회용 컵 이용 의향 비율은?', options: ['48%', '58%', '68%', '78%'], answer: 2, explain: '2번 슬라이드에 68%로 나와 있어요.' }, { q: '보증금 금액은?', options: ['500원', '1,000원', '1,500원', '2,000원'], answer: 1, explain: '3번 슬라이드.' }, { q: '손익분기 예상 시점은?', options: ['10개월', '12개월', '14개월', '18개월'], answer: 2, explain: '5번 슬라이드.' }, { q: '매장 오픈 월은?', options: ['2월', '3월', '4월', '5월'], answer: 2, explain: '6번 슬라이드.' }, { q: '음료 판매 비중은?', options: ['50%', '60%', '70%', '80%'], answer: 2, explain: '5번 슬라이드.' }]);
+  if (kind === 'chat') {
+    const q = ctx.text, n = (p?.slides || []).length;
+    const pick = [
+      [/시간|줄|짧|분/, `[예시 답변] 발표 시간을 줄이는 방법이에요.\n\n- 슬라이드 ${n}장 중 근거가 겹치는 장은 하나로 합치세요.\n- 장마다 "이 장의 한 문장"만 남기고 부연 설명은 질의응답으로 미루세요.\n- 대본 탭에서 목표 시간을 정하고 다시 만들면 분량이 자동으로 맞춰져요.`],
+      [/도입|시작|임팩트|첫/, `[예시 답변] 도입부를 세게 만드는 방법이에요.\n\n- 질문으로 시작해 보세요: "여러분, 오늘 컵 몇 개 버리셨나요?"\n- 결론을 첫 30초 안에 말하세요.`],
+      [/마무리|끝|마지막|멘트/, `[예시 답변] 마지막 멘트 예시예요.\n\n1. "컵 하나가 바뀌면 동네가 바뀝니다."\n2. "오늘 말씀드린 숫자 하나만 기억해 주세요. 하루 300개."\n3. "다음 달, 이 동네에서 첫 다회용 컵을 건네 드리겠습니다."`],
+      [/질문|심사|반론|싫어/, `[예시 답변] 가장 공격받기 쉬운 부분은 수익 구조예요.\n\n- 손익분기 14개월의 계산 근거가 자료에 없어요.\n- 예상 질문 탭에서 모범 답변을 미리 연습해 두세요.`],
+      [/순서|구성|흐름/, `[예시 답변] 순서는 "문제 → 해결 → 타깃 → 수익 → 일정"이 자연스러워요. 경쟁 비교 슬라이드를 해결 방법 바로 뒤에 넣으면 설득력이 올라가요.`],
+      [/긴장|떨|자신/, `[예시 답변] 긴장을 줄이는 방법이에요.\n\n- 첫 세 문장은 통째로 외우세요.\n- 리허설 모드로 실제 속도로 두 번 이상 연습하세요.\n- 말하기 전에 숨을 4초 들이쉬고 4초 내쉬세요.`],
+    ].find(([re]) => re.test(q));
+    return pick ? pick[1] : `[예시 답변] 체험 모드라 "${q.slice(0, 30)}"에 맞춘 실제 답변은 만들 수 없어요. 위쪽의 "실제 AI로 전환"을 눌러 API 키를 넣으면 질문에 맞는 답을 받을 수 있어요.`;
+  }
+  return '{}';
+}
+
+/* ═══════════ AI 연결 설정 (API 키) ═══════════ */
+function renderKeyBtn() {
+  const b = $('#keyBtn'); if (!b) return;
+  const on = !!Store.data.settings.apiKey;
+  b.innerHTML = I('key', 18) + (on ? '<span style="position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--ok)"></span>' : '');
+  b.style.position = 'relative';
+}
+function keyModal() {
+  const st = Store.data.settings;
+  modal(`<h3>AI 연결 설정</h3>
+    <p class="small muted" style="line-height:1.7;margin-bottom:14px">서버(api/claude.js)를 배포하기 전에도 내 Anthropic API 키로 바로 쓸 수 있어요. 키는 <b>이 브라우저에만</b> 저장되고 Anthropic 외 다른 곳으로 보내지 않아요.</p>
+    <label class="lbl" for="kIn">API 키</label>
+    <input id="kIn" type="password" placeholder="sk-ant-..." autocomplete="off" value="${esc(st.apiKey || '')}" style="margin:6px 0 12px">
+    <label class="lbl" for="mIn2">모델</label>
+    <input id="mIn2" placeholder="${DEFAULT_KEY_MODEL}" value="${esc(st.model || '')}" style="margin:6px 0 6px">
+    <div class="small muted" style="margin-bottom:14px">비워 두면 ${DEFAULT_KEY_MODEL}. 비용을 줄이려면 claude-haiku-5-5</div>
+    <div class="err" style="color:var(--wn);background:var(--wns);font-size:12px;line-height:1.6">테스트용이에요. 공용 PC에서는 쓰지 마세요. 서비스를 출시할 때는 키를 화면에 넣지 말고 서버(api/claude.js)를 쓰세요.</div>
+    <div class="between"><span class="small muted">키 발급: console.anthropic.com</span>
+      <div class="row">${st.apiKey ? '<button class="btn ghost sm danger" id="kDel">키 삭제</button>' : ''}<button class="btn ghost" id="kNo">취소</button><button class="btn ac" id="kOk">저장</button></div></div>`,
+    m => {
+      const k = m.querySelector('#kIn'); k.focus();
+      m.querySelector('#kNo').onclick = closeModal;
+      m.querySelector('#kDel')?.addEventListener('click', () => { delete st.apiKey; Store.save(); renderKeyBtn(); closeModal(); toast('API 키를 삭제했어요'); });
+      m.querySelector('#kOk').onclick = () => {
+        const v = k.value.trim(), md = m.querySelector('#mIn2').value.trim();
+        if (v && !/^sk-ant-/.test(v)) { toast('Anthropic API 키는 sk-ant- 로 시작해요'); return; }
+        if (v) st.apiKey = v; else delete st.apiKey;
+        if (md) st.model = md; else delete st.model;
+        Store.save(); renderKeyBtn(); closeModal();
+        if (v && CONFIG.MOCK) { location.href = location.pathname + location.hash; return; }
+        if (v) { toast('저장했어요. 다시 시도를 눌러 주세요.'); Object.keys(errs).forEach(x => delete errs[x]); if (curId) renderProject(); }
+      };
+    });
+}
+
+/* ═══════════ 상단 아이콘 메뉴 + 툴팁 ═══════════ */
+document.querySelectorAll('.tnav[data-ic]').forEach(b => { b.innerHTML = I(b.dataset.ic, 19); });
+let tipEl = null;
+function hideTip() { tipEl?.remove(); tipEl = null; }
+document.addEventListener('mouseover', e => {
+  const t = e.target.closest('[data-tip]');
+  if (!t) return hideTip();
+  if (tipEl?.dataset.for === t.dataset.tip) return;
+  hideTip();
+  const r = t.getBoundingClientRect();
+  tipEl = Object.assign(document.createElement('div'), { className: 'tip', textContent: t.dataset.tip });
+  tipEl.dataset.for = t.dataset.tip;
+  tipEl.style.left = clamp(r.left + r.width / 2, 40, innerWidth - 40) + 'px';
+  tipEl.style.top = (r.bottom + 6) + 'px';
+  document.body.appendChild(tipEl);
+});
+document.addEventListener('scroll', hideTip, true);
+document.addEventListener('click', hideTip, true);
+
+/* ═══════════ 계정 ═══════════ */
+let ME = null, IS_GUEST = false;
+function migrateIntoUser() { // 로그인 전(게스트) 기록을 첫 로그인 계정으로 옮겨 와요
+  try {
+    const base = localStorage.getItem('slideread.v2'), mine = localStorage.getItem(Store.key), done = localStorage.getItem('slideread.v2.migrated');
+    if (base && !mine && !done) { const d = JSON.parse(base); if ((d.projects || []).length || (d.stats?.badges || []).length) { localStorage.setItem(Store.key, base); localStorage.setItem('slideread.v2.migrated', ME.id); return true; } }
+  } catch {}
+  return false;
+}
+function renderAccount() {
+  const b = $('#acctBtn'); if (!b) return;
+  if (ME) { b.className = 'acct'; b.textContent = (ME.name || '?').slice(0, 1); b.dataset.tip = ME.name; }
+  else { b.className = 'acct guest'; b.textContent = '로그인'; b.dataset.tip = '로그인하고 기록 지키기'; }
+}
+function accountModal() {
+  if (!ME) {
+    modal(`<h3>로그인하고 기록을 지켜요</h3><p class="small muted" style="line-height:1.7;margin-bottom:16px">지금은 게스트로 쓰고 있어요. 가입하면 지금까지의 발표·배지·연습 기록이 계정으로 옮겨져요.</p>
+      <div style="display:flex;flex-direction:column;gap:8px"><a class="btn full" href="${SRAuth.homeURL()}?signup=1">무료로 가입하기</a><a class="btn ghost full" href="${SRAuth.homeURL()}?login=1">이미 계정이 있어요</a><button class="btn ghost full" id="aHome">홈페이지로</button></div>`,
+      m => { m.querySelector('#aHome').onclick = () => { window.SRSplashSkip?.(); location.href = SRAuth.homeURL(); }; });
+    return;
+  }
+  const pl = PLAN_NAME(plan());
+  modal(`<div class="acc-h"><span class="acct">${esc((ME.name || '?').slice(0, 1))}</span><div style="min-width:0"><b style="font-size:16px">${esc(ME.name)}</b><div class="small muted" style="overflow:hidden;text-overflow:ellipsis">${esc(ME.email)}</div></div></div>
+    <div class="check" style="border-top:1px solid var(--bd2)"><span class="grow small">내 플랜</span><b class="small">${esc(pl)}</b></div>
+    <div class="check"><span class="grow small">가입일</span><span class="small muted">${ME.createdAt ? esc(String(ME.createdAt).slice(0, 10)) : '-'}</span></div>
+    ${SRAuth.mode === 'local' ? '<div class="small muted" style="margin:6px 0 4px">체험 계정이에요 · 이 기기에서만 로그인돼요</div>' : ''}
+    <div class="acc-list" style="margin-top:14px">
+      <button class="btn ghost full" id="aName">이름 바꾸기</button>
+      <button class="btn ghost full" id="aPlan">플랜·이용권</button>
+      <button class="btn ghost full" id="aHome">홈페이지</button>
+      <button class="btn full" id="aOut">로그아웃</button>
+      <button class="btn ghost full danger" id="aDel" style="border:none;font-weight:500;font-size:12px">회원 탈퇴</button>
+    </div>`, m => {
+    m.querySelector('#aName').onclick = async () => { const v = await prompt2('이름(닉네임)', ME.name); if (!v) return accountModal(); const err = SRAuth.validate.name(v); if (err) { toast(err); return accountModal(); } try { ME = await SRAuth.updateName(v) || ME; Store.data.settings.name = ME.name; Store.save(); renderAccount(); toast('이름을 바꿨어요'); } catch (e) { toast(e.message, 3500); } };
+    m.querySelector('#aPlan').onclick = () => proModal(null, plan() === 'free' ? 'lite' : plan());
+    m.querySelector('#aHome').onclick = () => { window.SRSplashSkip?.(); location.href = SRAuth.homeURL(); };
+    m.querySelector('#aOut').onclick = async () => { try { await SRAuth.signOut(); } catch {} SRAuth.guest.set(false); window.SRSplashSkip?.(); location.href = SRAuth.homeURL(); };
+    m.querySelector('#aDel').onclick = async () => {
+      if (!await ask('정말 탈퇴할까요?', '계정과 이 기기에 저장된 발표·배지·연습 기록이 모두 삭제되고 되돌릴 수 없어요.', '탈퇴하기', true)) return;
+      try { await SRAuth.deleteAccount(); try { localStorage.removeItem(Store.key); } catch {} SRAuth.guest.set(false); location.href = SRAuth.homeURL() + '?bye=1'; }
+      catch (e) { toast(e.message, 5000); }
+    };
+  });
+}
+
+/* ═══════════ 시작 ═══════════ */
+(async function boot() {
+  const q = new URLSearchParams(location.search);
+  try { ME = await SRAuth.session(); } catch (e) { console.warn(e); }
+  IS_GUEST = !ME && (SRAuth.guest.get() || q.has('guest'));
+  if (!ME && !IS_GUEST && !CONFIG.MOCK && !q.has('dev')) {
+    const oe = q.get('error_description') || q.get('error');
+    location.replace(SRAuth.homeURL() + '?login=1' + (oe ? '&oauth_err=' + encodeURIComponent(oe) : '') + (location.hash && !/access_token|error/.test(location.hash) ? '&next=' + encodeURIComponent(location.hash) : ''));
+    return;
+  }
+  if (ME) {
+    Store.key = 'slideread.v2:' + ME.id;
+    const moved = migrateIntoUser();
+    if (moved) setTimeout(() => toast('게스트로 쓰던 기록을 계정으로 옮겼어요', 3200), 600);
+  }
+  if (IS_GUEST && q.has('guest')) SRAuth.guest.set(true);
+Store.load(); applyTheme(); renderKeyBtn();
+  if (IN_CLAUDE || !(new URLSearchParams(location.search).has('dev') || Store.data.settings.apiKey)) $('#keyBtn').classList.add('hide'); // ?dev=1 에서만 키 버튼 노출
+  document.body.classList.toggle('ai-on', aiOn());
+  $('.probtn')?.insertAdjacentHTML('afterbegin', I('star', 14));
+  applyPlan(); checkExpiry();
+  if (waitOf('pro') && CONFIG.AI_ENABLED && !Store.data.settings.waitNotified) { Store.data.settings.waitNotified = Date.now(); Store.save(); setTimeout(() => toast(`${I('star', 16)} 기다리시던 <b>PRO</b>가 출시됐어요!`, 4500, true), 800); }
+  if (!aiOn()) { const c = document.querySelector('.tnav[data-v=chat]'); if (c) { c.dataset.tip = 'AI 코치 (PRO 준비 중)'; c.setAttribute('aria-label', 'AI 코치 (PRO 준비 중)'); } } renderStreak(); route();
+  if (CONFIG.MOCK) $('#mockBar').classList.remove('hide');
+  try { const t = JSON.parse(localStorage.getItem('slideread.v2') || '{}')?.settings?.theme; if (t && t !== Store.data.settings.theme && Store.key !== 'slideread.v2') { Store.data.settings.theme = t; applyTheme(); } } catch {}
+  if (ME && !Store.data.settings.name) { Store.data.settings.name = ME.name; Store.save(); }
+  renderAccount();
+  if (q.has('welcome') && ME) setTimeout(() => toast(`${I('star', 16)} 가입을 환영해요, <b>${esc(ME.name)}</b>님!`, 4000, true), 500);
+  if (q.has('code') && ME && !Store.data.settings.oauthHi) { Store.data.settings.oauthHi = 1; Store.save(); setTimeout(() => toast(`${I('star', 16)} 환영해요, <b>${esc(ME.name)}</b>님!`, 4000, true), 500); }
+  if (q.has('welcome') || q.has('guest') || q.has('code')) { q.delete('welcome'); q.delete('guest'); q.delete('code'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+})();
+</script>
+</body>
+</html>
