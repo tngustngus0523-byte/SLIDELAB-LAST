@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /app.html
+Disallow: /api/
+Disallow: /tools/
+
+Sitemap: https://slidelab-nine.vercel.app/sitemap.xml
