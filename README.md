@@ -1,1 +1,1 @@
-SlideRead
+Slide lab
